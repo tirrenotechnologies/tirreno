@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -47,7 +47,7 @@ return [
     'user_remove_user_button' => 'Delete entity',
     'user_scheduled_for_removal' => 'This entity\'s data is scheduled for removal.',
 
-    'user_review_queue_next_user' => 'Get next &rarr;',
+    'user_review_queue_next_user' => 'Get next',
     'user_review_queue_ratio_tooltip' => 'Current entity number out of total entities to review.',
 
     'payload_table_title' => 'Payload',

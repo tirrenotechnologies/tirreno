@@ -1,4 +1,4 @@
-import {BaseGrid} from './Base.js?v=0.10.1';
+import {BaseGrid} from './Base.js?v=1.0.0-alpha';
 import {
     renderIpType,
     renderUserCounter,
@@ -6,7 +6,7 @@ import {
     renderFullCountry,
     renderAsn,
     renderClickableIpWithCountry,
-} from '../DataRenderers.js?v=0.10.1';
+} from '../DataRenderers.js?v=1.0.0-alpha';
 
 
 export class IpsGrid extends BaseGrid {

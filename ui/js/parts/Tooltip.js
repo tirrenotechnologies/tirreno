@@ -17,6 +17,10 @@ export class Tooltip {
         this.baseTooltips('span.detailsTileValue .tooltip', false);
     }
 
+    static addTooltipsToDashboardHeatmap() {
+        this.baseTooltips('#dashboard-heatmap .tooltip', true);
+    }
+
     static addTooltipsToGridRecords(tableId) {
         this.baseTooltips(`#${tableId} td .tooltip.tooltipster-word-break`, true, true);
         this.baseTooltips(`#${tableId} td .tooltip:not(.tooltipster-word-break)`, true);

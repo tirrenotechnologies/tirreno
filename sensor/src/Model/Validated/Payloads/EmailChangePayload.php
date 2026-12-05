@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -17,7 +17,7 @@ declare(strict_types=1);
 
 namespace Sensor\Model\Validated\Payloads;
 
-class EmailChangePayload extends \Sensor\Model\Validated\BaseArray {
+class EmailChangePayload extends \Sensor\Model\Validated\Payloads\Base {
     public function __construct(mixed $value) {
         $this->requiredFields = [
             'new_value',

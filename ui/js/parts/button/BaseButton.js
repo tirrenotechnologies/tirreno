@@ -1,5 +1,5 @@
-import {handleAjaxError} from '../utils/ErrorHandler.js?v=0.10.1';
-import {formatKiloValue} from '../utils/String.js?v=0.10.1';
+import {handleAjaxError} from '../utils/ErrorHandler.js?v=1.0.0-alpha';
+import {formatKiloValue} from '../utils/String.js?v=1.0.0-alpha';
 
 export class BaseButton {
     onSuccessCount(data) {

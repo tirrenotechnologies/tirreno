@@ -1,3 +1,3 @@
-import {WatchlistPage} from '../pages/Watchlist.js?v=0.10.1';
+import {WatchlistPage} from '../pages/Watchlist.js?v=1.0.0-alpha';
 
 new WatchlistPage();

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -31,7 +31,8 @@ class Render {
         $cls = 'empty';
 
         if ($score !== null && $score >= tirreno('constants')->USER_LOW_SCORE_INF && $score < tirreno('constants')->USER_LOW_SCORE_SUP) {
-            $cls = 'low';
+            // Low trust score without a decision is a warning; pink stays for blacklisted.
+            $cls = 'warning';
         }
 
         if ($score !== null && $score >= tirreno('constants')->USER_MEDIUM_SCORE_INF && $score < tirreno('constants')->USER_MEDIUM_SCORE_SUP) {
@@ -42,8 +43,9 @@ class Render {
             $cls = 'high';
         }
 
-        $score = $addedToReview ? '!' : $score;
         $score = $score === null ? '&minus;' : $score;
+
+        $cls = $addedToReview ? 'review' : $cls;
 
         return [$score, $cls];
     }

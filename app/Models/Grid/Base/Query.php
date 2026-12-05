@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -45,24 +45,22 @@ abstract class Query {
 
     protected function applyOrder(string &$query): void {
         $order = tirreno('utils')->conversion->getArrayRequestParam('order');
-        $columns = tirreno('utils')->conversion->getArrayRequestParam('columns');
 
         $orderCondition = $this->defaultOrder;
+        $orderClauses = [];
 
-        if (count($order) && count($columns)) {
-            $orderClauses = [];
-            foreach ($order as $orderData) {
-                $sortDirection = $orderData['dir'] === 'asc' ? 'ASC' : 'DESC';
-                $columnIndex = $orderData['column'];
-                $sortColumn = $columns[$columnIndex]['data'];
-                if (in_array($sortColumn, $this->allowedColumns)) {
-                    $orderClauses[] = sprintf('%s %s', $sortColumn, $sortDirection);
-                }
+        foreach ($order as $orderData) {
+            if (!is_array($orderData) || !isset($orderData['dir']) || !isset($orderData['col'])) {
+                continue;
             }
+            $sortDirection = $orderData['dir'] === 'asc' ? 'ASC' : ($orderData['dir'] === 'desc' ? 'DESC' : null);
+            if ($sortDirection && in_array($orderData['col'], $this->allowedColumns)) {
+                $orderClauses[] = sprintf('%s %s', $orderData['col'], $sortDirection);
+            }
+        }
 
-            if (count($orderClauses)) {
-                $orderCondition = implode(', ', $orderClauses);
-            }
+        if (count($orderClauses)) {
+            $orderCondition = implode(', ', $orderClauses);
         }
 
         if ($orderCondition) {

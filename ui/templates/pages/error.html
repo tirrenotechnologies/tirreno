@@ -24,7 +24,7 @@
         <check if="{{ !is_array(@ERROR_DATA.trace) }}">
             {~ @ERROR_DATA.trace = [@ERROR_DATA.trace]; ~}
         </check>
-        <pre class="subtitle"><small><repeat group="{{ @ERROR_DATA.trace }}" value="{{ @FRAME }}">{{ @FRAME }}<br></repeat></small></pre>
+        <pre class="menu"><small><repeat group="{{ @ERROR_DATA.trace }}" value="{{ @FRAME }}">{{ @FRAME }}<br></repeat></small></pre>
     </true>
     <false>
         <check if="{{ @ERROR_DATA.code === 500 }}">

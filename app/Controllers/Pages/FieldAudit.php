@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -24,9 +24,9 @@ class FieldAudit extends \Tirreno\Controllers\Pages\Base {
         $this->assertCanView();
 
         $fieldId = tirreno('utils')->conversion->getIntUrlParam('fieldId');
-        $hasAccess = $this->controller->checkIfOperatorHasAccess($fieldId, $this->apiKey);
+        $this->apiKey = $this->requiredKeyIfAvailable($fieldId, 'fieldAudit');
 
-        if (!$hasAccess) {
+        if (!$this->apiKey) {
             tirreno('response')->error(404);
         }
 
@@ -36,7 +36,6 @@ class FieldAudit extends \Tirreno\Controllers\Pages\Base {
         return [
             'LOAD_DATATABLE'                => true,
             'LOAD_UPLOT'                    => true,
-            'LOAD_AUTOCOMPLETE'             => true,
             'LOAD_ACCEPT_LANGUAGE_PARSER'   => true,
             'HTML_FILE'                     => 'fieldAudit.html',
             'FIELD'                         => $field,

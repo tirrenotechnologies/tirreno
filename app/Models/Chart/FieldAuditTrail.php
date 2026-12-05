@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -21,7 +21,7 @@ class FieldAuditTrail extends BaseEventsCount {
     public function getCounts(int $apiKey): array {
         $query = (
             'SELECT
-                EXTRACT(EPOCH FROM date_trunc(:resolution, event_field_audit_trail.created + :offset))::bigint AS ts,
+                EXTRACT(EPOCH FROM date_trunc(:resolution, (event_field_audit_trail.created AT TIME ZONE \'UTC\') AT TIME ZONE :tz))::bigint AS ts,
                 0                                                   AS event_normal_type_count,
                 COUNT(DISTINCT event_field_audit_trail.event_id)    AS event_editing_type_count,
                 0                                                   AS event_alert_type_count
@@ -45,7 +45,6 @@ class FieldAuditTrail extends BaseEventsCount {
     protected function executeOnRangeById(string $query, int $apiKey): array {
         // do not use offset because :start_time/:end_time compared with UTC event.time
         $dateRange = tirreno('utils')->dateRange->getLatestNDatesRangeFromRequest(180);
-        $offset = tirreno('utils')->timezones->getCurrentOperatorOffset();
 
         $params = [
             ':api_key'      => $apiKey,
@@ -53,7 +52,7 @@ class FieldAuditTrail extends BaseEventsCount {
             ':start_time'   => $dateRange['startDate'],
             ':resolution'   => tirreno('utils')->dateRange->getResolutionFromRequest(),
             ':id'           => tirreno('utils')->conversion->getIntRequestParam('id'),
-            ':offset'       => strval($offset),     // str for postgres
+            ':tz'           => tirreno('utils')->timezones->getCurrentOperatorTimezoneName(),
         ];
 
         return $this->execQuery($query, $params);

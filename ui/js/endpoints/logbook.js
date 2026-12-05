@@ -1,3 +1,3 @@
-import {LogbookPage} from '../pages/Logbook.js?v=0.10.1';
+import {LogbookPage} from '../pages/Logbook.js?v=1.0.0-alpha';
 
 new LogbookPage();

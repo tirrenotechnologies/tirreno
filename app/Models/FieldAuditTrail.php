@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -19,6 +19,24 @@ namespace Tirreno\Models;
 
 class FieldAuditTrail extends \Tirreno\Models\Base {
     protected string $tableName = 'event_field_audit_trail';
+
+    public function getKeyById(int $rowId): ?int {
+        $params = [
+            ':row_id' => $rowId,
+        ];
+
+        $query = (
+            'SELECT
+                event_field_audit_trail.key
+            FROM
+                event_field_audit_trail
+            WHERE
+                event_field_audit_trail.id = :row_id
+            LIMIT 1'
+        );
+
+        return $this->execQuery($query, $params)[0]['key'] ?? null;
+    }
 
     public function getById(int $trailId, int $apiKey): array {
         $params = [
@@ -103,23 +121,23 @@ class FieldAuditTrail extends \Tirreno\Models\Base {
         return $this->execQuery($query, $params);
     }
 
-    public function retentionDeletion(int $weeks, int $apiKey): int {
+    public function retentionDeletion(int $hours, int $apiKey): int {
         // insuring clause
-        if ($weeks < 1) {
+        if ($hours < 1) {
             return 0;
         }
 
         $params = [
             ':api_key'  => $apiKey,
-            ':weeks'    => $weeks,
-            ':week_sec' => tirreno('constants')->SECONDS_IN_WEEK,
+            ':hours'    => $hours,
+            ':hour_sec' => tirreno('constants')->SECONDS_IN_HOUR,
         ];
 
         $query = (
             'DELETE FROM event_field_audit_trail
             WHERE
                 event_field_audit_trail.key = :api_key AND
-                (EXTRACT(EPOCH FROM (NOW() - event_field_audit_trail.created)) / :week_sec) >= :weeks'
+                (EXTRACT(EPOCH FROM (NOW() - event_field_audit_trail.created)) / :hour_sec) >= :hours'
         );
 
         return $this->execQuery($query, $params);

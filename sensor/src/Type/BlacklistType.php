@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -21,4 +21,5 @@ class BlacklistType {
     public const Email = 'email';
     public const Ip = 'ip';
     public const Phone = 'phone';
+    public const Account = 'account';
 }

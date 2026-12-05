@@ -1,5 +1,5 @@
-import {BaseChart}  from './BaseChart.js?v=0.10.1';
-import {Constants} from '../utils/Constants.js?v=0.10.1';
+import {BaseChart}  from './BaseChart.js?v=1.0.0-alpha';
+import {Constants} from '../utils/Constants.js?v=1.0.0-alpha';
 
 export class BaseLineChart extends BaseChart {
     getSeries() {

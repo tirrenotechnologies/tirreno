@@ -1,10 +1,10 @@
-import {BasePage} from './Base.js?v=0.10.1';
-import {SequentialLoad} from '../parts/SequentialLoad.js?v=0.10.1';
-import {DatesFilter} from '../parts/DatesFilter.js?v=0.10.1';
-import {SearchFilter} from '../parts/SearchFilter.js?v=0.10.1';
-import {LogbookPanel} from '../parts/panel/LogbookPanel.js?v=0.10.1';
-import {LogbookGrid} from '../parts/grid/Logbook.js?v=0.10.1';
-import {LogbookChart} from '../parts/chart/Logbook.js?v=0.10.1';
+import {BasePage} from './Base.js?v=1.0.0-alpha';
+import {SequentialLoad} from '../parts/SequentialLoad.js?v=1.0.0-alpha';
+import {DatesFilter} from '../parts/DatesFilter.js?v=1.0.0-alpha';
+import {SearchFilter} from '../parts/SearchFilter.js?v=1.0.0-alpha';
+import {LogbookPanel} from '../parts/panel/LogbookPanel.js?v=1.0.0-alpha';
+import {LogbookGrid} from '../parts/grid/Logbook.js?v=1.0.0-alpha';
+import {LogbookChart} from '../parts/chart/Logbook.js?v=1.0.0-alpha';
 
 export class LogbookPage extends BasePage {
     constructor() {

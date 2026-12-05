@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -23,7 +23,7 @@ class Phones extends \Tirreno\Controllers\Pages\Base {
     public function getList(): array {
         $this->assertCanView();
 
-        return $this->apiKey ? $this->controller->getList($this->apiKey) : [];
+        return $this->controller->getList($this->filterBaseParams());
     }
 
     public function getChart(): array {
@@ -35,7 +35,13 @@ class Phones extends \Tirreno\Controllers\Pages\Base {
     public function getPhoneDetails(): array {
         $this->assertCanView();
 
-        return $this->apiKey && $this->id ? $this->controller->getPhoneDetails($this->id, $this->apiKey) : [];
+        if (!$this->id) {
+            return [];
+        }
+
+        $this->apiKey = $this->requiredKeyIfAvailable($this->id, 'phone');
+
+        return $this->apiKey ? $this->controller->getPhoneDetails($this->id, $this->apiKey) : [];
     }
 
     public function enrichEntity(): array {
@@ -47,6 +53,8 @@ class Phones extends \Tirreno\Controllers\Pages\Base {
 
         $enrichmentKey  = tirreno('utils')->apiKeys->getCurrentOperatorEnrichmentKeyString();
         $entityId       = tirreno('utils')->conversion->getIntRequestParam('entityId', true);
+
+        $this->apiKey = $this->requiredKeyIfAvailable($entityId, 'phone');
 
         return $this->controller->enrichEntity($entityId, $enrichmentKey, $this->apiKey);
     }

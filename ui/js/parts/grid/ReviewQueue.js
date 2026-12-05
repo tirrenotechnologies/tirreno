@@ -1,10 +1,10 @@
-import {BaseGrid} from './Base.js?v=0.10.1';
+import {BaseGrid} from './Base.js?v=1.0.0-alpha';
 import {
     renderTime,
     renderDate,
     renderUserActionButtons,
     renderClickableImportantUserWithScore,
-} from '../DataRenderers.js?v=0.10.1';
+} from '../DataRenderers.js?v=1.0.0-alpha';
 
 export class ReviewQueueGrid extends BaseGrid {
     get orderConfig() {

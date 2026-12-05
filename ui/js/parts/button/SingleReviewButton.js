@@ -1,15 +1,15 @@
 import {
     renderUserActionButtons,
     renderUserReviewedStatus,
-} from '../DataRenderers.js?v=0.10.1';
-import {Constants} from '../utils/Constants.js?v=0.10.1';
-import {handleAjaxError} from '../utils/ErrorHandler.js?v=0.10.1';
-import {replaceAll} from '../utils/String.js?v=0.10.1';
+} from '../DataRenderers.js?v=1.0.0-alpha';
+import {Constants} from '../utils/Constants.js?v=1.0.0-alpha';
+import {handleAjaxError} from '../utils/ErrorHandler.js?v=1.0.0-alpha';
+import {replaceAll} from '../utils/String.js?v=1.0.0-alpha';
 import {
     replaceChildren,
     closest,
-} from '../utils/Functions.js?v=0.10.1';
-import {BaseButton} from './BaseButton.js?v=0.10.1';
+} from '../utils/Functions.js?v=1.0.0-alpha';
+import {BaseButton} from './BaseButton.js?v=1.0.0-alpha';
 
 export class SingleReviewButton extends BaseButton {
     constructor(userId) {
@@ -96,7 +96,8 @@ export class SingleReviewButton extends BaseButton {
             }
 
             const userTitleSpan = document.querySelector('h1 span');
-            userTitleSpan.textContent = '!';
+            userTitleSpan.classList.remove('high', 'medium', 'low', 'warning', 'empty');
+            userTitleSpan.classList.add('review');
         }
 
         const buttonType = target.dataset.buttonType;
@@ -130,7 +131,7 @@ export class SingleReviewButton extends BaseButton {
             const userTitleSpan = document.querySelector('h1 span');
 
             userTitleSpan.textContent = (reviewStatus === 'Blacklisted') ? Constants.MULTIPLICATION_SIGN : 'OK';
-            userTitleSpan.classList.remove('high', 'medium', 'low', 'empty');
+            userTitleSpan.classList.remove('high', 'medium', 'low', 'warning', 'empty', 'review');
             userTitleSpan.classList.add((reviewStatus === 'Blacklisted') ? 'low' : 'high');
 
             const redirectUrl = me.nextInReviewQueueUrl;

@@ -12,9 +12,9 @@ namespace Tirreno;
 // Set page title, it also appears in the navigation menu.
 $page->setTitle('Risk users');
 
-// Security gate: redirect not-logged-in users and non-operators to /login.
+// Security gate: redirect not-logged-in users and non-superusers to /login.
 $response->redirectNotLoggedIn('/login');
-$response->redirectImproperRole(['operator'], [], '/login');
+$response->redirectImproperRole(['superuser'], [], '/login');
 
 // Use the tirreno query builder (auto-scoped to the current API key) to list
 // entities with a trust score of 20 or higher. get()->data returns an array

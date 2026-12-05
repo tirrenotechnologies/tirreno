@@ -1,5 +1,18 @@
 # tirreno changelog
 
+## tirreno v1.0.0-alpha
+
+* risk score heatmap
+* reset session checkbox for password change and recovery
+* sensor('...') API
+* `blacklisting` -> `reply` /sensor/ request param
+* added Sensor and API roles
+* new shorter retention periods
+* event type `Page Error` -> `Error code`
+* /sensor/ RPS limit off by default
+* email review queue reminders off
+* removed PHPMailer dependency
+
 ## tirreno v0.10.1
 
 * formatting global search results by @prabhaks (#41)

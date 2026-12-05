@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -32,7 +32,7 @@ class Resources extends Base {
     private function getFirstLine(int $apiKey): array {
         $query = (
             'SELECT
-                EXTRACT(EPOCH FROM date_trunc(:resolution, event.time + :offset))::bigint AS ts,
+                EXTRACT(EPOCH FROM date_trunc(:resolution, (event.time AT TIME ZONE \'UTC\') AT TIME ZONE :tz))::bigint AS ts,
                 COUNT(DISTINCT event.url) AS url_count,
 
                 COUNT(DISTINCT (

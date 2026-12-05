@@ -1,8 +1,8 @@
-import {BaseFilter} from './BaseFilter.js?v=0.10.1';
+import {BaseFilter} from './BaseFilter.js?v=1.0.0-alpha';
 import {
     renderDeviceTypeSelectorItem,
     renderDeviceTypeSelectorChoice,
-} from '../DataRenderers.js?v=0.10.1';
+} from '../DataRenderers.js?v=1.0.0-alpha';
 
 export class DeviceTypeFilter extends BaseFilter {
     constructor() {

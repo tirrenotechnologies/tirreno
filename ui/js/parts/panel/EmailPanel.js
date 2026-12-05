@@ -1,4 +1,4 @@
-import {BasePanel} from './BasePanel.js?v=0.10.1';
+import {BasePanel} from './BasePanel.js?v=1.0.0-alpha';
 import {
     renderEmail,
     renderReputation,
@@ -7,7 +7,7 @@ import {
     renderDate,
     renderClickableDomain,
     renderHttpCode,
-} from '../DataRenderers.js?v=0.10.1';
+} from '../DataRenderers.js?v=1.0.0-alpha';
 
 export class EmailPanel extends BasePanel {
     constructor() {

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -27,8 +27,10 @@ return [
     'settings_changePassword_form_field_newPassword_placeholder' => 'Enter new password',
     'settings_changePassword_form_field_passwordConfirmation_label' => 'Confirm new password',
     'settings_changePassword_form_field_passwordConfirmation_placeholder' => 'Re-enter new password',
+    'settings_changePassword_form_field_sessionReset_label' => 'Reset session',
     'settings_changePassword_form_button_save' => 'Save',
     'settings_changePassword_success_message' => 'Your password has been successfully changed.',
+    'settings_changePassword_reset_session_success_message' => 'Your password has been successfully changed and session was reset.',
 
     'settings_changeEmail_form_title' => 'Change email address',
     'settings_changeEmail_form_title_tooltip' => 'Change the email address for your account here. A message with instructions on how to complete the change will be sent to the new email address.',
@@ -57,12 +59,7 @@ return [
     'settings_notificationPreferences_button_save' => 'Update',
     'settings_notificationPreferences_success_message' => 'Your notification preferences have been successfully updated.',
 
-    'settings_delete_account_warning_message_par1' => 'Please note that if you choose to delete your account, you will immediately lose access, and your data will be permanently deleted, '
-        . 'as outlined in our terms of service. We are unable to offer pro-rata refunds for any remaining subscription period.',
-    'settings_delete_account_warning_message_par2' => 'Alternatively, if you wish to pause your subscription without permanently deleting your account, you can cancel it instead. '
-        . 'Upon cancellation, you will immediately lose access, but we will securely store your account data for one year before automatic deletion. '
-        . 'You can reactivate your account at any time within one year of cancellation.',
-
+    'settings_delete_account_warning_message' => 'Please note that if you choose to delete your account, you will immediately lose access, and your data will be permanently deleted.',
 
     'settings_submit_account_deletion_button' => 'Confirm account deletion',
     'settings_account_deletion_warning_header' => 'Permanent account deletion',

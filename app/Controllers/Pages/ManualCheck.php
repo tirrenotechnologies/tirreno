@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -32,8 +32,6 @@ class ManualCheck extends \Tirreno\Controllers\Pages\Base {
         $postParams = tirreno('request')->isPost() ? $this->proceedPostRequest($this->apiKey) : [];
 
         $pageParams = [
-            'LOAD_AUTOCOMPLETE' => true,
-            'LOAD_DATATABLE'    => true,
             'HTML_FILE'         => 'manualCheck.html',
             'JS'                => 'manual_check.js',
             'HISTORY'           => tirreno('controllers')->manualCheck->getSearchHistory($this->operator->id),

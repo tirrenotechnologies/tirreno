@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -74,6 +74,25 @@ class Country extends \Tirreno\Models\Base implements \Tirreno\Interfaces\ApiKey
         $results = $this->execQuery($query, $params);
 
         return $results[0]['id'] ?? 0;
+    }
+
+    // WARN: gets key for `event_country`, not `countries`, should not be used in filterBaseParams()
+    public function getKeyById(int $rowId): ?int {
+        $params = [
+            ':row_id' => $rowId,
+        ];
+
+        $query = (
+            'SELECT
+                event_country.key
+            FROM
+                event_country
+            WHERE
+                event_country.id = :row_id
+            LIMIT 1'
+        );
+
+        return $this->execQuery($query, $params)[0]['key'] ?? null;
     }
 
     public function checkAccess(int $subjectId, int $apiKey): bool {

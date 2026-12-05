@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -24,7 +24,7 @@ class UserAgent extends \Tirreno\Controllers\Pages\Base {
         $this->assertCanEdit();
 
         return match (tirreno('utils')->conversion->getStringRequestParam('cmd')) {
-            'reenrichment' => tirreno('controllers')->enrichment->enrichEntity($apiKey),
+            'reenrichment' => tirreno('controllers')->enrichment->enrichEntityFromRequest($apiKey),
             default => []
         };
     }
@@ -33,9 +33,9 @@ class UserAgent extends \Tirreno\Controllers\Pages\Base {
         $this->assertCanView();
 
         $userAgentId    = tirreno('utils')->conversion->getIntUrlParam('userAgentId');
-        $hasAccess      = tirreno('controllers')->userAgent->checkIfOperatorHasAccess($userAgentId, $this->apiKey);
+        $this->apiKey = $this->requiredKeyIfAvailable($userAgentId, 'userAgent');
 
-        if (!$hasAccess) {
+        if (!$this->apiKey) {
             tirreno('response')->error(404);
         }
 
@@ -49,7 +49,6 @@ class UserAgent extends \Tirreno\Controllers\Pages\Base {
             'LOAD_DATATABLE'                => true,
             'LOAD_JVECTORMAP'               => true,
             'LOAD_ACCEPT_LANGUAGE_PARSER'   => true,
-            'LOAD_AUTOCOMPLETE'             => true,
             'HTML_FILE'                     => 'userAgent.html',
             'USER_AGENT'                    => $userAgent,
             'PAGE_TITLE'                    => $pageTitle,
@@ -66,8 +65,9 @@ class UserAgent extends \Tirreno\Controllers\Pages\Base {
         $this->assertCanView();
 
         $userAgentId = tirreno('utils')->conversion->getIntRequestParam('userAgentId');
-        $hasAccess = $this->controller->checkIfOperatorHasAccess($userAgentId, $this->apiKey);
-        if (!$hasAccess) {
+        $this->apiKey = $this->requiredKeyIfAvailable($userAgentId, 'userAgent');
+
+        if (!$this->apiKey) {
             tirreno('response')->error(404);
         }
 

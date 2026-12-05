@@ -5,14 +5,17 @@ const MAX_PHP_VERSION = '8.4.0';
 const MIN_MEMORY_LIM = 128 * 1024 * 1024;
 
 $logo = (
-'           888
+'
+           888
    888     888
    888
  88888888  888  888.d88 888.d88  .d88b.   88.d8b.    .d88b.
    888     888  888P"   888P"   d8P  Y8b  888 "88b  d88""88b
    888     888  888     888     88888888  888  888  888  888
    888     888  888     888     Y8b  .qq  888  888  888  888
-   888     888  888     888      d8bddr   888  888  R88  88P');
+   888     888  888     888      d8bddr   888  888  R88  88P
+   """     """  """     """       """"    """  """   """"""
+');
 
 $style = (
 '<style>
@@ -319,7 +322,7 @@ $steps = [
             ['description' => 'PHP version', 'status' => null],
             ['description' => 'Apache Rewrite (mod_rewrite)', 'status' => null],
             ['description' => 'PDO PostgreSQL driver', 'status' => null],
-            ['description' => 'Configuration folder (/config) read/write permission', 'status' => null],
+            ['description' => 'Set read/write permissions on the folders (/assets/logs/, /config/, /tmp/) and their files.', 'status' => null],
             ['description' => '.htaccess available', 'status' => null],
             ['description' => 'cURL', 'status' => null],
             ['description' => 'Memory limit (Min. 128MB)', 'status' => null],
@@ -485,8 +488,10 @@ function versionCheck(int $step, array &$steps): void {
 }
 
 function compatibilityCheck(int $step, array &$steps): void {
+    // @phpstan-ignore smaller.alwaysTrue, booleanAnd.alwaysTrue, greaterOrEqual.alwaysTrue
     $versionSuits = version_compare(PHP_VERSION, MIN_PHP_VERSION) >= 0 && version_compare(PHP_VERSION, MAX_PHP_VERSION) < 0;
     $steps[$step]['tasks'][0]['status'] = $versionSuits;
+    // @phpstan-ignore booleanNot.alwaysFalse
     if (!$versionSuits) {
         $steps[$step]['tasks'][0]['error'] = 'Current PHP version is ' . strval(PHP_VERSION) . '. Allowed PHP versions are greater than ' . strval(MIN_PHP_VERSION) . ' and lower than ' . strval(MAX_PHP_VERSION);
     }
@@ -503,37 +508,21 @@ function compatibilityCheck(int $step, array &$steps): void {
 
     $steps[$step]['tasks'][2]['status'] = extension_loaded('pdo_pgsql') && extension_loaded('pgsql');
 
-    try {
-        if (is_writable('../config')) {
-            $file = fopen('../config/local/config.local.ini', 'w');
-            if ($file !== false) {
-                fclose($file);
-                unlink('../config/local/config.local.ini');
-                $steps[$step]['tasks'][3]['status'] = true;
-            } else {
-                $steps[$step]['tasks'][3]['status'] = false;
-            }
-        } else {
-            $steps[$step]['tasks'][3]['status'] = false;
-        }
-    } catch (\Exception $e) {
-        $steps[$step]['tasks'][3]['status'] = false;
-    }
+    $steps[$step]['tasks'][3]['status'] = isDirWritable('../config/local/', 'config.local.ini') && isDirWritable('../assets/logs/') && isDirWritable('../tmp/');
 
     $steps[$step]['tasks'][4]['status'] = is_file('../.htaccess') && is_readable('../.htaccess');
 
     $steps[$step]['tasks'][5]['status'] = extension_loaded('curl');
 
-    $memoryLimit = @ini_get('memory_limit');
-    $memLim = $memoryLimit;
+    $memLim = ini_get('memory_limit') ?: '0';
     preg_match('#^(\d+)(\w+)$#', strtolower($memLim), $match);
-    $memLim = match ($match[2]) {
+    $memLim = match ($match[2] ?? null) {
         'g'     => intval($memLim) * 1024 * 1024 * 1024,
         'm'     => intval($memLim) * 1024 * 1024,
         'k'     => intval($memLim) * 1024,
         default => intval($memLim),
     };
-    $steps[$step]['tasks'][6]['status'] = $memLim >= MIN_MEMORY_LIM;
+    $steps[$step]['tasks'][6]['status'] = $memLim === -1 || $memLim >= MIN_MEMORY_LIM;
 }
 
 function dbConfig(int $step, array &$values, array &$steps): void {
@@ -556,10 +545,17 @@ function saveConfig(int $step, array $values, array &$steps): ?array {
             || (isset($_SERVER['SERVER_PORT']) && $_SERVER['SERVER_PORT'] == 443)
             || (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && strtolower($_SERVER['HTTP_X_FORWARDED_PROTO']) == 'https'); // loadbalancer
 
+
+        $user = rawurlencode($values['db_user']);
+        $pass = rawurlencode($values['db_pass']);
+        $name = rawurlencode($values['db_name']);
+        $host = $values['db_host'];
+        $port = $values['db_port'];
+
         $configData = [
             'FORCE_HTTPS'   => $forceHttps ? 'true' : 'false',
             'SITE'          => implode(',', $hosts),
-            'DATABASE_URL'  => "postgres://$values[db_user]:$values[db_pass]@$values[db_host]:$values[db_port]/$values[db_name]",
+            'DATABASE_URL'  => "postgres://$user:$pass@$host:$port/$name",
             'PEPPER'        => strval(bin2hex(random_bytes(32))),
         ];
 
@@ -868,6 +864,26 @@ function checkLatestVersion(): ?bool {
     } elseif (version_compare($version, $jsonResponse['version'], '<')) {
         return false;
     }
+
+    return true;
+}
+
+function isDirWritable(string $dir, ?string $filename = null): bool {
+    if (!is_dir($dir) || !is_writable($dir)) {
+        return false;
+    }
+
+    $filename ??= '.test-writable';
+    $testFile = rtrim($dir, '/') . '/' . $filename;
+
+    $file = fopen($testFile, 'w');
+
+    if (!$file) {
+        return false;
+    }
+
+    fclose($file);
+    unlink($testFile);
 
     return true;
 }

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -89,7 +89,7 @@ abstract class Base extends \Tirreno\Models\Base {
         $step = tirreno('constants')->CHART_RESOLUTION[tirreno('utils')->dateRange->getResolutionFromRequest()];
         // use offset shift because $startTs/$endTs compared with shifted ['ts']
         $offset = tirreno('utils')->timezones->getCurrentOperatorOffset();
-        $dateRange = tirreno('utils')->dateRange->getDatesRangeFromRequest($offset);
+        $dateRange = tirreno('utils')->timezones->localizeRangeForActiveOperator(tirreno('utils')->dateRange->getDatesRangeFromRequest());
 
         if (!$dateRange) {
             $now = time() + $offset;
@@ -143,14 +143,12 @@ abstract class Base extends \Tirreno\Models\Base {
             ];
         }
 
-        $offset = tirreno('utils')->timezones->getCurrentOperatorOffset();
-
         $params = [
             ':api_key'      => $apiKey,
             ':end_time'     => $dateRange['endDate'],
             ':start_time'   => $dateRange['startDate'],
             ':resolution'   => tirreno('utils')->dateRange->getResolutionFromRequest(),
-            ':offset'       => strval($offset),     // str for postgres
+            ':tz'           => tirreno('utils')->timezones->getCurrentOperatorTimezoneName(),
         ];
 
         return $this->execQuery($query, $params);

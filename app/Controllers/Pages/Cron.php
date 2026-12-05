@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -79,6 +79,8 @@ class Cron extends \Tirreno\Controllers\Pages\Base {
 
     public function afterroute(): void {
         //echo $this->response->render();
+        tirreno('utils')->routes->callExtra('CRON_AFTERROUTE');
+
         tirreno('log')->debug('whole route processing for %s in %f.', tirreno('request')->getUri(), tirreno('request')->getTimer($this->timer));
     }
 

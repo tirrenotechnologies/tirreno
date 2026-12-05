@@ -1,4 +1,4 @@
-import {replaceChildren} from './utils/Functions.js?v=0.10.1';
+import {replaceChildren} from './utils/Functions.js?v=1.0.0-alpha';
 
 export class Loader {
     constructor() {

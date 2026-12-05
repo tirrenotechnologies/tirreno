@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -46,6 +46,17 @@ class BlacklistRepository {
                         key = :key AND
                         event_email.email = :value AND
                         event_email.fraud_detected IS TRUE
+                        LIMIT 1;
+                ';
+                break;
+
+            case BlacklistType::Account:
+                $sql = 'SELECT 1
+                    FROM event_account
+                    WHERE
+                        key = :key AND
+                        event_account.userid = :value AND
+                        event_account.fraud IS TRUE
                         LIMIT 1;
                 ';
                 break;

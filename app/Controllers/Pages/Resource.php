@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -24,9 +24,9 @@ class Resource extends \Tirreno\Controllers\Pages\Base {
         $this->assertCanView();
 
         $resourceId = tirreno('utils')->conversion->getIntUrlParam('resourceId');
-        $hasAccess = tirreno('controllers')->resource->checkIfOperatorHasAccess($resourceId, $this->apiKey);
+        $this->apiKey = $this->requiredKeyIfAvailable($resourceId, 'resource');
 
-        if (!$hasAccess) {
+        if (!$this->apiKey) {
             tirreno('response')->error(404);
         }
 
@@ -44,7 +44,6 @@ class Resource extends \Tirreno\Controllers\Pages\Base {
             'LOAD_JVECTORMAP'               => true,
             'LOAD_UPLOT'                    => true,
             'LOAD_ACCEPT_LANGUAGE_PARSER'   => true,
-            'LOAD_AUTOCOMPLETE'             => true,
             'HTML_FILE'                     => 'resource.html',
             'RESOURCE'                      => $resource,
             'PAGE_TITLE'                    => $pageTitle,

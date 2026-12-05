@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -26,7 +26,6 @@ class Countries extends \Tirreno\Controllers\Pages\Base {
         return [
             'LOAD_JVECTORMAP'       => true,
             'LOAD_DATATABLE'        => true,
-            'LOAD_AUTOCOMPLETE'     => true,
             'HTML_FILE'             => 'countries.html',
             'JS'                    => 'countries.js',
             'INTERNAL_PAGE'         => true,
@@ -42,7 +41,7 @@ class Countries extends \Tirreno\Controllers\Pages\Base {
     public function getMap(): array {
         $this->assertCanView();
 
-        return $this->apiKey ? $this->controller->getMap($this->apiKey) : [];
+        return $this->controller->getMap($this->filterBaseParams());
     }
 
     public function getTimeFrameTotal(): array {

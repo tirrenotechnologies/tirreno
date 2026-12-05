@@ -1,4 +1,4 @@
-import {BaseGridWithPanel} from './BaseWithPanel.js?v=0.10.1';
+import {BaseGridWithPanel} from './BaseWithPanel.js?v=1.0.0-alpha';
 import {
     renderResourceWithQueryAndEventType,
     renderDeviceWithOs,
@@ -6,7 +6,7 @@ import {
     renderIpWithCountry,
     renderUserForEvent,
     renderTimestampForEvent,
-} from '../DataRenderers.js?v=0.10.1';
+} from '../DataRenderers.js?v=1.0.0-alpha';
 
 export class EventsGrid extends BaseGridWithPanel {
     // 7, 8 - invisible time and id columns to prevent sorting buttons appearance

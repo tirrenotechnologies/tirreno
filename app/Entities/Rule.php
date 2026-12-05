@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -66,7 +66,7 @@ class Rule {
 
     // not operator rule id -- uid!
     public static function getById(string $uid, int $key): ?self {
-        $rule = tirreno('models')->operatorsRules->getRuleWithOperatorValue($uid, tirreno('constants')->PRIMARY_RULES_SET_ID, $key);
+        $rule = tirreno('models')->operatorsRules->getRuleWithOperatorValue($uid, $key);
 
         return self::getFromQuery($rule, $key);
     }
@@ -90,7 +90,7 @@ class Rule {
     }
 
     public function localizeTimestamps(?string $timezone = null): void {
-        $timezone = tirreno('utils')->timezones->getTimezone($timezone ?? tirreno('session')->getCurrentOperator()?->timezone);
+        $timezone = tirreno('utils')->timezones->getTimezone($timezone ?? tirreno('session')->getCurrentOperator()->timezone);
         $utc = tirreno('utils')->timezones->getUtcTimezone();
 
         foreach ($this->tsFields as $prop) {

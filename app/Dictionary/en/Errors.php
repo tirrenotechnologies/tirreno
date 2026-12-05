@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -66,12 +66,14 @@ $baseErrors = [
     tirreno('utils')->errorCodes->PASSWORD_CONFIRMATION_MISSING    => 'Password confirmation is a mandatory field',
     tirreno('utils')->errorCodes->PASSWORDS_ARE_NOT_EQUAL          => 'New password and password confirmation do not match',
     tirreno('utils')->errorCodes->EMAIL_IS_NOT_NEW                 => 'The new email address is the same as the current one',
+    tirreno('utils')->errorCodes->RESET_SESSION_INVALID_VALUE      => 'Reset session value is invalid',
 
     tirreno('utils')->errorCodes->RENEW_KEY_CREATED                => 'We sent you an email with further instructions on how to reset your password',
     tirreno('utils')->errorCodes->RENEW_KEY_IS_NOT_CORRECT         => 'Renew key is incorrect  ¯\_ (ツ)_/¯',
     tirreno('utils')->errorCodes->RENEW_KEY_DOES_NOT_EXIST         => 'Renew key does not exist',
     tirreno('utils')->errorCodes->RENEW_KEY_WAS_EXPIRED            => 'Renew key has expired',
     tirreno('utils')->errorCodes->ACCOUNT_ACTIVATED                => 'Your password has been successfully changed. Please <a href="' . $base . '/login">login</a> with your new credentials and continue using the system.',
+    tirreno('utils')->errorCodes->ACCOUNT_ACTIVATED_RESET          => 'Your password has been successfully changed and all sessions have been reset. Please <a href="' . $base . '/login">login</a> with your new credentials and continue using the system.',
 
     tirreno('utils')->errorCodes->THERE_ARE_NO_EVENTS_YET          => 'No events from your application have been received yet',
     tirreno('utils')->errorCodes->THERE_ARE_NO_EVENTS_LAST_DAY     => 'There are no events from your application for more than 24 hours',

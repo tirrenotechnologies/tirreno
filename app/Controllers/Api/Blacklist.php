@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -18,7 +18,11 @@ declare(strict_types=1);
 namespace Tirreno\Controllers\Api;
 
 class Blacklist extends Endpoint {
+    protected string $endpoint = 'blacklistSearch';
+
     public function search(): void {
+        $this->assertCanView();
+
         $value = $this->getBodyProp('value', 'string');
 
         $itemFound = tirreno('models')->blacklistItems->searchBlacklistedItem($value, $this->apiKeyId);

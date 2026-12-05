@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -22,9 +22,11 @@ class FraudDetected {
         public bool $email,
         public bool $ip,
         public bool $phone,
+        public bool $account = false,
     ) {
     }
 
+    // TODO
     public function isBlacklisted(): bool {
         return $this->email || $this->ip || $this->phone;
     }

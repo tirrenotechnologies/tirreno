@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -110,6 +110,28 @@ class Timezones {
         $utcTime = new \DateTime('now', self::getUtcTimezone());
 
         return $operatorTimezone->getOffset($utcTime);
+    }
+
+    public static function getCurrentOperatorTimezoneName(): string {
+        return self::getTimezone(tirreno('utils')->routes->getCurrentRequestOperator()?->timezone)->getName();
+    }
+
+    public static function getServerTimezoneName(): string {
+        return date_default_timezone_get();
+    }
+
+    public static function localizeRangeForActiveOperator(?array $range): ?array {
+        if (!$range) {
+            return $range;
+        }
+
+        foreach (['startDate', 'endDate'] as $k) {
+            if (isset($range[$k])) {
+                $range[$k] = self::localizeForActiveOperator($range[$k]);
+            }
+        }
+
+        return $range;
     }
 
     public static function getCurrentOperatorOffset(): int {

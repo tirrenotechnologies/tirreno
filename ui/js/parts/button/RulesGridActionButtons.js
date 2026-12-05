@@ -1,14 +1,14 @@
-import {handleAjaxError} from '../utils/ErrorHandler.js?v=0.10.1';
-import {getRuleClass} from '../utils/String.js?v=0.10.1';
-import {Tooltip} from '../Tooltip.js?v=0.10.1';
-import {BaseButton} from './BaseButton.js?v=0.10.1';
-import {replaceChildren} from '../utils/Functions.js?v=0.10.1';
+import {handleAjaxError} from '../utils/ErrorHandler.js?v=1.0.0-alpha';
+import {getRuleClass} from '../utils/String.js?v=1.0.0-alpha';
+import {Tooltip} from '../Tooltip.js?v=1.0.0-alpha';
+import {BaseButton} from './BaseButton.js?v=1.0.0-alpha';
+import {replaceChildren} from '../utils/Functions.js?v=1.0.0-alpha';
 import {
     renderClickableUser,
     renderProportion,
     renderRulePlayResult,
-} from '../DataRenderers.js?v=0.10.1';
-import {closest} from '../utils/Functions.js?v=0.10.1';
+} from '../DataRenderers.js?v=1.0.0-alpha';
+import {closest} from '../utils/Functions.js?v=1.0.0-alpha';
 
 export class RulesGridActionButtons extends BaseButton {
     constructor(tableId) {

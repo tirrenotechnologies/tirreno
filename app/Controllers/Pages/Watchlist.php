@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -31,7 +31,6 @@ class Watchlist extends \Tirreno\Controllers\Pages\Base {
             'IMPORTANT_USERS'               => $users,
             'LOAD_DATATABLE'                => true,
             'LOAD_UPLOT'                    => true,
-            'LOAD_AUTOCOMPLETE'             => true,
             'LOAD_ACCEPT_LANGUAGE_PARSER'   => true,
             'HTML_FILE'                     => 'watchlist.html',
             'JS'                            => 'watchlist.js',

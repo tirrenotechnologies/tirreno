@@ -49,18 +49,14 @@ final class BaseQueryApplyOrderTest extends TestCase {
     }
 
     public function testApplyOrderUsesRequestOrderForAllowedColumns(): void {
-        $this->f3->set('GET.columns', [
-            ['data' => 'event.country'],
-            ['data' => 'event.lastseen'],
-        ]);
-
+        // The grid sends the column name itself, not a DataTables column index.
         $this->f3->set('GET.order', [
             [
-                'column' => 1,
+                'col' => 'event.lastseen',
                 'dir' => 'desc',
             ],
             [
-                'column' => 0,
+                'col' => 'event.country',
                 'dir' => 'asc',
             ],
         ]);
@@ -80,13 +76,9 @@ final class BaseQueryApplyOrderTest extends TestCase {
     }
 
     public function testApplyOrderIgnoresDisallowedColumns(): void {
-        $this->f3->set('GET.columns', [
-            ['data' => 'event.password'],
-        ]);
-
         $this->f3->set('GET.order', [
             [
-                'column' => 0,
+                'col' => 'event.password',
                 'dir' => 'asc',
             ],
         ]);
@@ -105,14 +97,10 @@ final class BaseQueryApplyOrderTest extends TestCase {
         );
     }
 
-    public function testApplyOrderTreatsUnknownDirectionAsDesc(): void {
-        $this->f3->set('GET.columns', [
-            ['data' => 'event.country'],
-        ]);
-
+    public function testApplyOrderIgnoresUnknownDirection(): void {
         $this->f3->set('GET.order', [
             [
-                'column' => 0,
+                'col' => 'event.country',
                 'dir' => 'foobar',
             ],
         ]);
@@ -126,7 +114,7 @@ final class BaseQueryApplyOrderTest extends TestCase {
         $query->exposeApplyOrder($sql);
 
         $this->assertSame(
-            'SELECT * FROM event ORDER BY event.country DESC',
+            'SELECT * FROM event ORDER BY event.id ASC',
             $sql
         );
     }

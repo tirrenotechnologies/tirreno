@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -87,5 +87,18 @@ class Permissions extends \Tirreno\Models\Base {
         );
 
         $this->execQuery($query, $params);
+    }
+
+    public function getAllPermissions(): array {
+        $query = (
+            'SELECT
+                dshb_permissions.id,
+                dshb_permissions.value,
+                dshb_permissions.name
+            FROM
+                dshb_permissions'
+        );
+
+        return $this->execQuery($query, null);
     }
 }

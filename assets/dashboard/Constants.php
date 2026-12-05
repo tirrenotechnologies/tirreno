@@ -37,10 +37,10 @@ class Constants extends \Tirreno\Assets\Constants {
     public const MAX_TOOLTIP_LENGTH = 121;
     public const MAX_STRING_LENGTH_ERROR_TYPE = 10;
 
-    public const COLOR_RED    = '#FB6E88';
-    public const COLOR_GREEN  = '#25EAB5';
-    public const COLOR_YELLOW = '#F5B944';
-    public const COLOR_PURPLE = '#BE95EB';
+    public const COLOR_RED    = '#E98698';
+    public const COLOR_GREEN  = '#8EA848';
+    public const COLOR_YELLOW = '#D9B959';
+    public const COLOR_PURPLE = '#D9BFF6';
 
     public const COLOR_LIGHT_GREEN = 'rgba(64,220,97,0.03)';
     public const COLOR_LIGHT_YELLOW = 'rgba(225,224,137,0.03)';

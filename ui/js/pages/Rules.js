@@ -1,10 +1,10 @@
-import {BasePage} from './Base.js?v=0.10.1';
-import {ThresholdsForm} from '../parts/ThresholdsForm.js?v=0.10.1';
-import {InstantSearch} from '../parts/InstantSearch.js?v=0.10.1';
-import {ApplyRulesPresetPopUp} from '../parts/popup/ApplyRulesPresetPopUp.js?v=0.10.1';
-import {RulesGridActionButtons} from '../parts/button/RulesGridActionButtons.js?v=0.10.1';
-import {RulesGrid} from '../parts/grid/Rules.js?v=0.10.1';
-import {fireEvent} from '../parts/utils/Event.js?v=0.10.1';
+import {BasePage} from './Base.js?v=1.0.0-alpha';
+import {ThresholdsForm} from '../parts/ThresholdsForm.js?v=1.0.0-alpha';
+import {InstantSearch} from '../parts/InstantSearch.js?v=1.0.0-alpha';
+import {ApplyRulesPresetPopUp} from '../parts/popup/ApplyRulesPresetPopUp.js?v=1.0.0-alpha';
+import {RulesGridActionButtons} from '../parts/button/RulesGridActionButtons.js?v=1.0.0-alpha';
+import {RulesGrid} from '../parts/grid/Rules.js?v=1.0.0-alpha';
+import {fireEvent} from '../parts/utils/Event.js?v=1.0.0-alpha';
 
 export class RulesPage extends BasePage {
     constructor() {

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -21,7 +21,6 @@ class AccountEntity {
     public function __construct(
         public int $apiKeyId,
         public string $userName,
-        public string $lastIp,
         public ?string $fullName,
         public ?string $firstName,
         public ?string $lastName,

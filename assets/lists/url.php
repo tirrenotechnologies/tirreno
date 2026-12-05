@@ -58,7 +58,6 @@ return [
     '/solr',
     '/var',
     '/var/www',
-    '/wp-admin',
     '/wp-content',
     '/wp-head',
     '/wp-header',

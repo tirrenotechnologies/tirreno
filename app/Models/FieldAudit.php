@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -46,6 +46,24 @@ class FieldAudit extends \Tirreno\Models\Base implements \Tirreno\Interfaces\Api
         $results = $this->execQuery($query, $params);
 
         return $results[0] ?? [];
+    }
+
+    public function getKeyById(int $rowId): ?int {
+        $params = [
+            ':row_id' => $rowId,
+        ];
+
+        $query = (
+            'SELECT
+                event_field_audit.key
+            FROM
+                event_field_audit
+            WHERE
+                event_field_audit.id = :row_id
+            LIMIT 1'
+        );
+
+        return $this->execQuery($query, $params)[0]['key'] ?? null;
     }
 
     public function checkAccess(int $subjectId, int $apiKey): bool {

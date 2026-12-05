@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -64,6 +64,7 @@ class ErrorCodes {
     public const PASSWORD_CONFIRMATION_MISSING = 653;
     public const PASSWORDS_ARE_NOT_EQUAL = 654;
     public const EMAIL_IS_NOT_NEW = 655;
+    public const RESET_SESSION_INVALID_VALUE = 656;
 
     //Password recovering
     public const RENEW_KEY_CREATED = 660;
@@ -71,6 +72,7 @@ class ErrorCodes {
     public const RENEW_KEY_IS_NOT_CORRECT = 662;
     public const RENEW_KEY_WAS_EXPIRED = 663;
     public const ACCOUNT_ACTIVATED = 664;
+    public const ACCOUNT_ACTIVATED_RESET = 665;
 
     //Account messages
     public const THERE_ARE_NO_EVENTS_YET = 670;

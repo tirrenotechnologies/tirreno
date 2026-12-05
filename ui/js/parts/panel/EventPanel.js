@@ -1,5 +1,5 @@
-import {BasePanel} from './BasePanel.js?v=0.10.1';
-import {defined} from '../utils/Functions.js?v=0.10.1';
+import {BasePanel} from './BasePanel.js?v=1.0.0-alpha';
+import {defined} from '../utils/Functions.js?v=1.0.0-alpha';
 import {
     renderTime,
     renderHttpCode,
@@ -36,7 +36,7 @@ import {
     renderUserLastname,
     renderIpType,
     renderJsonTextarea,
-} from '../DataRenderers.js?v=0.10.1';
+} from '../DataRenderers.js?v=1.0.0-alpha';
 
 export class EventPanel extends BasePanel {
     constructor(eventParams = null) {
@@ -90,6 +90,7 @@ export class EventPanel extends BasePanel {
             score_updated_at:   data.score_updated_at,
             score:              data.score,
             fraud:              data.fraud,
+            added_to_review:    data.added_to_review,
         };
         data.user_id              = renderClickableImportantUserWithScore(current_email_record, 'long');
         data.accounttitle         = renderUserId(data.accounttitle);

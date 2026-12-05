@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -31,7 +31,8 @@ class OperatorsRoles extends \Tirreno\Models\Base {
                 role, operator
             ) VALUES (
                 :role, :operator
-            ) ON CONFLICT DO NOTHING
+            ) ON CONFLICT (operator, role) DO UPDATE
+            SET role = EXCLUDED.role
             RETURNING id'
         );
 
@@ -114,6 +115,20 @@ class OperatorsRoles extends \Tirreno\Models\Base {
         );
 
         return $this->execQuery($query, $params);
+    }
+
+    public function getAllOperatorsRoles(): array {
+        $query = (
+            'SELECT
+                dshb_operators_roles.id,
+                dshb_operators_roles.role,
+                dshb_operators_roles.operator
+            FROM
+                dshb_operators_roles
+            ORDER BY dshb_operators_roles.id ASC'
+        );
+
+        return $this->execQuery($query, null);
     }
 
     public function checkPagePermission(string $permissionValue, string $pageName, int $operatorId): bool {

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -57,24 +57,6 @@ class Cron {
         $hour = tirreno('utils')->conversion->intValCheckEmpty($hour, 0);
 
         return $hour >= self::NOTIFICATION_WINDOW_HOUR_START && $hour < self::NOTIFICATION_WINDOW_HOUR_END;
-    }
-
-    public static function sendUnreviewedItemsReminderEmail(string $name, string $email, int $reviewCount): bool {
-        $audit = \Audit::instance();
-        if (!$audit->email($email, true)) {
-            return false;
-        }
-
-        $subject = tirreno('storage')->get('UnreviewedItemsReminder_email_subject');
-        $subject = sprintf($subject, $reviewCount);
-
-        $message = tirreno('storage')->get('UnreviewedItemsReminder_email_body');
-        $url = tirreno('utils')->variables->getHostWithProtocolAndBase();
-        $message = sprintf($message, $name, $email, $reviewCount, $url);
-
-        tirreno('utils')->mailer->send($name, $email, $subject, $message);
-
-        return true;
     }
 
     public static function printLogs(array $logs): void {

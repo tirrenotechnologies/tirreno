@@ -1,11 +1,11 @@
-import {TotalTile} from './TotalTile.js?v=0.10.1';
-import {getQueryParams} from './utils/DataSource.js?v=0.10.1';
-import {handleAjaxError} from './utils/ErrorHandler.js?v=0.10.1';
-import {fireEvent} from './utils/Event.js?v=0.10.1';
+import {TotalTile} from './TotalTile.js?v=1.0.0-alpha';
+import {getQueryParams} from './utils/DataSource.js?v=1.0.0-alpha';
+import {handleAjaxError} from './utils/ErrorHandler.js?v=1.0.0-alpha';
+import {fireEvent} from './utils/Event.js?v=1.0.0-alpha';
 import {
     mapKeys,
     hasOwn,
-} from './utils/Functions.js?v=0.10.1';
+} from './utils/Functions.js?v=1.0.0-alpha';
 
 export class Map {
     constructor(mapParams) {
@@ -32,7 +32,7 @@ export class Map {
                 regions: [
                     {
                         values: {},
-                        scale: ['#4e6964', '#25EAB5'],
+                        scale: ['#4e6964', '#8ea848'],
                         normalizeFunction: 'polynomial'
                     }
                 ]
@@ -43,7 +43,7 @@ export class Map {
                     fill: '#575675'
                 },
                 selected: {
-                    fill: '#25EAB5'
+                    fill: '#8EA848'
                 }
             },
 
@@ -54,7 +54,7 @@ export class Map {
                 onRegionClick(code);
             },
 
-            backgroundColor: '#131220'
+            backgroundColor: '#131420'
         });
 
         const onDateFilterChanged = this.onDateFilterChanged.bind(this);

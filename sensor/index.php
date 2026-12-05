@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -29,10 +29,30 @@ if (file_exists(__DIR__ . '/../vendor/autoload.php')) {
     require __DIR__ . '/../libs/matomo/device-detector/autoload.php';
 }
 
-// Register autoloader
 spl_autoload_register(function (string $className): void {
-    require_once __DIR__ . '/src/' . str_replace(['Sensor\\', '\\'], ['', '/'], $className) . '.php';
+    $namespaces = [
+        'Sensor\\' => '/src/',
+        'TirrenoEnterprise\\Sensor\\' => '/../libs/tirreno/tirreno-enterprise/sensor/',
+    ];
+
+    foreach ($namespaces as $namespace => $path) {
+        if (str_starts_with($className, $namespace)) {
+            $filename = __DIR__ . $path . str_replace([$namespace, '\\'], ['', '/'], $className) . '.php';
+
+            if (is_file($filename)) {
+                require_once $filename;
+            }
+
+            break;
+        }
+    }
 });
+
+include __DIR__ . '/src/sensor.php';
+
+if (class_exists('\TirrenoEnterprise\Sensor\Load')) {
+    (new \TirrenoEnterprise\Sensor\Load())->init();
+}
 
 $requestStartTime = new \DateTime('now');
 

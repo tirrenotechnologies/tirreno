@@ -1,6 +1,6 @@
-import {BaseGrid} from './Base.js?v=0.10.1';
-import {fireEvent} from '../utils/Event.js?v=0.10.1';
-import {closest} from '../utils/Functions.js?v=0.10.1';
+import {BaseGrid} from './Base.js?v=1.0.0-alpha';
+import {fireEvent} from '../utils/Event.js?v=1.0.0-alpha';
+import {closest} from '../utils/Functions.js?v=1.0.0-alpha';
 
 export class BaseGridWithPanel extends BaseGrid {
     constructor(gridParams) {
@@ -9,6 +9,20 @@ export class BaseGridWithPanel extends BaseGrid {
         this.config = gridParams;
         this.markerClass = 'marker';
 
+        this.defineEvents();
+
+        this.panelType = gridParams.panelType;
+
+        this.currentPanel = this.allPanels[this.panelType];
+
+        const onDetailsPanelClosed = this.onDetailsPanelClosed.bind(this);
+        window.addEventListener(this.currentPanel.closedEvent, onDetailsPanelClosed, false);
+
+        const onTableRowClicked = this.onTableRowClicked.bind(this);
+        window.addEventListener(this.currentPanel.rowClicked, onTableRowClicked, false);
+    }
+
+    defineEvents() {
         this.allPanels = {
             'field': {
                 id:             'field-card',
@@ -47,16 +61,6 @@ export class BaseGridWithPanel extends BaseGrid {
                 rowClicked:     'phoneTableRowClicked',
             },
         };
-
-        this.panelType = gridParams.panelType;
-
-        this.currentPanel = this.allPanels[this.panelType];
-
-        const onDetailsPanelClosed = this.onDetailsPanelClosed.bind(this);
-        window.addEventListener(this.currentPanel.closedEvent, onDetailsPanelClosed, false);
-
-        const onTableRowClicked = this.onTableRowClicked.bind(this);
-        window.addEventListener(this.currentPanel.rowClicked, onTableRowClicked, false);
     }
 
     drawCallback(settings) {
@@ -84,6 +88,11 @@ export class BaseGridWithPanel extends BaseGrid {
             return;
         }
 
+        // hyperlink cell -> onTableRowClick navigates, panel stays untouched
+        if (closest(e.target, 'a[href]')) {
+            return;
+        }
+
         e.preventDefault();
 
         const row    = closest(e.target, 'tr');
@@ -91,6 +100,25 @@ export class BaseGridWithPanel extends BaseGrid {
         const data   = {itemId: itemId};
 
         fireEvent(this.currentPanel.rowClicked, data);
+    }
+
+    // same as BaseGrid, but the link is taken from the clicked cell, not the whole row
+    onTableRowClick(event) {
+        const selection = window.getSelection();
+        if ('Range' === selection.type) {
+            return;
+        }
+
+        const link = closest(event.target, 'a[href]');
+
+        if (link) {
+            event.preventDefault();
+            if (event.ctrlKey || event.metaKey) {
+                window.open(link.href, '_blank');
+            } else {
+                window.location.href = link.href;
+            }
+        }
     }
 
     onTableRowClicked(e) {

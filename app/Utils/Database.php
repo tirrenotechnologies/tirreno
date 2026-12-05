@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -62,23 +62,26 @@ class Database {
         //$schm = $parts['scheme'] ?? '';
         $host = $parts['host'] ?? '';
         $port = $parts['port'] ?? 5432;
-        $user = $parts['user'] ?? '';
-        $pass = $parts['pass'] ?? '';
-        $path = $parts['path'] ?? '';
+        $user = rawurldecode($parts['user'] ?? '');
+        $pass = rawurldecode($parts['pass'] ?? '');
+        $path = rawurldecode(ltrim($parts['path'] ?? '', '/'));
 
         if (!$host || !$port || !$user || !$pass || !$path) {
             throw new \InvalidArgumentException('Invalid DSN format');
         }
 
-        $database = ltrim($path, '/');
-
-        $dsn = sprintf('pgsql:host=%s;port=%s;dbname=%s', $host, $port, $database);
+        $dsn = sprintf('pgsql:host=%s;port=%s;dbname=%s', $host, $port, $path);
         $options = [
             \PDO::ATTR_ERRMODE => \PDO::ERRMODE_EXCEPTION,
         ];
 
         try {
-            return new \DB\SQL($dsn, $user, $pass, $options);
+            $db = new \DB\SQL($dsn, $user, $pass, $options);
+            if (!tirreno('storage')->get('PRINT_SQL_LOG_AFTER_EACH_SCRIPT_CALL')) {
+                $db->log(false);
+            }
+
+            return $db;
         } catch (\Exception $e) {
             throw new \Exception('Failed to establish database connection: ' . $e->getMessage());
         }

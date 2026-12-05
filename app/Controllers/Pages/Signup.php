@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -47,7 +47,7 @@ class Signup extends \Tirreno\Controllers\Pages\Base {
             $operatorId = $this->addUser($params);
 
             $apiKey = $this->addDefaultApiKey($operatorId);
-            tirreno('controllers')->rules->applyRulesPresetById($params['rules-preset'], tirreno('constants')->PRIMARY_RULES_SET_ID, $apiKey);
+            tirreno('controllers')->rules->applyRulesPresetById($params['rules-preset'], $apiKey);
             //$this->sendActivationEmail($operatorId);
             $pageParams['SUCCESS_CODE'] = tirreno('utils')->errorCodes->ACCOUNT_CREATED;
         }
@@ -71,16 +71,17 @@ class Signup extends \Tirreno\Controllers\Pages\Base {
         return array_merge($pageParams, $postParams);
     }
 
-    private function addDefaultApiKey(int $operatorId): int {
+    protected function addDefaultApiKey(int $operatorId): int {
         $skipEnrichingAttr = json_encode(array_keys(tirreno('constants')->ENRICHING_ATTRIBUTES));
 
         return tirreno('models')->apiKeys->insertRecord($skipEnrichingAttr, true, $operatorId);
     }
 
     protected function addUser(array $data): int {
-        $operatorId = tirreno('models')->operator->insertRecord($data['password'], $data['email'], $data['timezone']);
+        $operatorId = tirreno('controllers')->operator->addOperator($data['password'], $data['email'], $data['timezone']);
         tirreno('utils')->operatorAccess->addOperatorRoleById(tirreno('constants')->GUEST_ROLE_ID, $operatorId);
-        tirreno('utils')->operatorAccess->addOperatorRoleById(tirreno('constants')->OPERATOR_ROLE_ID, $operatorId);
+        //tirreno('utils')->operatorAccess->addOperatorRoleById(tirreno('constants')->OPERATOR_ROLE_ID, $operatorId);
+        tirreno('utils')->operatorAccess->addOperatorRoleById(tirreno('constants')->SUPERUSER_ROLE_ID, $operatorId);
 
         return $operatorId;
     }

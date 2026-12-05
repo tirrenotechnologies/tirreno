@@ -1,19 +1,19 @@
-import {Loader} from '../Loader.js?v=0.10.1';
-import {Tooltip} from '../Tooltip.js?v=0.10.1';
-import {fireEvent} from '../utils/Event.js?v=0.10.1';
-import {getQueryParams} from '../utils/DataSource.js?v=0.10.1';
-import {handleAjaxError} from '../utils/ErrorHandler.js?v=0.10.1';
-import {formatKiloValue} from '../utils/String.js?v=0.10.1';
-import {TotalTile} from '../TotalTile.js?v=0.10.1';
-import {renderTotalFrame} from '../DataRenderers.js?v=0.10.1';
-import {Constants} from '../utils/Constants.js?v=0.10.1';
-import {Clock} from '../Clock.js?v=0.10.1';
+import {Loader} from '../Loader.js?v=1.0.0-alpha';
+import {Tooltip} from '../Tooltip.js?v=1.0.0-alpha';
+import {fireEvent} from '../utils/Event.js?v=1.0.0-alpha';
+import {getQueryParams} from '../utils/DataSource.js?v=1.0.0-alpha';
+import {handleAjaxError} from '../utils/ErrorHandler.js?v=1.0.0-alpha';
+import {formatKiloValue} from '../utils/String.js?v=1.0.0-alpha';
+import {TotalTile} from '../TotalTile.js?v=1.0.0-alpha';
+import {renderTotalFrame} from '../DataRenderers.js?v=1.0.0-alpha';
+import {Constants} from '../utils/Constants.js?v=1.0.0-alpha';
+import {Clock} from '../Clock.js?v=1.0.0-alpha';
 import {
     replaceChildren,
     closest,
     inArray,
     mapKeys,
-} from '../utils/Functions.js?v=0.10.1';
+} from '../utils/Functions.js?v=1.0.0-alpha';
 
 export class BaseGrid {
     constructor(gridParams) {
@@ -103,6 +103,23 @@ export class BaseGrid {
 
         const config = {
             ajax: function(data, callback, settings) {
+                const order = [];
+
+                if (data.order && data.order.length) {
+                    for (let i = 0; i < data.order.length; i++) {
+                        const orderData = data.order[i];
+
+                        order.push({
+                            col: data.columns[orderData.column].data,
+                            dir: orderData.dir
+                        });
+                    }
+                }
+                if (order) {
+                    data.order = order;
+                }
+                delete data.columns;
+
                 $.ajax({
                     url: url,
                     method: 'POST',

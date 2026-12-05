@@ -11,11 +11,8 @@ SET row_security = off;
 SET default_tablespace = '';
 SET default_table_access_method = heap;
 
-
 -- Extensions --
 CREATE EXTENSION IF NOT EXISTS citext;
-CREATE EXTENSION IF NOT EXISTS pg_stat_statements;
-CREATE EXTENSION IF NOT EXISTS pgcrypto;
 
 
 -- Types --

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -28,106 +28,42 @@ class Mailer {
         }
 
         $toName = $toName ?? '';
-        $data = null;
-        if (tirreno('utils')->variables->getMailPassword()) {
-            $data = self::sendByMailgun($toAddress, $toName, $subj, $msg, $html);
-        }
 
-        if ($data === null || !$data['success']) {
-            $data = self::sendByNativeMail($toAddress, $toName, $subj, $msg);
-        }
-
-        return $data;
+        return self::sendByNativeMail($toAddress, $toName, $subj, $msg);
     }
 
-    private static function sendByMailgun(string $toAddress, string $toName, string $subj, string $msg, bool $html): array {
-        $fromName = tirreno('constants')->MAIL_FROM_NAME;
-        $smtpDebug = tirreno('storage')->get('SMTP_DEBUG');
+    protected static function sendByNativeMail(string $toAddress, string $toName, string $subj, string $msg): array {
         $fromAddress = tirreno('utils')->variables->getMailLogin();
-        $mailLogin = tirreno('utils')->variables->getMailLogin();
-        $mailPassword = tirreno('utils')->variables->getMailPassword();
 
-        if ($fromAddress === null) {
-            return [
-                'success' => false,
-                'message' => 'Admin email is not set.',
+        $success = false;
+
+        if ($fromAddress) {
+            $headers = [
+                'MIME-Version: 1.0',
+                'Content-type: text/html; charset=utf-8',
+                sprintf('From: %s <%s>', tirreno('constants')->MAIL_FROM_NAME, $fromAddress),
+                sprintf('Reply-To: %s', $fromAddress),
+                sprintf('X-Mailer: PHP/%s', phpversion()),
             ];
+
+            $headers = implode("\r\n", $headers);
+
+            tirreno('log')->debug('Send email debug sendmail_path = %s.', ini_get('sendmail_path'));
+
+            $success = mail($toAddress, $subj, $msg, $headers);
         }
 
-        $mail = new \PHPMailer\PHPMailer\PHPMailer(true);
+        $status = $success ? 'Sent' : ($fromAddress ? 'Failed' : 'Admin email is not set.');
 
-        try {
-            //Server settings
-            $mail->SMTPDebug = $smtpDebug;                                              //Enable verbose debug output
-            $mail->isSMTP();                                                            //Send using SMTP
-            $mail->Host = tirreno('constants')->MAIL_HOST;                              //Set the SMTP server to send through
-            $mail->SMTPAuth = true;                                                     //Enable SMTP authentication
-            $mail->Username = $mailLogin;                                               //SMTP username
-            $mail->Password = $mailPassword;                                            //SMTP password
-            $mail->SMTPSecure = \PHPMailer\PHPMailer\PHPMailer::ENCRYPTION_STARTTLS;    //Enable implicit TLS encryption
-            $mail->Port = 587;                                                          //TCP port to connect to; use 587 if you have set `SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS`
+        tirreno('log')->file('mail', '%s to: %s; subject: %s; %s', $status, $toAddress, $subj, $msg);
 
-            //Recipients
-            $mail->setFrom($fromAddress, $fromName);
-            $mail->addAddress($toAddress, $toName);                                     //Add a recipient
-            $mail->addReplyTo($fromAddress, $fromName);
-
-            //Content
-            $mail->isHTML($html);                                                       //Set email format to HTML
-            $mail->Subject = $subj;
-            $mail->Body = $msg;
-
-            $mail->send();
-
-            $success = true;
-            $msg = 'Message has been sent';
-        } catch (\Exception $e) {
-            $success = false;
-            $msg = "Message could not be sent. Mailer Error: {$mail->ErrorInfo}";
+        if (!$success) {
+            tirreno('log')->debug('Mail %s to: %s; subject: %s; %s', $status, $toAddress, $subj, $msg);
         }
 
         return [
-            'success' => $success,
-            'message' => $msg,
-        ];
-    }
-
-    private static function sendByNativeMail(string $toAddress, string $toName, string $subj, string $msg): array {
-        $sendMailPath = tirreno('constants')->MAIL_SEND_BIN;
-
-        if (!file_exists($sendMailPath) || !is_executable($sendMailPath)) {
-            return [
-                'success' => false,
-                'message' => 'Sendmail is not installed. Cannot send email.',
-            ];
-        }
-
-        $fromName = tirreno('constants')->MAIL_FROM_NAME;
-        $fromAddress = tirreno('utils')->variables->getMailLogin();
-
-        if ($fromAddress === null) {
-            return [
-                'success' => false,
-                'message' => 'Admin email is not set.',
-            ];
-        }
-
-        $headers = [
-            'MIME-Version: 1.0',
-            'Content-type: text/html; charset=utf-8',
-            sprintf('From: %s <%s>', $fromName, $fromAddress),
-            sprintf('Reply-To: %s', $fromAddress),
-            sprintf('X-Mailer: PHP/%s', phpversion()),
-        ];
-
-        $headers = implode("\r\n", $headers);
-
-        $success = mail($toAddress, $subj, $msg, $headers);
-        $msg = $success ? 'Message sent' : 'Error occurred';
-
-        return [
-            'success' => $success,
-            'message' => $msg,
+            'success'   => $success,
+            'message'   => $status,
         ];
     }
 }

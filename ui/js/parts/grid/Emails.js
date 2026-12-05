@@ -1,10 +1,10 @@
-import {BaseGridWithPanel} from './BaseWithPanel.js?v=0.10.1';
+import {BaseGridWithPanel} from './BaseWithPanel.js?v=1.0.0-alpha';
 import {
     renderBoolean,
     renderReputation,
     renderEmail,
     renderDefaultIfEmptyElement,
-} from '../DataRenderers.js?v=0.10.1';
+} from '../DataRenderers.js?v=1.0.0-alpha';
 
 export class EmailsGrid extends BaseGridWithPanel {
     get orderConfig() {

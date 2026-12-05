@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -25,11 +25,18 @@ class Home extends \Tirreno\Controllers\Pages\Base {
 
         return [
             'LOAD_DATATABLE'    => true,
-            'LOAD_AUTOCOMPLETE' => true,
             'HTML_FILE'         => 'home.html',
             'JS'                => 'dashboard.js',
             'INTERNAL_PAGE'     => true,
         ];
+    }
+
+    public function getDashboardHeatmap(): array {
+        $this->assertCanView();
+
+        $dateRange = tirreno('utils')->dateRange->getDatesRangeFromRequest();
+
+        return $this->apiKey ? $this->controller->getHeatmap($dateRange, $this->apiKey) : [];
     }
 
     public function getDashboardStat(): array {

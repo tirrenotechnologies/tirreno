@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -32,6 +32,8 @@ class RolesPermissions extends \Tirreno\Models\Base {
             ) VALUES (
                 :role, :permission
             )
+            ON CONFLICT (role, permission) DO UPDATE
+            SET permission = EXCLUDED.permission
             RETURNING id'
         );
 
@@ -93,6 +95,27 @@ class RolesPermissions extends \Tirreno\Models\Base {
         );
 
         return $this->execQuery($query, $params);
+    }
+
+    public function getByRoleAndPermission(int $permissionId, int $roleId): ?array {
+        $params = [
+            ':role' => $roleId,
+            ':permission' => $permissionId,
+        ];
+
+        $query = (
+            'SELECT
+                dshb_roles_permissions.id,
+                dshb_roles_permissions.role,
+                dshb_roles_permissions.permission
+            FROM
+                dshb_roles_permissions
+            WHERE
+                dshb_roles_permissions.role = :role AND
+                dshb_roles_permissions.permission = :permission'
+        );
+
+        return $this->execQuery($query, $params)[0] ?? null;
     }
 
     public function removeRolePermissionById(int $rolePermissionId): void {

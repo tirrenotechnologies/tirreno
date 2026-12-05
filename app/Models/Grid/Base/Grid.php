@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -32,7 +32,7 @@ abstract class Grid extends \Tirreno\Models\Base {
     protected function getGrid(int $apiKey, ?string $ids = null, array $idsParams = []): array {
         $this->setIds($ids, $idsParams, $apiKey);
 
-        $draw = tirreno('request')->getRequestParam('draw') ?? 1;
+        $draw = tirreno('utils')->conversion->getIntRequestParam('draw') ?? 1;
         $data = $this->getData();
         $total = $this->getTotal();
 

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -41,14 +41,14 @@ class FieldAudits extends \Tirreno\Controllers\Services\Base {
         ];
     }
 
-    public function getTrailList(int $apiKey): array {
+    public function getTrailList(array $filteredParams): array {
         $map = [
             'userId'        => 'getDataByUserId',
             'resourceId'    => 'getDataByResourceId',
             'fieldId'       => 'getDataByFieldId',
         ];
 
-        $result = $this->idMapIterate($map, tirreno('grids')->fieldAuditTrail, $apiKey);
+        [$result, $apiKey] = $this->idMapIterate($filteredParams, $map, tirreno('grids')->fieldAuditTrail);
 
         $ids = array_column($result['data'], 'field_audit_id');
         if ($ids && tirreno('utils')->variables->getRecalculateTotalsOnVisit()) {

@@ -1,6 +1,5 @@
 # tirreno
 
-[![Codacy Badge](https://app.codacy.com/project/badge/Grade/ec30c28f67de476f8b98d2798079bdf0)](https://app.codacy.com/gh/TirrenoTechnologies/tirreno/dashboard?utm_source=gh&utm_medium=referral&utm_content=&utm_campaign=Badge_grade)
 [![Docker Pulls](https://img.shields.io/docker/pulls/tirreno/tirreno?style=flat)](https://hub.docker.com/r/tirreno/tirreno/)
 
 <p align="center">
@@ -11,15 +10,23 @@
 
 [tirreno](https://www.tirreno.com) is a security framework.
 
-tirreno *[tir.ˈrɛ.no]* helps understand, monitor, and protect your product from threats, and abuse. While classic cybersecurity focuses on infrastructure and network perimeter, most breaches occur through compromised accounts and application logic abuse that bypasses firewalls, SIEM, WAFs, and other defenses. tirreno detects threats where they actually happen: inside your product.
+tirreno *[tir.ˈrɛ.no]* helps you understand, monitor, and protect your
+product from threats and abuse caused by users and AI agents. While
+classic cybersecurity focuses on infrastructure and the network perimeter,
+most breaches occur through compromised accounts and application logic
+abuse that bypass firewalls, SIEMs, WAFs, and other defenses. tirreno
+detects threats where they actually happen: inside your product.
 
-tirreno is a hand-written, few-dependency, "low-tech" PHP/PostgreSQL application. After a straightforward five-minute installation, you can ingest events through API calls and immediately access a dashboard.
+tirreno is a hand-written, few-dependency, "low-tech" PHP/PostgreSQL application.
+After a straightforward five-minute installation, you can ingest events
+through API calls and immediately access a dashboard.
 
-## Core components
+## tirreno is your product's security layer
+
 * **SDKs & API** Integrate tirreno into any product with SDKs.
   Send events with full context in a few lines of code.
 * **Built-in dashboard** Monitor and understand your product's
-  security and risk events from a single interface. 
+  security and risk events from a single interface.
 * **Single user view** Analyze behaviour patterns, risk scores,
   and activity timelines for a specific entity.
 * **Rule engine** Calculate risk scores automatically with preset
@@ -28,23 +35,46 @@ tirreno is a hand-written, few-dependency, "low-tech" PHP/PostgreSQL application
   or flag them for manual review through threshold settings.
 * **Field audit trail** Track modifications to important fields,
   including what changed and when to streamline audit and compliance.
+* **Blacklist**: Block risky activity from users or agents before it
+  reaches your system or product.
+
+## Use cases
+
+* **Threat hunting and forensic analysis**: Monitor your applications
+  and centralise user activity in a single tool.
+* **Account protection**: Identify suspicious logins to prevent
+  unauthorised access to privileged information in your system.
+* **AI runtime security**: Detect progressive jailbreaks that unfold
+  across turns, sessions, and days.
+* **On-premises fraud prevention**: Define normal behaviour for your
+  clients or merchants, and review unusual accounts.
+* **Agentic AI security**: Monitor agent activity before it reaches
+  your applications, or systems, and detect and block suspicious
+  behaviour.
+* **Compliance monitoring**: Meet regulatory requirements for monitoring
+  user accounts.
 
 ## Built for
 
-* **Self-hosted, internal and legacy apps**: Embed security layer
-  to extend your security through audit trails, protect user accounts
-  from takeover, detect cyber threats and monitor insider threats.
-* **Mission critical applications**: Sensitive application protection,
-  even in air-gapped deployments.
-* **Industrial control systems (ICS) and command & control (C2)**: Protect,
+* **Self-hosted, internal and legacy apps**: Embed a security layer that
+  adds audit trails, protects user accounts from takeover, detects cyber
+  threats, and monitors insider threats.
+* **Mission-critical applications**: Protect sensitive applications, even
+  in air-gapped deployments.
+* **Industrial control systems (ICS) and command & control (C2)**: Protect
   operational technology, command systems, and critical infrastructure
   platforms from unauthorized access and malicious commands.
+* **Autonomous systems**: Track every command and action taken by
+  autonomous systems or their operators, and detect unauthorized or
+  anomalous behavior.
 * **SaaS**: Prevent cross-tenant data leakage, privilege escalation,
-  data exfiltration and business logic abuse.
+  data exfiltration, and business logic abuse.
 * **Non-human identities (NHIs)**: Monitor service accounts, API keys,
-  bot behaviors, and detect compromised machine identities.
-* **API-first applications**: Protect against abuse, rate limiting
+  and bot behaviour, and detect compromised machine identities.
+* **API-first applications**: Protect against abuse, rate-limiting
   bypasses, scraping, and unauthorized access.
+* **Gen-AI applications**: Monitor how users and agents interact with
+  LLM-powered features, and detect misuse.
 
 ## Live demo
 
@@ -53,7 +83,7 @@ Check out the live demo at [play.tirreno.com](https://play.tirreno.com) (*admin/
 ## Requirements
 
 * **PHP**: Version 8.0 to 8.3
-* **PostgreSQL**: Version 12 or greater
+* **PostgreSQL**: Version 14 or greater
 * **PHP extensions**: `PDO_PGSQL`, `cURL`
 * **HTTP web server**: `Apache` with `mod_rewrite` and `mod_headers` enabled
 * **Operating system**: A Unix-like system is recommended
@@ -104,23 +134,23 @@ composer require tirreno/tirreno
 * [NodeJS](https://github.com/tirrenotechnologies/tirreno-nodejs-tracker)
 * [WordPress](https://github.com/tirrenotechnologies/tirreno-wordpress-tracker)
 
-## API reference 
+## Documentation
 
-`tirreno('…')` is tirreno's built-in API. It gives your own code the same building blocks the console uses: the current request and page, the ingested data, the rule engine, the tirreno('queries') builder, logging, and utilities. Use it to customize tirreno. The examples below show custom sections built with this API.
+See the [User guide](https://github.com/tirrenotechnologies/OPERATOR.md) for details on how to use tirreno, [Developers documentation](https://github.com/tirrenotechnologies/DEVELOPMENT.md) to customize your integration, [Admin documentation](https://github.com/tirrenotechnologies/ADMIN.md) for installation, maintenance and updates.
 
-### LLM bots
+## API reference
+
+`tirreno('...')` is tirreno's built-in [API](https://github.com/tirrenotechnologies/API.md). It gives your own code the same building blocks the console uses: the current request and page, the ingested data, the rule engine, the tirreno('queries') builder, logging, and utilities. Use it to customize tirreno. The examples below show custom sections built with this API.
+
+### Example: LLM bots
 
 * [llm-bots.example.php](https://github.com/tirrenotechnologies/tirreno/blob/master/assets/pages/llm-bots.example.php)
 * [llm-bots.example.html](https://github.com/tirrenotechnologies/tirreno/blob/master/assets/pages/views/llm-bots.example.html)
 
-### Risk users
+### Example: Risk users
 
 * [risk-users.example.php](https://github.com/tirrenotechnologies/tirreno/blob/master/assets/pages/risk-users.example.php)
 * [risk-users.example.html](https://github.com/tirrenotechnologies/tirreno/blob/master/assets/pages/views/risk-users.example.html)
-
-## Documentation
-
-See the [User guide](https://github.com/tirrenotechnologies/OPERATOR.md) for details on how to use tirreno, [Developers documentation](https://github.com/tirrenotechnologies/DEVELOPMENT.md) to customize your integration, [Admin documentation](https://github.com/tirrenotechnologies/ADMIN.md) for installation, maintenance and updates.
 
 ## About
 
@@ -134,7 +164,7 @@ Tyrrhenian people may have lived in Tuscany and eastern Switzerland as far back 
 
 According to historical sources, Tyrrhenian people were the first to use trumpets for signaling about coming threats, which was later adopted by Greek and Roman military forces.
 
-While working on the logo, we conducted our own historical study and traced mentions of 'tirreno' back to the 15th-century printed edition of the Vulgate (the Latin Bible). We kept it lowercase to stay true to the original — quite literally, by the book. The tirreno wordmark stands behind the horizon line, as a metaphor of the endless evolutionary cycle of the threat landscape and our commitment to rise over it.
+While working on the logo, we conducted our own historical study and traced mentions of 'tirreno' back to the 15th-century printed edition of the Vulgate (the Latin Bible). We kept it lowercase to stay true to the original — quite literally, by the book.
 
 ## Links
 

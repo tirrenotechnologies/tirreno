@@ -41,14 +41,14 @@ final class RenderTest extends TestCase {
                 'score' => 0,
                 'fraud' => null,
                 'addedToReview' => null,
-                'expected' => [0, 'low'],
+                'expected' => [0, 'warning'],
             ],
 
             'low upper boundary' => [
                 'score' => 32,
                 'fraud' => null,
                 'addedToReview' => null,
-                'expected' => [32, 'low'],
+                'expected' => [32, 'warning'],
             ],
 
             'medium lower boundary' => [
@@ -107,30 +107,34 @@ final class RenderTest extends TestCase {
                 'expected' => ['OK', 'high'],
             ],
 
-            'added to review replaces low score with exclamation' => [
+            // An account in the review queue keeps its score with the review class,
+            // whatever its score.
+            'added to review shows low score with review class' => [
                 'score' => 10,
                 'fraud' => null,
                 'addedToReview' => '2026-02-12 12:00:00',
-                'expected' => ['!', 'low'],
+                'expected' => [10, 'review'],
             ],
 
-            'added to review replaces medium score with exclamation' => [
+            'added to review shows medium score with review class' => [
                 'score' => 50,
                 'fraud' => null,
                 'addedToReview' => '2026-02-12 12:00:00',
-                'expected' => ['!', 'medium'],
+                'expected' => [50, 'review'],
             ],
-            'added to review replaces high score with exclamation' => [
+
+            'added to review shows high score with review class' => [
                 'score' => 90,
                 'fraud' => null,
                 'addedToReview' => '2026-02-12 12:00:00',
-                'expected' => ['!', 'high'],
+                'expected' => [90, 'review'],
             ],
-            'added to review replaces empty score with exclamation' => [
+
+            'added to review shows empty score with review class' => [
                 'score' => null,
                 'fraud' => null,
                 'addedToReview' => '2026-02-12 12:00:00',
-                'expected' => ['!', 'empty'],
+                'expected' => ['&minus;', 'review'],
             ],
         ];
     }

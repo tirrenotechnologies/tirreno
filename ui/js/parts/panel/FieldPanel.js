@@ -1,5 +1,5 @@
-import {EventPanel} from './EventPanel.js?v=0.10.1';
-import {renderJsonTextarea} from '../DataRenderers.js?v=0.10.1';
+import {EventPanel} from './EventPanel.js?v=1.0.0-alpha';
+import {renderJsonTextarea} from '../DataRenderers.js?v=1.0.0-alpha';
 
 export class FieldPanel extends EventPanel {
     constructor() {

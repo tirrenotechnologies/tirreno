@@ -1,4 +1,4 @@
-import {Constants} from './Constants.js?v=0.10.1';
+import {Constants} from './Constants.js?v=1.0.0-alpha';
 
 const replaceAll = (str, search, replacement) => {
     return str.split(search).join(replacement);

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -31,4 +31,12 @@ class Constants {
     public const ACCOUNT_EDIT_EVENT_TYPE_ID = 11;
     public const PAGE_ERROR_EVENT_TYPE_ID = 12;
     public const FIELD_EDIT_EVENT_TYPE_ID = 13;
+
+    public const AGENT_OPERATOR_ID = 32;
+
+    public const PAGE_VIEW_PERMISSION_ID = 1;
+    public const PAGE_EDIT_PERMISSION_ID = 2;
+    public const PAGE_DELETE_PERMISSION_ID = 3;
+    public const PAGE_PUBLISH_PERMISSION_ID = 4;
+    public const USER_ADMIN_PERMISSION_ID = 5;
 }

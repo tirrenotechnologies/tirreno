@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -119,23 +119,23 @@ class Events extends \Tirreno\Models\Base {
         ];
     }
 
-    public function retentionDeletion(int $weeks, int $apiKey): int {
+    public function retentionDeletion(int $hours, int $apiKey): int {
         // insuring clause
-        if ($weeks < 1) {
+        if ($hours < 1) {
             return 0;
         }
 
         $params = [
             ':api_key'  => $apiKey,
-            ':weeks'    => $weeks,
-            ':week_sec' => tirreno('constants')->SECONDS_IN_WEEK,
+            ':hours'    => $hours,
+            ':hour_sec' => tirreno('constants')->SECONDS_IN_HOUR,
         ];
 
         $query = (
             'DELETE FROM event
             WHERE
                 event.key = :api_key AND
-                (EXTRACT(EPOCH FROM (NOW() - event.time)) / :week_sec) >= :weeks'
+                (EXTRACT(EPOCH FROM (NOW() - event.time)) / :hour_sec) >= :hours'
         );
 
         return $this->execQuery($query, $params);

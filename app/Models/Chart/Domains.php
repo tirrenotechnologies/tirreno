@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -38,7 +38,7 @@ class Domains extends Base {
     private function getFirstLine(int $apiKey): array {
         $query = (
             'SELECT
-                EXTRACT(EPOCH FROM date_trunc(:resolution, event.time + :offset))::bigint AS ts,
+                EXTRACT(EPOCH FROM date_trunc(:resolution, (event.time AT TIME ZONE \'UTC\') AT TIME ZONE :tz))::bigint AS ts,
                 COUNT(DISTINCT event_email.domain) AS unique_domains_count
             FROM
                 event
@@ -61,7 +61,7 @@ class Domains extends Base {
     private function getSecondLine(int $apiKey): array {
         $query = (
             'SELECT
-                EXTRACT(EPOCH FROM date_trunc(:resolution, event_domain.created + :offset))::bigint AS ts,
+                EXTRACT(EPOCH FROM date_trunc(:resolution, (event_domain.created AT TIME ZONE \'UTC\') AT TIME ZONE :tz))::bigint AS ts,
                 COUNT(event_domain.id) AS ts_new_domains
             FROM
                 event_domain

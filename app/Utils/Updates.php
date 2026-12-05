@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -29,16 +29,30 @@ class Updates {
         \Tirreno\Updates\Update008::class,
         \Tirreno\Updates\Update009::class,
         \Tirreno\Updates\Update010::class,
+        \Tirreno\Updates\Update011::class,
     ];
 
+    protected const SERVICE = 'core';
+
     public static function syncUpdates(): void {
-        $applied = tirreno('models')->updates->checkDb('core', self::UPDATES_LIST);
+        $applied = tirreno('models')->updates->checkDb(static::getUpdatesList());
 
         if ($applied) {
             // update only core rules
             tirreno('controllers')->rules->updateRules(false);
         }
+    }
 
-        tirreno('utils')->routes->callExtra('UPDATES');
+    protected static function getUpdatesList(): array {
+        $data = [];
+
+        foreach (static::UPDATES_LIST as $migration) {
+            $data[] = [
+                'migration' => $migration,
+                'service'   => static::SERVICE,
+            ];
+        }
+
+        return $data;
     }
 }

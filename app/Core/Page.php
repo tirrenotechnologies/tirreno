@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -188,6 +188,8 @@ abstract class Page {
         tirreno('utils')->logger->logSqlIfPossible();
 
         echo $this->response->render();
+
+        tirreno('utils')->routes->callExtra('PAGE_AFTERROUTE');
     }
 
     private function updateAndSetParams(): void {
@@ -254,14 +256,13 @@ abstract class Page {
             'JS'                            => tirreno('page')->getJavascript(),
             'INTERNAL_PAGE'                 => tirreno('page')->getAuthenticated(),
             'LOAD_ACCEPT_LANGUAGE_PARSER'   => true,
-            'LOAD_AUTOCOMPLETE'             => true,
             'LOAD_CHOICES'                  => true,
             'LOAD_DATATABLE'                => true,
             'LOAD_JVECTORMAP'               => true,
             'LOAD_UPLOT'                    => true,
         ];
 
-        if ($operator) {
+        if ($operator->isLoggedIn()) {
             $cnt = $operator->reviewQueueCnt ?? 0;
             $params['NUMBER_OF_NOT_REVIEWED_USERS'] = tirreno('utils')->conversion->formatKiloValue($cnt);
 

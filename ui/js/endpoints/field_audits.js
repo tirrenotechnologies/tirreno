@@ -1,3 +1,3 @@
-import {FieldAuditsPage} from '../pages/FieldAudits.js?v=0.10.1';
+import {FieldAuditsPage} from '../pages/FieldAudits.js?v=1.0.0-alpha';
 
 new FieldAuditsPage();

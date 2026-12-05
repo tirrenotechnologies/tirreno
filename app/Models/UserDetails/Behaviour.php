@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -24,11 +24,10 @@ class Behaviour extends \Tirreno\Models\Base {
             ':api_key'          => $apiKey,
             ':start_ts'         => $dateRange['startDate'],
             ':end_ts'           => $dateRange['endDate'],
-            ':offset'           => $dateRange['offset'],
+            ':tz'               => tirreno('utils')->timezones->getCurrentOperatorTimezoneName(),
             ':failed_login'     => tirreno('constants')->ACCOUNT_LOGIN_FAIL_EVENT_TYPE_ID,
             ':success_login'    => tirreno('constants')->ACCOUNT_LOGIN_EVENT_TYPE_ID,
             ':password_reset'   => tirreno('constants')->ACCOUNT_PASSWORD_CHANGE_EVENT_TYPE_ID,
-            ':seconds_day'      => tirreno('constants')->SECONDS_IN_DAY,
             ':night_time_end'   => tirreno('constants')->SECONDS_IN_HOUR * 5,
         ];
 
@@ -39,7 +38,7 @@ class Behaviour extends \Tirreno\Models\Base {
                 COUNT(CASE WHEN event.http_code > 400 THEN TRUE END)                            AS auth_error_cnt,
                 COUNT(CASE WHEN event.type IN (:failed_login, :success_login) THEN TRUE END)    AS login_cnt,
                 COUNT(CASE WHEN
-                    MOD(EXTRACT(EPOCH FROM event.time) + :offset, :seconds_day) < :night_time_end THEN TRUE END
+                    EXTRACT(EPOCH FROM ((event.time AT TIME ZONE \'UTC\') AT TIME ZONE :tz)::time) < :night_time_end THEN TRUE END
                 )                                   AS off_hours_login_cnt,
                 COUNT(DISTINCT event.device)        AS device_cnt,
                 COUNT(DISTINCT event.ip)            AS ip_cnt,

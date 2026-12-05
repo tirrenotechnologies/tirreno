@@ -1,8 +1,8 @@
-import {BaseChart}  from './BaseChart.js?v=0.10.1';
-import {formatIntTimeUtc} from '../utils/Date.js?v=0.10.1';
-import {Constants} from '../utils/Constants.js?v=0.10.1';
-import {renderChartTooltipPart} from '../DataRenderers.js?v=0.10.1';
-import {replaceChildren} from '../utils/Functions.js?v=0.10.1';
+import {BaseChart}  from './BaseChart.js?v=1.0.0-alpha';
+import {formatIntTimeUtc} from '../utils/Date.js?v=1.0.0-alpha';
+import {Constants} from '../utils/Constants.js?v=1.0.0-alpha';
+import {renderChartTooltipPart} from '../DataRenderers.js?v=1.0.0-alpha';
+import {replaceChildren} from '../utils/Functions.js?v=1.0.0-alpha';
 
 export class BaseBarChart extends BaseChart {
     getSeries() {

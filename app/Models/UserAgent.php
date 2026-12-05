@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -19,6 +19,24 @@ namespace Tirreno\Models;
 
 class UserAgent extends \Tirreno\Models\Base implements \Tirreno\Interfaces\ApiKeyAccessAuthorizationInterface {
     protected string $tableName = 'event_ua_parsed';
+
+    public function getKeyById(int $rowId): ?int {
+        $params = [
+            ':row_id' => $rowId,
+        ];
+
+        $query = (
+            'SELECT
+                event_ua_parsed.key
+            FROM
+                event_ua_parsed
+            WHERE
+                event_ua_parsed.id = :row_id
+            LIMIT 1'
+        );
+
+        return $this->execQuery($query, $params)[0]['key'] ?? null;
+    }
 
     public function checkAccess(int $subjectId, int $apiKey): bool {
         $query = (

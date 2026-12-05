@@ -1,17 +1,17 @@
-import {padZero} from './utils/Date.js?v=0.10.1';
-import {Constants} from './utils/Constants.js?v=0.10.1';
+import {padZero} from './utils/Date.js?v=1.0.0-alpha';
+import {Constants} from './utils/Constants.js?v=1.0.0-alpha';
 import {
     //truncateWithHellip,
     formatKiloValue,
     getRuleClass,
     formatTime,
     openJson,
-} from './utils/String.js?v=0.10.1';
+} from './utils/String.js?v=1.0.0-alpha';
 import {
     inArray,
     mapKeys,
     defined,
-} from './utils/Functions.js?v=0.10.1';
+} from './utils/Functions.js?v=1.0.0-alpha';
 
 const isDashboardPage = () => !!document.getElementById('most-active-users');
 
@@ -669,7 +669,7 @@ const renderProportion = (n, t) => {
     return tooltipWrap(tooltip, number, true);
 };
 
-const renderUserScore = record => {
+const getUserScorePresentation = record => {
     let score = defined(record.score) ? record.score : '\u2212';
     let cls = 'empty';
 
@@ -685,15 +685,21 @@ const renderUserScore = record => {
             cls = 'medium';
         }
 
+        // Low trust score without a decision is a warning; pink stays for blacklisted.
         if (score >= Constants.USER_LOW_TRUST_SCORE_INF && score < Constants.USER_LOW_TRUST_SCORE_SUP) {
-            cls = 'low';
+            cls = 'warning';
         }
 
         if (record.added_to_review) {
-            score = '!';
+            cls = 'review';
         }
     }
 
+    return {score, cls};
+};
+
+const renderUserScore = record => {
+    const {score, cls} = getUserScorePresentation(record);
     const span = document.createElement('span');
     span.className = `ignore-select score ${cls}`;
     span.textContent = score;
@@ -701,6 +707,34 @@ const renderUserScore = record => {
     const lastUpdate = `Last updated: ${renderDateString(record.score_updated_at)}`;
 
     return tooltipWrap(lastUpdate, span, true);
+};
+
+export const renderDashboardHeatmapUser = record => {
+    const {score, cls} = getUserScorePresentation(record);
+    const square = document.createElement('span');
+    square.className = `heatmap-square ${cls}`;
+
+    const link = wrapWithUserLink(square, record);
+    const title = defined(record.accounttitle) ? record.accounttitle : record.accountid;
+    const tooltip = `[${score}] ${title}`;
+    link.setAttribute('aria-label', tooltip);
+
+    return tooltipWrap(tooltip, link, false);
+};
+
+export const renderDashboardHeatmapMore = () => {
+    const square = document.createElement('span');
+    square.className = 'heatmap-square more';
+    square.textContent = '+';
+
+    const link = document.createElement('a');
+    link.href = `${window.app_base}/id`;
+    link.appendChild(square);
+
+    const tooltip = 'View all entities';
+    link.setAttribute('aria-label', tooltip);
+
+    return tooltipWrap(tooltip, link, false);
 };
 
 //User
@@ -800,15 +834,22 @@ const renderAngrtSpan = () => {
 
 const renderUserForEvent = (record, length, sessionGroup, singleUser) => {
     if (!sessionGroup) return renderUserWithScore(record, length);  // regular events
-    if (singleUser) return renderSession(record);                   // events on /user/abc page
 
-    if (record.session_cnt) return renderUserWithScore(record, length); // events on /event page
+    if (record.session_start) {
+        if (singleUser) {
+            return renderSession(record);                   // events on /user/abc page
+        } else {
+            return renderUserWithScore(record, length); // events on /event page
+        }
+    }
 
     return renderAngrtSpan();
 };
 
 const renderTimestampForEvent = (record, sessionGroup, singleUser) => {
-    if (sessionGroup && !singleUser && record.session_cnt && record.session_cnt > 1) return renderSession(record);  // events on /event page on session-end rows
+    //if (sessionGroup && !singleUser && record.session_cnt && record.session_cnt > 1) return renderSession(record);  // events on /event page on session-end rows
+    if (sessionGroup && !singleUser && record.session_start && record.session_cnt > 1) return renderSession(record);  // events on /event page on session-end rows
+    //if (sessionGroup && !singleUser && record.session_start) return renderSession(record);  // events on /event page on session-end rows
 
     return renderTime(record.time); // events on other pages and on /event page in a middle of the session
 };
@@ -2414,7 +2455,5 @@ export {
     renderRuleProportion,
     renderRuleWeightSelector,
     renderRuleManageButtons,
-
-    //Search
     formatSearchResult,
 };

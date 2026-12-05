@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -19,6 +19,24 @@ namespace Tirreno\Models;
 
 class Email extends \Tirreno\Models\Base implements \Tirreno\Interfaces\FraudFlagUpdaterInterface {
     protected string $tableName = 'event_email';
+
+    public function getKeyById(int $rowId): ?int {
+        $params = [
+            ':row_id' => $rowId,
+        ];
+
+        $query = (
+            'SELECT
+                event_email.key
+            FROM
+                event_email
+            WHERE
+                event_email.id = :row_id
+            LIMIT 1'
+        );
+
+        return $this->execQuery($query, $params)[0]['key'] ?? null;
+    }
 
     public function getEmailDetails(int $id, int $apiKey): array {
         $params = [

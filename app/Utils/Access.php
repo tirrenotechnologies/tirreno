@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -89,5 +89,18 @@ class Access {
         $bytes = random_bytes(intdiv($length, 2));
 
         return bin2hex($bytes);
+    }
+
+    public static function generatePassword(int $length = 16): string {
+        $keyspace = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()_-=+;:,.?';
+
+        $str = '';
+        $max = strlen($keyspace);
+
+        for ($i = 0; $i < $length; ++$i) {
+            $str .= $keyspace[random_int(0, $max - 1)];
+        }
+
+        return $str;
     }
 }

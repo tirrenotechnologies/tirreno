@@ -1,15 +1,14 @@
-import {BaseGrid} from './Base.js?v=0.10.1';
+import {BaseGrid} from './Base.js?v=1.0.0-alpha';
 import {
     renderClickableImportantUserWithScore,
     renderDate,
-    renderUserId,
     renderUserReviewedStatus,
     renderTime,
-} from '../DataRenderers.js?v=0.10.1';
+} from '../DataRenderers.js?v=1.0.0-alpha';
 
 export class UsersGrid extends BaseGrid {
     get orderConfig() {
-        return [[4, 'desc']];
+        return [[1, 'desc']];
     }
 
     get columnDefs() {
@@ -19,7 +18,7 @@ export class UsersGrid extends BaseGrid {
                 targets: 0
             },
             {
-                className: 'user-userid-col',
+                className: 'user-status-col',
                 targets: 1
             },
             {
@@ -31,12 +30,8 @@ export class UsersGrid extends BaseGrid {
                 targets: 3
             },
             {
-                className: 'user-status-col',
-                targets: 4
-            },
-            {
                 visible: false,
-                targets: 5
+                targets: 4
             }
         ];
 
@@ -52,8 +47,10 @@ export class UsersGrid extends BaseGrid {
                 }
             },
             {
-                data: 'accounttitle',
-                render: renderUserId
+                data: 'fraud',
+                render: (data, type, record) => {
+                    return renderUserReviewedStatus(record);
+                },
             },
             {
                 data: 'created',
@@ -62,12 +59,6 @@ export class UsersGrid extends BaseGrid {
             {
                 data: 'lastseen',
                 render: renderTime,
-            },
-            {
-                data: 'fraud',
-                render: (data, type, record) => {
-                    return renderUserReviewedStatus(record);
-                },
             },
             {
                 data: 'id',

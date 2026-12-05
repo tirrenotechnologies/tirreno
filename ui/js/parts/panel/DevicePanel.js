@@ -1,4 +1,4 @@
-import {BasePanel} from './BasePanel.js?v=0.10.1';
+import {BasePanel} from './BasePanel.js?v=1.0.0-alpha';
 import {
     renderDeviceWithOs,
     renderBrowser,
@@ -6,8 +6,8 @@ import {
     renderDate,
     renderBoolean,
     renderUserAgent,
-} from '../DataRenderers.js?v=0.10.1';
-import {defined} from '../utils/Functions.js?v=0.10.1';
+} from '../DataRenderers.js?v=1.0.0-alpha';
+import {defined} from '../utils/Functions.js?v=1.0.0-alpha';
 
 export class DevicePanel extends BasePanel {
     constructor() {

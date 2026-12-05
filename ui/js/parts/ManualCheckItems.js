@@ -7,11 +7,11 @@ import {
     renderPhoneType,
     renderPhoneCarrierName,
     renderAsn,
-} from '../parts/DataRenderers.js?v=0.10.1';
+} from '../parts/DataRenderers.js?v=1.0.0-alpha';
 import {
     replaceChildren,
     closest,
-} from './utils/Functions.js?v=0.10.1';
+} from './utils/Functions.js?v=1.0.0-alpha';
 
 export class ManualCheckItems {
     constructor() {

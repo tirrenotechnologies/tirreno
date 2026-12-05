@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -41,7 +41,7 @@ class CreateEventDto {
         public array|string|null $payload,
         public array|string|null $fieldHistory,
         public array $changedParams,
-        public ?bool $blacklisting,
+        public ?bool $reply,
     ) {
     }
 }

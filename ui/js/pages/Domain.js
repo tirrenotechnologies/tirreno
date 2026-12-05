@@ -1,15 +1,15 @@
-import {BasePage} from './Base.js?v=0.10.1';
-import {SequentialLoad} from '../parts/SequentialLoad.js?v=0.10.1';
-import {Map} from '../parts/Map.js?v=0.10.1';
-import {IpsGrid} from '../parts/grid/Ips.js?v=0.10.1';
-import {UsersGrid} from '../parts/grid/Users.js?v=0.10.1';
-import {IspsGrid} from '../parts/grid/Isps.js?v=0.10.1';
-import {EventsGrid} from '../parts/grid/Events.js?v=0.10.1';
-import {DomainsGrid} from '../parts/grid/Domains.js?v=0.10.1';
-import {BaseBarChart} from '../parts/chart/BaseBar.js?v=0.10.1';
-import {EventPanel} from '../parts/panel/EventPanel.js?v=0.10.1';
-import {DomainTiles} from '../parts/details/DomainTiles.js?v=0.10.1';
-import {ReenrichmentButton} from '../parts/button/ReenrichmentButton.js?v=0.10.1';
+import {BasePage} from './Base.js?v=1.0.0-alpha';
+import {SequentialLoad} from '../parts/SequentialLoad.js?v=1.0.0-alpha';
+import {Map} from '../parts/Map.js?v=1.0.0-alpha';
+import {IpsGrid} from '../parts/grid/Ips.js?v=1.0.0-alpha';
+import {UsersGrid} from '../parts/grid/Users.js?v=1.0.0-alpha';
+import {IspsGrid} from '../parts/grid/Isps.js?v=1.0.0-alpha';
+import {EventsGrid} from '../parts/grid/Events.js?v=1.0.0-alpha';
+import {DomainsGrid} from '../parts/grid/Domains.js?v=1.0.0-alpha';
+import {BaseBarChart} from '../parts/chart/BaseBar.js?v=1.0.0-alpha';
+import {EventPanel} from '../parts/panel/EventPanel.js?v=1.0.0-alpha';
+import {DomainTiles} from '../parts/details/DomainTiles.js?v=1.0.0-alpha';
+import {ReenrichmentButton} from '../parts/button/ReenrichmentButton.js?v=1.0.0-alpha';
 
 export class DomainPage extends BasePage {
     constructor() {

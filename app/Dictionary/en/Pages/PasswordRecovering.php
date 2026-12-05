@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -20,5 +20,6 @@ return [
     'passwordRecovering_form_title' => 'Renew password',
     'passwordRecovering_form_newPassword_label' => 'New Password',
     'passwordRecovering_form_confirmPassword_label' => 'Confirm Password',
+    'passwordRecovering_form_field_sessionReset_label' => 'Reset session',
     'passwordRecovering_form_renew_button' => 'Renew',
 ];

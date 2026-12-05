@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -37,6 +37,10 @@ class Home extends \Tirreno\Controllers\Services\Base {
         };
 
         return $result;
+    }
+
+    public function getHeatmap(?array $dateRange, int $apiKey): array {
+        return tirreno('models')->dashboard->getUserScores($dateRange, $apiKey);
     }
 
     public function getTopTen(string $mode, ?array $dateRange, int $apiKey): array {

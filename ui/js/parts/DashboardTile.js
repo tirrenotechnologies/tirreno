@@ -1,7 +1,7 @@
-import {Loader} from './Loader.js?v=0.10.1';
-import {handleAjaxError} from './utils/ErrorHandler.js?v=0.10.1';
-import {replaceChildren} from './utils/Functions.js?v=0.10.1';
-import {fireEvent} from './utils/Event.js?v=0.10.1';
+import {Loader} from './Loader.js?v=1.0.0-alpha';
+import {handleAjaxError} from './utils/ErrorHandler.js?v=1.0.0-alpha';
+import {replaceChildren} from './utils/Functions.js?v=1.0.0-alpha';
+import {fireEvent} from './utils/Event.js?v=1.0.0-alpha';
 
 export class DashboardTile {
     constructor(tilesParams) {
@@ -58,7 +58,7 @@ export class DashboardTile {
 
             const period = document.createElement('p');
             if (this.scope.config.mode === 'totalUsersForReview') {
-                period.className = 'periodTotalYellow';
+                period.className = 'periodTotalExtreme';
             } else if (this.scope.config.mode === 'totalBlockedUsers') {
                 period.className = 'periodTotalRed';
             } else {

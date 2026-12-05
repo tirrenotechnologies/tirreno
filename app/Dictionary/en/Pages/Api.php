@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -88,7 +88,7 @@ return [
 
     'api_add_co_owner_form_email' => 'Email',
     'api_add_co_owner_form_invite_button' => 'Invite',
-    'api_add_co_owner_success_message' => 'Invitation to share access has been sent successfully.',
+    'api_add_co_owner_success_message' => 'Invited account password: %s',
 
     'api_invitation_email_subject' => 'Invitation',
     'api_invitation_email_body' => '%s has invited you to collaborate. You can accept this invitation by setting the password for your account or decline the invitation by ignoring this email. %s This invitation will expire in 24 hours.',

@@ -1,10 +1,10 @@
-import {BasePage} from './Base.js?v=0.10.1';
+import {BasePage} from './Base.js?v=1.0.0-alpha';
 
-import {DatesFilter} from '../parts/DatesFilter.js?v=0.10.1';
-import {SearchFilter} from '../parts/SearchFilter.js?v=0.10.1';
-import {EventPanel} from '../parts/panel/EventPanel.js?v=0.10.1';
-import {WatchlistTags} from '../parts/WatchlistTags.js?v=0.10.1';
-import {EventsGrid} from '../parts/grid/Events.js?v=0.10.1';
+import {DatesFilter} from '../parts/DatesFilter.js?v=1.0.0-alpha';
+import {SearchFilter} from '../parts/SearchFilter.js?v=1.0.0-alpha';
+import {EventPanel} from '../parts/panel/EventPanel.js?v=1.0.0-alpha';
+import {WatchlistTags} from '../parts/WatchlistTags.js?v=1.0.0-alpha';
+import {EventsGrid} from '../parts/grid/Events.js?v=1.0.0-alpha';
 
 export class WatchlistPage extends BasePage {
     constructor() {

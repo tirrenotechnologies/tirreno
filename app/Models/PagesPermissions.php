@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -32,6 +32,8 @@ class PagesPermissions extends \Tirreno\Models\Base {
             ) VALUES (
                 :page, :role_permission
             )
+            ON CONFLICT (role_permission, page) DO UPDATE
+            SET role_permission = EXCLUDED.role_permission
             RETURNING id'
         );
 
@@ -76,6 +78,27 @@ class PagesPermissions extends \Tirreno\Models\Base {
         return $this->execQuery($query, $params);
     }
 
+    public function getByPageAndRolePermissionId(int $rolePermissionId, int $pageId): ?array {
+        $params = [
+            ':role_permission_id'   => $rolePermissionId,
+            ':page_id'              => $pageId,
+        ];
+
+        $query = (
+            'SELECT
+                dshb_pages_permissions.id,
+                dshb_pages_permissions.page,
+                dshb_pages_permissions.role_permission
+            FROM
+                dshb_pages_permissions
+            WHERE
+                dshb_pages_permissions.role_permission = :role_permission_id AND
+                dshb_pages_permissions.page = :page_id'
+        );
+
+        return $this->execQuery($query, $params)[0] ?? null;
+    }
+
     public function getRolePermissionsByPageId(int $pageId): array {
         $params = [
             ':page_id' => $pageId,
@@ -90,6 +113,29 @@ class PagesPermissions extends \Tirreno\Models\Base {
                 dshb_pages_permissions
             WHERE
                 dshb_pages_permissions.page = :page_id'
+        );
+
+        return $this->execQuery($query, $params);
+    }
+
+    public function getPagesPermissionsByRoleId(int $roleId): array {
+        $params = [
+            ':role_id' => $roleId,
+        ];
+
+        $query = (
+            'SELECT
+                dshb_pages_permissions.id,
+                dshb_pages_permissions.page,
+                dshb_pages_permissions.role_permission,
+                dshb_roles_permissions.role,
+                dshb_roles_permissions.permission
+            FROM
+                dshb_pages_permissions
+            LEFT JOIN dshb_roles_permissions
+            ON dshb_roles_permissions.id = dshb_pages_permissions.role_permission
+            WHERE
+                dshb_roles_permissions.role = :role_id'
         );
 
         return $this->execQuery($query, $params);

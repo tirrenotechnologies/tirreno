@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -28,12 +28,12 @@ class Events extends \Tirreno\Controllers\Pages\Base {
             'LOAD_UPLOT'                    => true,
             'LOAD_DATATABLE'                => true,
             'LOAD_CHOICES'                  => true,
-            'LOAD_AUTOCOMPLETE'             => true,
             'HTML_FILE'                     => 'events.html',
             'JS'                            => 'events.js',
             'EVENT_TYPES'                   => tirreno('controllers')->events->getAllEventTypes(),
             'DEVICE_TYPES'                  => tirreno('controllers')->events->getAllDeviceTypes(),
             'RULES'                         => tirreno('controllers')->rules->getAllRulesByApiKey($this->apiKey),
+            'USE_RANGE'                     => true,
             'INTERNAL_PAGE'                 => true,
         ];
     }
@@ -41,13 +41,18 @@ class Events extends \Tirreno\Controllers\Pages\Base {
     public function getList(): array {
         $this->assertCanView();
 
-        return $this->apiKey ? $this->controller->getList($this->apiKey) : [];
+        return $this->controller->getList($this->filterBaseParams());
     }
 
     public function getChart(): array {
         $this->assertCanView();
 
         $mode = tirreno('utils')->conversion->getStringRequestParam('mode');
+        $identityId = tirreno('utils')->conversion->getIntRequestParam('id');
+
+        if (in_array($mode, tirreno('constants')->EVENTS_CHARTS) && !in_array($mode, ['events', 'country'])) {
+            $this->apiKey = $this->requiredKeyIfAvailable($identityId, $mode !== 'field' ? $mode : 'fieldAudit');
+        }
 
         return $this->apiKey ? $this->controller->getChart($mode, $this->apiKey) : [];
     }
@@ -55,9 +60,15 @@ class Events extends \Tirreno\Controllers\Pages\Base {
     public function getEventDetails(): array {
         $this->assertCanView();
 
+        if (!$this->id) {
+            return [];
+        }
+
         $result = [];
 
-        if ($this->apiKey && $this->id) {
+        $this->apiKey = $this->requiredKeyIfAvailable($this->id, 'event');
+
+        if ($this->apiKey) {
             $result = $this->controller->getEventDetails($this->id, $this->apiKey);
             if ($result) {
                 $result = $this->controller->extendPayload($result, $this->apiKey);

@@ -16,11 +16,9 @@
                     <div class="control">
                         <div class="selector">
                             <select class="input" name="retention-policy" id="retention-policy">
-                                <option value="0" {{ @retentionPolicy === 0 ? 'selected' : '' }}>No retention policy</option>
-                                <option value="1" {{ @retentionPolicy === 1 ? 'selected' : '' }}>1 week</option>
-                                <option value="3" {{ @retentionPolicy === 3 ? 'selected' : '' }}>3 weeks</option>
-                                <option value="8" {{ @retentionPolicy === 8 ? 'selected' : '' }}>8 weeks</option>
-                                <option value="12" {{ @retentionPolicy === 12 ? 'selected' : '' }}>12 weeks</option>
+                                <repeat group="{{ tirreno('constants')->RETENTION_POLICIES }}" key="{{ @RETENTION_VALUE }}" value="{{ @RETENTION_DESCR }}">
+                                    <option value={{ @RETENTION_VALUE }} {{ @retentionPolicy === @RETENTION_VALUE ? 'selected' : '' }}>{{ @RETENTION_DESCR }}</option>
+                                </repeat>
                             </select>
                         </div>
                     </div>

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -22,5 +22,14 @@ return [
 
     'settings_retentionPolicy_form_field_policy_label' => 'Retention period',
     'settings_retentionPolicy_form_field_policy_warning' => 'Reducing the retention period will result in the removal of all data belonging to entities who haven\'t logged in beyond selected period.',
-    'settings_retentionPolicy_changeTimezone_success_message' => 'Data retention period has been changed successfully.',
+    'settings_retentionPolicy_success_message' => 'Data retention period has been changed successfully.',
+
+    'settings_retentionPolicy_no_retention'     => 'No retention policy',
+    'settings_retentionPolicy_12'               => '12 hours',
+    'settings_retentionPolicy_24'               => '1 day',
+    'settings_retentionPolicy_48'               => '2 days',
+    'settings_retentionPolicy_168'              => '1 week',
+    'settings_retentionPolicy_504'              => '3 weeks',
+    'settings_retentionPolicy_1344'             => '8 weeks',
+    'settings_retentionPolicy_2016'             => '12 weeks',
 ];

@@ -1,3 +1,3 @@
-import {SettingsPage} from '../pages/Settings.js?v=0.10.1';
+import {SettingsPage} from '../pages/Settings.js?v=1.0.0-alpha';
 
 new SettingsPage();

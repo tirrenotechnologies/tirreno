@@ -1,8 +1,8 @@
-import {BasePage} from './Base.js?v=0.10.1';
-import {UsageStatsGrid} from '../parts/grid/UsageStats.js?v=0.10.1';
-import {EnrichAllPopUp} from '../parts/popup/EnrichAllPopUp.js?v=0.10.1';
-import {ResetApiKeyPopUp} from '../parts/popup/ResetApiKeyPopUp.js?v=0.10.1';
-import {closest} from '../parts/utils/Functions.js?v=0.10.1';
+import {BasePage} from './Base.js?v=1.0.0-alpha';
+import {UsageStatsGrid} from '../parts/grid/UsageStats.js?v=1.0.0-alpha';
+import {EnrichAllPopUp} from '../parts/popup/EnrichAllPopUp.js?v=1.0.0-alpha';
+import {ResetApiKeyPopUp} from '../parts/popup/ResetApiKeyPopUp.js?v=1.0.0-alpha';
+import {closest} from '../parts/utils/Functions.js?v=1.0.0-alpha';
 
 export class ApiPage extends BasePage {
     constructor() {
@@ -31,7 +31,7 @@ export class ApiPage extends BasePage {
     }
 
     onSelectChange(e) {
-        const value = event.target.value;
+        const value = e.target.value;
 
         this.snippets.forEach(txt => {
             const container = closest(txt, 'div');

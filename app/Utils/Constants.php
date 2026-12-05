@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -173,8 +173,6 @@ class Constants {
     protected string $ENRICHMENT_IP_IS_NOT_FOUND = 'Value is not found';
 
     protected string $MAIL_FROM_NAME = 'Analytics';
-    protected string $MAIL_HOST      = 'smtp.eu.mailgun.org';
-    protected string $MAIL_SEND_BIN  = '/usr/sbin/sendmail';
 
     protected string $PAGE_TITLE_POSTFIX = '| tirreno';
 
@@ -194,7 +192,9 @@ class Constants {
 
     protected int $SUPERUSER_ROLE_ID = 1;
     protected int $GUEST_ROLE_ID = 2;
-    protected int $OPERATOR_ROLE_ID = 3;
+    protected int $SENSOR_ROLE_ID = 3;
+    protected int $API_ROLE_ID = 4;
+    protected int $RESERVED_ROLE_IDS = 100;
 
     protected int $PAGE_VIEW_PERMISSION_ID = 1;
     protected int $PAGE_EDIT_PERMISSION_ID = 2;
@@ -202,6 +202,7 @@ class Constants {
     protected int $PAGE_PUBLISH_PERMISSION_ID = 4;
     protected int $USER_ADMIN_PERMISSION_ID = 5;
 
+    protected int $AGENT_OPERATOR_ID = 32;
     protected int $GUEST_OPERATOR_ID = 37;
     protected int $DAEMON_OPERATOR_ID = 42;
     protected int $RESERVED_OPERATOR_IDS = 100;
@@ -221,7 +222,6 @@ class Constants {
         'domain',
         'userAgent',
         'events',
-        'phones',
         'country',
         'field',
     ];
@@ -349,6 +349,16 @@ class Constants {
         '
     );
 
+    protected array $DATE_RANGES = [
+        0       => 'MAX',
+        2160    => '3M',
+        720     => '1M',
+        168     => '1W',
+        72      => '3D',
+        24      => '1D',
+        1       => '1H',
+    ];
+
     protected string $RISK_SCORE_QUEUE_ACTION_TYPE   = 'calculate_risk_score';
     protected string $BLACKLIST_QUEUE_ACTION_TYPE    = 'blacklist';
     protected string $DELETE_USER_QUEUE_ACTION_TYPE  = 'delete';
@@ -377,6 +387,8 @@ class Constants {
     protected int $RULE_WEIGHT_EXTREME    = 70;
 
     protected array $RULE_WEIGHT_MAP      = [];
+
+    protected array $RETENTION_POLICIES   = [];
 
     protected function additional(): void {
         $this->ALERT_EVENT_TYPES = [
@@ -413,6 +425,17 @@ class Constants {
             'medium'    => $this->RULE_WEIGHT_MEDIUM,
             'high'      => $this->RULE_WEIGHT_HIGH,
             'extreme'   => $this->RULE_WEIGHT_EXTREME,
+        ];
+
+        $this->RETENTION_POLICIES = [
+            0       => tirreno('storage')->get('settings_retentionPolicy_no_retention'),
+            12      => tirreno('storage')->get('settings_retentionPolicy_12'),
+            24      => tirreno('storage')->get('settings_retentionPolicy_24'),
+            48      => tirreno('storage')->get('settings_retentionPolicy_48'),
+            168     => tirreno('storage')->get('settings_retentionPolicy_168'),
+            504     => tirreno('storage')->get('settings_retentionPolicy_504'),
+            1344    => tirreno('storage')->get('settings_retentionPolicy_1344'),
+            2016    => tirreno('storage')->get('settings_retentionPolicy_2016'),
         ];
     }
 }

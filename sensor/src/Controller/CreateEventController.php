@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -63,11 +63,6 @@ class CreateEventController {
 
         $this->profiler->start('user');
 
-        try {
-            $dto = $this->requestFactory->createFromArray($request->body, $request->traceId, $this->eventRepository);
-        } catch (ValidationException $e) {
-            return new ValidationFailedResponse($e);
-        }
 
         if ($request->apiKey === null) {
             return new ErrorResponse('Api-Key header is not set', 401);
@@ -77,31 +72,45 @@ class CreateEventController {
             return new ErrorResponse('API key from the "Api-Key" header is not found', 401);
         }
 
-        $blacklisting = $dto->blacklisting;
-        if (!$blacklisting) {
+        $authService = new \Sensor\Service\AuthService($this->pdo);
+        if (!$authService->canPublish()) {
+            return new ErrorResponse('Operator is not permitted to perform request.', 403);
+        }
+
+        try {
+            $dto = $this->requestFactory->createFromArray($request->body, $request->traceId, $this->eventRepository);
+        } catch (ValidationException $e) {
+            return new ValidationFailedResponse($e);
+        }
+
+        $dto = sensor('service')->addonManager->onRequest($dto, $apiKeyDto);
+
+        $reply = $dto->reply;
+        if (!$reply) {
             if ($this->connectionService->finishRequestForUser()) {
                 $this->profiler->finish('user');
             }
         }
 
-        // Check if ip/email/phone is blacklisted
+        // Check if the account is blacklisted (and ip/email/phone, which are stored with the event)
         $fraudDetected = $this->fraudDetectionService->getEarlierDetectedFraud(
             $apiKeyDto->id,
             $dto->emailAddress?->value,
             $dto->ipAddress->value,
             $dto->phoneNumber?->value,
+            $reply ? $dto->userName : null,
         );
 
-        if ($blacklisting) {
+        if ($reply) {
             $data = [
-                'value'         => $dto->ipAddress->value,
-                'blacklisted'   => $fraudDetected->ip,
+                'value'         => $dto->userName,
+                'blacklisted'   => $fraudDetected->account,
             ];
 
             header('Content-type: application/json');
             echo json_encode($data);
 
-            if ($this->connectionService->finishRequestForUser()) {
+            if ($this->connectionService->finishRequestForUser(200)) {
                 $this->profiler->finish('user');
             }
         }
@@ -110,7 +119,6 @@ class CreateEventController {
         $account = new AccountEntity(
             $apiKeyDto->id,
             $dto->userName,
-            $dto->ipAddress->value,
             $dto->fullName,
             $dto->firstName,
             $dto->lastName,
@@ -118,14 +126,17 @@ class CreateEventController {
             $dto->userCreated,
         );
 
-        $accountDto = $this->accountRepository->checkExistence($account);
+        //!!! null if account is new
+        $resolvedAccountDto = $this->accountRepository->checkExistence($account);
+
+        sensor('service')->addonManager->onAccountResolved($account, $resolvedAccountDto, $apiKeyDto);
 
         if ($this->dataEnrichmentService === null) {
             $this->logger->logDebug('Skipping calling enrichment API, because it\'s not configured');
         }
         $enrichedData = $this->dataEnrichmentService?->getEnrichmentData(
             $apiKeyDto,
-            $accountDto?->accountId,
+            $resolvedAccountDto?->accountId,
             $dto->ipAddress,        // check localhost inside of getEnrichmentData()
             $dto->emailAddress,
             $dto->emailDomain,
@@ -143,6 +154,8 @@ class CreateEventController {
 
             $accountDto = $this->accountRepository->insert($account);
 
+            sensor('service')->addonManager->onAccountStored($account, $resolvedAccountDto, $accountDto, $apiKeyDto);
+
             $event = $this->eventFactory->createFromDto(
                 $accountDto->accountId,
                 $accountDto->sessionId,
@@ -159,15 +172,20 @@ class CreateEventController {
                 $event,
                 $accountDto->lastEmailId,
                 $accountDto->lastPhoneId,
+                $accountDto->lastIpId,
             );
 
             $this->profiler->finish('db_insert');
+
+            sensor('service')->addonManager->onEventStored($insertDto, $accountDto, $dto, $apiKeyDto);
 
             $this->pdo->commit();
         } catch (\Throwable $e) {
             $this->pdo->rollBack();
             throw $e;
         }
+
+        sensor('service')->addonManager->onFinish($insertDto, $apiKeyDto);
 
         return new RegularResponse(
             $insertDto->eventId,

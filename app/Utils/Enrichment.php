@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -148,6 +148,21 @@ class Enrichment {
         }
 
         unset($record);
+
+        return $records;
+    }
+
+    public static function applySessionStart(array $records): array {
+        $iters = count($records);
+
+        $sessionId = null;
+        for ($i = 0; $i < $iters; ++$i) {
+            $record = $records[$i];
+            $record['session_start'] = $record['session_cnt'] !== null && $record['session_id'] !== $sessionId;
+            $sessionId = $record['session_id'];
+
+            $records[$i] = $record;
+        }
 
         return $records;
     }

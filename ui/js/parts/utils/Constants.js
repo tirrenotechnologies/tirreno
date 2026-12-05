@@ -1,6 +1,6 @@
-import {fireEvent} from './Event.js?v=0.10.1';
-import {handleAjaxError} from './ErrorHandler.js?v=0.10.1';
-import {mapKeys} from './Functions.js?v=0.10.1';
+import {fireEvent} from './Event.js?v=1.0.0-alpha';
+import {handleAjaxError} from './ErrorHandler.js?v=1.0.0-alpha';
+import {mapKeys} from './Functions.js?v=1.0.0-alpha';
 
 export class Constants {
     static init(callback) {
@@ -73,10 +73,10 @@ export class Constants {
         Constants.MAX_TOOLTIP_LENGTH = 121;
         Constants.MAX_STRING_LENGTH_ERROR_TYPE = 10;
 
-        Constants.COLOR_RED    = '#FB6E88';
-        Constants.COLOR_GREEN  = '#25EAB5';
-        Constants.COLOR_YELLOW = '#F5B944';
-        Constants.COLOR_PURPLE = '#BE95EB';
+        Constants.COLOR_RED    = '#E98698';
+        Constants.COLOR_GREEN  = '#8EA848';
+        Constants.COLOR_YELLOW = '#D9B959';
+        Constants.COLOR_PURPLE = '#D9BFF6';
 
         Constants.COLOR_LIGHT_GREEN = 'rgba(64,220,97,0.03)';
         Constants.COLOR_LIGHT_YELLOW = 'rgba(225,224,137,0.03)';

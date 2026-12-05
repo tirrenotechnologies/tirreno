@@ -1,4 +1,4 @@
-<set SHOW_FILTERS_FORM = "{{ '/event' === @CURRENT_PATH || '/watchlist' === @CURRENT_PATH }}" />
+<set SHOW_FILTERS_FORM = "{{ @SHOW_FILTERS_FORM || '/event' === @CURRENT_PATH || '/watchlist' === @CURRENT_PATH }}" />
 <set SHOW_USERS_TAGS = "{{'/watchlist' === @CURRENT_PATH }}" />
 
 <check if="@SHOW_FILTERS_FORM">

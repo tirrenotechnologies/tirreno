@@ -1,17 +1,17 @@
-import {BasePage} from './Base.js?v=0.10.1';
-import {SequentialLoad} from '../parts/SequentialLoad.js?v=0.10.1';
-import {Map} from '../parts/Map.js?v=0.10.1';
-import {IpsGrid} from '../parts/grid/Ips.js?v=0.10.1';
-import {IspsGrid} from '../parts/grid/Isps.js?v=0.10.1';
-import {UsersGrid} from '../parts/grid/Users.js?v=0.10.1';
-import {EventsGrid} from '../parts/grid/Events.js?v=0.10.1';
-import {DevicesGrid} from '../parts/grid/Devices.js?v=0.10.1';
-import {FieldAuditTrailGrid} from '../parts/grid/FieldAuditTrail.js?v=0.10.1';
-import {BaseBarChart} from '../parts/chart/BaseBar.js?v=0.10.1';
-import {StaticTiles} from '../parts/StaticTiles.js?v=0.10.1';
-import {EventPanel} from '../parts/panel/EventPanel.js?v=0.10.1';
-import {FieldPanel} from '../parts/panel/FieldPanel.js?v=0.10.1';
-import {DevicePanel} from '../parts/panel/DevicePanel.js?v=0.10.1';
+import {BasePage} from './Base.js?v=1.0.0-alpha';
+import {SequentialLoad} from '../parts/SequentialLoad.js?v=1.0.0-alpha';
+import {Map} from '../parts/Map.js?v=1.0.0-alpha';
+import {IpsGrid} from '../parts/grid/Ips.js?v=1.0.0-alpha';
+import {IspsGrid} from '../parts/grid/Isps.js?v=1.0.0-alpha';
+import {UsersGrid} from '../parts/grid/Users.js?v=1.0.0-alpha';
+import {EventsGrid} from '../parts/grid/Events.js?v=1.0.0-alpha';
+import {DevicesGrid} from '../parts/grid/Devices.js?v=1.0.0-alpha';
+import {FieldAuditTrailGrid} from '../parts/grid/FieldAuditTrail.js?v=1.0.0-alpha';
+import {BaseBarChart} from '../parts/chart/BaseBar.js?v=1.0.0-alpha';
+import {StaticTiles} from '../parts/StaticTiles.js?v=1.0.0-alpha';
+import {EventPanel} from '../parts/panel/EventPanel.js?v=1.0.0-alpha';
+import {FieldPanel} from '../parts/panel/FieldPanel.js?v=1.0.0-alpha';
+import {DevicePanel} from '../parts/panel/DevicePanel.js?v=1.0.0-alpha';
 
 export class ResourcePage extends BasePage {
     constructor() {

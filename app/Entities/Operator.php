@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -37,8 +37,9 @@ class Operator {
     public ?int $blacklistUsersCnt;
     public array $roles;            // [string]
     public array $permissions;      // [int]
+    public array $apiKeys;          // [Entities\ApiKey]
+    public bool $isOwner;
 
-    // TODO: do we need isOwner?
     public function __construct(
         int $id,
         string $email,
@@ -53,6 +54,8 @@ class Operator {
         string $reminderFreq,
         ?int $blacklistUsersCnt,
         array $rolesPermissions,
+        array $apiKeys,
+        bool $isOwner,
     ) {
         $this->id                   = $id;
         $this->email                = $email;
@@ -68,6 +71,8 @@ class Operator {
         $this->blacklistUsersCnt    = $blacklistUsersCnt;
         $this->roles                = array_keys($rolesPermissions);
         $this->permissions          = array_unique(array_column(array_merge(...array_values($rolesPermissions)), 'permission_value'));
+        $this->apiKeys              = $apiKeys;
+        $this->isOwner              = $isOwner;
     }
 
     public static function getById(int $operatorId): self {
@@ -78,6 +83,18 @@ class Operator {
         }
 
         $rolesPermissions = tirreno('utils')->operatorAccess->getRolesWithPermissions($operator['id']);
+
+        $keys = array_column(tirreno('models')->apiKeys->getKeys($operatorId), 'id');
+        $isOwner = boolval(count($keys));
+
+        if (!$isOwner) {
+            $keys = array_column(tirreno('models')->apiKeyCoOwner->getCoOwnershipKeyIds($operatorId), 'key');
+        }
+
+        $apiKeys = [];
+        foreach ($keys as $key) {
+            $apiKeys[] = tirreno('entities')->apiKey->getById($key);
+        }
 
         return new self(
             $operator['id'],
@@ -92,7 +109,9 @@ class Operator {
             $operator['last_event_time'],
             $operator['unreviewed_items_reminder_freq'],
             $operator['blacklist_users_cnt'],
-            $rolesPermissions
+            $rolesPermissions,
+            $apiKeys,
+            $isOwner,
         );
     }
 
@@ -126,6 +145,33 @@ class Operator {
 
     public function isLoggedIn(): bool {
         return !$this->isGuest();
+    }
+
+    public function isOwner(): bool {
+        return $this->isOwner;
+    }
+
+    public function isInvited(): bool {
+        return !$this->isOwner();
+    }
+
+    public function availableApiKeys(): array {
+        $keys = [];
+        foreach ($this->apiKeys as $key) {
+            $keys[] = $key->id;
+        }
+
+        return $keys;
+    }
+
+    public function hasAccessToApiKey(int $apiKey): bool {
+        foreach ($this->apiKeys as $key) {
+            if ($key->id === $apiKey) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     public function viewable(string $pageValue): bool {

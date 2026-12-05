@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -40,7 +40,6 @@ class Api extends \Tirreno\Controllers\Pages\Base {
         [$isOwner, $apiKeys] = tirreno('controllers')->api->getOperatorApiKeysDetails($this->operator->id);
 
         $pageParams = [
-            'LOAD_AUTOCOMPLETE'         => true,
             'LOAD_DATATABLE'            => true,
             'HTML_FILE'                 => 'api.html',
             'JS'                        => 'api.js',

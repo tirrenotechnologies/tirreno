@@ -1,3 +1,3 @@
-import {ReviewQueuePage} from '../pages/ReviewQueue.js?v=0.10.1';
+import {ReviewQueuePage} from '../pages/ReviewQueue.js?v=1.0.0-alpha';
 
 new ReviewQueuePage();

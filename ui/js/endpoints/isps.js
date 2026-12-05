@@ -1,3 +1,3 @@
-import {IspsPage} from '../pages/Isps.js?v=0.10.1';
+import {IspsPage} from '../pages/Isps.js?v=1.0.0-alpha';
 
 new IspsPage();

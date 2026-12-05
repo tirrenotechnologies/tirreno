@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -46,7 +46,7 @@ class Events extends Base {
             ':end_time'     => $dateRange['endDate'],
             ':start_time'   => $dateRange['startDate'],
             ':resolution'   => tirreno('utils')->dateRange->getResolutionFromRequest(),
-            ':offset'       => strval($offset),
+            ':tz'           => tirreno('utils')->timezones->getCurrentOperatorTimezoneName(),
         ];
         $params = array_merge($params, $alertTypesParams);
         $params = array_merge($params, $editTypesParams);
@@ -54,7 +54,7 @@ class Events extends Base {
 
         $query = (
             "SELECT
-                EXTRACT(EPOCH FROM date_trunc(:resolution, event.time + :offset))::bigint AS ts,
+                EXTRACT(EPOCH FROM date_trunc(:resolution, (event.time AT TIME ZONE 'UTC') AT TIME ZONE :tz))::bigint AS ts,
                 COUNT(CASE WHEN event.type IN ({$normalFlatIds})  THEN TRUE END) AS event_normal_type_count,
                 COUNT(CASE WHEN event.type IN ({$editFlatIds})    THEN TRUE END) AS event_editing_type_count,
                 COUNT(CASE WHEN event.type IN ({$alertFlatIds})   THEN TRUE END) AS event_alert_type_count

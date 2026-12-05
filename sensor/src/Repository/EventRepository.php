@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -44,6 +44,7 @@ class EventRepository {
         EventEntity $event,
         ?int $lastEmailId,
         ?int $lastPhoneId,
+        ?int $lastIpId,
     ): InsertEventDto {
         $ipDto = $this->ipAddressRepository->insertSwitch($event->ipAddress);
 
@@ -58,14 +59,7 @@ class EventRepository {
         $httpMethodId = $event->httpMethod !== null ? $this->getHttpMethod($event->httpMethod) : null;
         $refererId = $event->referer !== null ? $this->refererRepository->insert($event->referer) : null;
 
-        if ($event->httpCode >= 400) {
-            $eventTypeId = Constants::PAGE_ERROR_EVENT_TYPE_ID;
-        } elseif ($event->eventType === null) {
-            $eventTypeId = Constants::PAGE_VIEW_EVENT_TYPE_ID;
-        } else {
-            $eventTypeId = $this->getEventType($event->eventType) ?? Constants::PAGE_VIEW_EVENT_TYPE_ID;
-        }
-
+        $eventTypeId = !$event->eventType ? Constants::PAGE_VIEW_EVENT_TYPE_ID : ($this->getEventType($event->eventType) ?? Constants::PAGE_VIEW_EVENT_TYPE_ID);
         $sessionId = $this->sessionRepository->insert($event->session);
 
         $payloadId = $event->payload ? $this->payloadRepository->insert($event->payload) : null;
@@ -90,12 +84,16 @@ class EventRepository {
             $this->fieldAuditTrailRepository->insert($fieldIds, $event->fieldHistory, $eventId);
         }
 
-        // Update last email/phone, if changed or was empty
-        if ($lastEmailId !== $emailDto?->emailId || $lastPhoneId !== $phoneId) {
-            $this->accountRepository->updateLastEmailAndPhone(
+        // Update last email/phone/ip, if changed or was empty
+        $phoneId ??= $lastPhoneId;
+        $emailId = $emailDto->emailId ?? $lastEmailId;
+        $ipId = $ipDto->ipAddressId;
+        if ($phoneId !== $lastPhoneId || $emailId !== $lastEmailId || $ipId !== $lastIpId) {
+            $this->accountRepository->updateLastIdentities(
                 $event->accountId,
-                $emailDto ? $emailDto->emailId : $lastEmailId,  // Don't reset last email ID to null
-                $phoneId ?? $lastPhoneId,                       // Don't reset last phone ID to null
+                $emailId,
+                $phoneId,
+                $ipId,
             );
         }
 

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -26,7 +26,6 @@ class Isps extends \Tirreno\Controllers\Pages\Base {
         return [
             'LOAD_UPLOT'            => true,
             'LOAD_DATATABLE'        => true,
-            'LOAD_AUTOCOMPLETE'     => true,
             'HTML_FILE'             => 'isps.html',
             'JS'                    => 'isps.js',
             'INTERNAL_PAGE'         => true,
@@ -36,7 +35,7 @@ class Isps extends \Tirreno\Controllers\Pages\Base {
     public function getList(): array {
         $this->assertCanView();
 
-        return $this->apiKey ? $this->controller->getList($this->apiKey) : [];
+        return $this->controller->getList($this->filterBaseParams());
     }
 
     public function getChart(): array {
@@ -56,6 +55,8 @@ class Isps extends \Tirreno\Controllers\Pages\Base {
         $startDate  = tirreno('utils')->conversion->getStringRequestParam('startDate');
         $endDate    = tirreno('utils')->conversion->getStringRequestParam('endDate');
 
-        return $this->controller->getTimeFrameTotal($ids, $startDate, $endDate, $this->apiKey);
+        $apiKey = count($ids) ? ($this->requiredKeyIfAvailable(tirreno('utils')->conversion->intVal($ids[0]), 'isp') ?: $this->apiKey) : $this->apiKey;
+
+        return $this->controller->getTimeFrameTotal($ids, $startDate, $endDate, $apiKey);
     }
 }

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -24,8 +24,8 @@ return [
     'Base_table_column_user_firstname_tooltip' => 'An entity\'s first name.',
     'Base_table_column_user_lastname' => 'Last name',
     'Base_table_column_user_lastname_tooltip' => 'An entity\'s last name.',
-    'Base_table_column_user_risk_score_and_email' => 'Trust score & email',
-    'Base_table_column_user_risk_score_and_email_tooltip' => 'Displays two values. The trust score on the left side is a calculated per-user value. It ranges from 0 (lowest trust) to 99 (highest trust). The value on the right side is an entity email provided by a client platform.',
+    'Base_table_column_user_risk_score_and_email' => 'Trust score & entity',
+    'Base_table_column_user_risk_score_and_email_tooltip' => 'Displays two values. The trust score on the left side is calculated per entity. It ranges from 0 (lowest trust) to 99 (highest trust). The value on the right side is entity name.',
     'Base_table_column_session' => 'Session',
     'Base_table_column_session_tooltip' => 'Session parameters.',
     'Base_table_column_user_email' => 'Email',

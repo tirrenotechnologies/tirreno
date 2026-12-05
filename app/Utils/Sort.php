@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -32,6 +32,10 @@ class Sort {
 
     public static function cmpSetUid(array $left, array $right): int {
         return $right['set'] <=> $left['set'] ?: $right['uid'] <=> $left['uid'];
+    }
+
+    public static function cmpUid(array $a, array $b): int {
+        return strcmp($a['uid'], $b['uid']);
     }
 
     public static function cmpRule(array $left, array $right): int {

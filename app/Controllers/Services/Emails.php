@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -18,12 +18,12 @@ declare(strict_types=1);
 namespace Tirreno\Controllers\Services;
 
 class Emails extends \Tirreno\Controllers\Services\Base {
-    public function getList(int $apiKey): array {
+    public function getList(array $filteredParams): array {
         $map = [
             'userId' => 'getEmailsByUserId',
         ];
 
-        return $this->idMapIterate($map, tirreno('grids')->emails, $apiKey, null);
+        return $this->idMapIterate($filteredParams, $map, tirreno('grids')->emails, null)[0];
     }
 
     public function getEmailDetails(int $id, int $apiKey): array {
@@ -44,7 +44,7 @@ class Emails extends \Tirreno\Controllers\Services\Base {
         if ($enrichmentKey === null) {
             return ['ERROR_CODE' => tirreno('utils')->errorCodes->ENRICHMENT_API_KEY_NOT_EXISTS];
         }
-        $result = tirreno('controlles')->enrichment->enrichEntity('email', null, $entityId, $apiKey, $enrichmentKey);
+        $result = tirreno('controllers')->enrichment->enrichEntity('email', null, $entityId, $apiKey, $enrichmentKey);
 
         return $result;
     }

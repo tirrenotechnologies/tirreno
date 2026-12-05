@@ -1,4 +1,4 @@
-import {BaseGridWithPanel} from './BaseWithPanel.js?v=0.10.1';
+import {BaseGridWithPanel} from './BaseWithPanel.js?v=1.0.0-alpha';
 import {
     renderDate,
     renderBoolean,
@@ -6,7 +6,7 @@ import {
     renderOs,
     renderBrowser,
     renderLanguage,
-} from '../DataRenderers.js?v=0.10.1';
+} from '../DataRenderers.js?v=1.0.0-alpha';
 
 export class DevicesGrid extends BaseGridWithPanel {
     get columnDefs() {

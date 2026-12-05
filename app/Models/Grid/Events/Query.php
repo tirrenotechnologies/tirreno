@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -22,6 +22,19 @@ class Query extends \Tirreno\Models\Grid\Base\Query {
     protected string $dateRangeField = 'event.time';
 
     protected array $allowedColumns = ['userid', 'time', 'type', 'ip', 'ip_type', 'device', 'session_id', 'time', 'id'];
+
+    public bool $hasContextRow = false;
+
+    protected function applyLimit(string &$query, array &$queryParams): void {
+        parent::applyLimit($query, $queryParams);
+
+        $this->hasContextRow = isset($queryParams[':start']) && $queryParams[':start'] > 0;
+
+        if ($this->hasContextRow) {
+            $queryParams[':start'] -= 1;
+            $queryParams[':length'] += 1;
+        }
+    }
 
     public function getData(): array {
         $queryParams = $this->getQueryParams();
@@ -246,12 +259,12 @@ class Query extends \Tirreno\Models\Grid\Base\Query {
                         ELSE
                             '' END                          LIKE LOWER(:search_value) OR
 
-                        TO_CHAR((event.time + :offset)::timestamp without time zone, 'dd/mm/yyyy hh24:mi:ss') LIKE :search_value
+                        TO_CHAR((event.time AT TIME ZONE 'UTC') AT TIME ZONE :tz, 'dd/mm/yyyy hh24:mi:ss') LIKE :search_value
                     )"
                 );
 
                 $queryParams[':search_value'] = '%' . $search['value'] . '%';
-                $queryParams[':offset'] = strval(tirreno('utils')->timezones->getCurrentOperatorOffset());
+                $queryParams[':tz'] = tirreno('utils')->timezones->getCurrentOperatorTimezoneName();
             }
         }
 

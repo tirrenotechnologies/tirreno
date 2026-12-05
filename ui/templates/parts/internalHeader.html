@@ -14,13 +14,12 @@
         <link rel="stylesheet" type="text/css" href="{{ @BASE }}{{ @EXTRA_CSS }}?dc={{time()}}" />
     </check>
 
-    <check if="(isset(@LOAD_DATATABLE) && @LOAD_DATATABLE) || (isset(@LOAD_JVECTORMAP) && @LOAD_JVECTORMAP) || (isset(@LOAD_AUTOCOMPLETE) && @LOAD_AUTOCOMPLETE)">
-        <script type="text/javascript" src="{{ @BASE }}/ui/js/vendor/jquery-3.6.0/jquery.min.js"></script>
-    </check>
+    <script type="text/javascript" src="{{ @BASE }}/ui/js/vendor/jquery-3.6.0/jquery.min.js"></script>
+    <script type="text/javascript" src="{{ @BASE }}/ui/js/vendor/tooltipster-master-4.2.8/dist/js/tooltipster.bundle.min.js"></script>
+    <script type="text/javascript" src="{{ @BASE }}/ui/js/vendor/devbridge-jquery-autocomplete-1.5.0/jquery.autocomplete.min.js"></script>
 
     <check if="isset(@LOAD_DATATABLE) && @LOAD_DATATABLE">
         <script type="text/javascript" src="{{ @BASE }}/ui/js/vendor/datatables-2.3.2/dataTables.min.js"></script>
-        <script type="text/javascript" src="{{ @BASE }}/ui/js/vendor/tooltipster-master-4.2.8/dist/js/tooltipster.bundle.min.js"></script>
     </check>
 
     <check if="isset(@LOAD_JVECTORMAP) && @LOAD_JVECTORMAP">
@@ -36,10 +35,6 @@
 
     <check if="isset(@LOAD_ACCEPT_LANGUAGE_PARSER) && @LOAD_ACCEPT_LANGUAGE_PARSER">
         <script type="text/javascript" src="{{ @BASE }}/ui/js/vendor/accept-language-parser-1.5.0/index.js"></script>
-    </check>
-
-    <check if="isset(@LOAD_AUTOCOMPLETE) && @LOAD_AUTOCOMPLETE">
-        <script type="text/javascript" src="{{ @BASE }}/ui/js/vendor/devbridge-jquery-autocomplete-1.5.0/jquery.autocomplete.min.js"></script>
     </check>
 
     <check if="isset(@LOAD_CHOICES) && @LOAD_CHOICES">

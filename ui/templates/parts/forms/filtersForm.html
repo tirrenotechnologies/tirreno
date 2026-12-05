@@ -1,32 +1,42 @@
 <nav class="filters-form daterange {{isset(@hidden) && @hidden ? 'is-hidden' : ''}}">
     {~
-
-        $USE_RANGE    = false;
-        $USE_INTERVAL = false;
-
-        if('/event' == $CURRENT_PATH || '/logbook' == $CURRENT_PATH) {
-            $USE_RANGE = true;
-        } else {
-            $USE_INTERVAL = true;
-        }
-
-        if('/watchlist' == $CURRENT_PATH) {
-            $USE_RANGE    = false;
-            $USE_INTERVAL = false;
+        if (!isset($USE_RANGE)) {
+            $USE_RANGE = '/event' === $CURRENT_PATH || '/logbook' === $CURRENT_PATH;
         }
     ~}
 
-    <check if="{{ @USE_INTERVAL }}">
+    <check if="{{ @USE_RANGE }}">
+        <true>
+            <input type="hidden" name="date_from" />
+            <input type="hidden" name="date_to" />
+            <input type="hidden" name="offset" value="{{ @clock_offset ?? 0 }}"/>
 
+            <div class="field">
+                <p class="control has-icons-left">
+                    <input type="datetime-local" class="input" name="date_from_local" step="1">
+                    <span class="icon">
+                        <include href="images/icons/calendar.svg" />
+                    </span>
+                </p>
+            </div><div
+                class="field">
+                <p class="control has-icons-left">
+                    <input type="datetime-local" class="input" name="date_to_local" step="1">
+                    <span class="icon">
+                        <include href="images/icons/calendar.svg" />
+                    </span>
+                </p>
+            </div>
+        </true>
+        <false>
             <div class="control has-icons-left">
                 <span class="dateselector">
-                    <a href="javascript:void(0);" data-type="d" data-value="0"      class="blocked">MAX</a>
-                    <a href="javascript:void(0);" data-type="d" data-value="2160"   class="blocked">3M</a>
-                    <a href="javascript:void(0);" data-type="d" data-value="720"    class="blocked">1M</a>
-                    <a href="javascript:void(0);" data-type="d" data-value="168"    class="blocked">1W</a>
-                    <a href="javascript:void(0);" data-type="d" data-value="72"     class="blocked">3D</a>
-                    <a href="javascript:void(0);" data-type="d" data-value="24"     class="active">1D</a>
-                    <a href="javascript:void(0);" data-type="d" data-value="1"      class="blocked">1H</a>
+                    <repeat group="{{ tirreno('constants')->DATE_RANGES }}" key="{{ @DATE_RANGE_VALUE }}" value="{{ @DATE_RANGE_LABEL }}">
+                        {~
+                            $isActive = @DATE_RANGE_VALUE === 24;
+                        ~}
+                        <a href="javascript:void(0);" data-type="d" data-value="{{ @DATE_RANGE_VALUE }}" class="{{ @isActive ? 'active' : 'blocked' }}">{{ @DATE_RANGE_LABEL }}</a>
+                    </repeat>
                 </span>
 
                 <span class="icon">
@@ -37,29 +47,6 @@
                 <input type="hidden" name="date_to" />
                 <input type="hidden" name="offset" value="{{ @clock_offset }}"/>
             </div>
-
-    </check>
-
-    <check if="{{ @USE_RANGE }}">
-        <input type="hidden" name="date_from" />
-        <input type="hidden" name="date_to" />
-        <input type="hidden" name="offset" value="{{ @clock_offset ?? 0 }}"/>
-
-        <div class="field">
-            <p class="control has-icons-left">
-                <input type="datetime-local" class="input" name="date_from_local" step="1">
-                <span class="icon">
-                    <include href="images/icons/calendar.svg" />
-                </span>
-            </p>
-        </div><div
-            class="field">
-            <p class="control has-icons-left">
-                <input type="datetime-local" class="input" name="date_to_local" step="1">
-                <span class="icon">
-                    <include href="images/icons/calendar.svg" />
-                </span>
-            </p>
-        </div>
+        </false>
     </check>
 </nav>

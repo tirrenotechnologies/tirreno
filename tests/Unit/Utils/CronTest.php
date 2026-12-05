@@ -21,9 +21,6 @@ use PHPUnit\Framework\TestCase;
  *
  * @todo Cover Cron::sendBlacklistReportPostRequest() after network client
  *       can be replaced in tests.
- *
- * @todo Cover Cron::sendUnreviewedItemsReminderEmail() after Audit, storage,
- *       variables and mailer dependencies can be replaced in tests.
  */
 final class CronTest extends TestCase {
     /**

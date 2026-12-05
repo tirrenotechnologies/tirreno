@@ -1,8 +1,8 @@
-import {BaseFilter} from './BaseFilter.js?v=0.10.1';
+import {BaseFilter} from './BaseFilter.js?v=1.0.0-alpha';
 import {
     renderScoresRangeSelectorItem,
     renderScoresRangeSelectorChoice,
-} from '../DataRenderers.js?v=0.10.1';
+} from '../DataRenderers.js?v=1.0.0-alpha';
 
 export class ScoresRangeFilter extends BaseFilter {
     constructor() {

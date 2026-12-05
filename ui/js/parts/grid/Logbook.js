@@ -1,11 +1,11 @@
-import {BaseGridWithPanel} from './BaseWithPanel.js?v=0.10.1';
+import {BaseGridWithPanel} from './BaseWithPanel.js?v=1.0.0-alpha';
 import {
     renderIp,
     renderTimeMsLogbook,
     renderEndpoint,
     renderErrorType,
     renderRawRequestColumn,
-} from '../DataRenderers.js?v=0.10.1';
+} from '../DataRenderers.js?v=1.0.0-alpha';
 
 export class LogbookGrid extends BaseGridWithPanel {
     get orderConfig() {

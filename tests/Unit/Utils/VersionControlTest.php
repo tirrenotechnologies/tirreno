@@ -25,10 +25,11 @@ use PHPUnit\Framework\TestCase;
 final class VersionControlTest extends TestCase {
     public function testVersionString(): void {
         $expected = sprintf(
-            '%d.%d.%d',
+            '%d.%d.%d%s',
             VersionControl::VERSION_MAJOR,
             VersionControl::VERSION_MINOR,
-            VersionControl::VERSION_REVISION
+            VersionControl::VERSION_REVISION,
+            (VersionControl::VERSION_SUFFIX !== '' ? '-' . VersionControl::VERSION_SUFFIX : '')
         );
 
         $actual = VersionControl::versionString();
@@ -38,10 +39,11 @@ final class VersionControlTest extends TestCase {
 
     public function testFullVersionString(): void {
         $expected = sprintf(
-            'v%d.%d.%d',
+            'v%d.%d.%d%s',
             VersionControl::VERSION_MAJOR,
             VersionControl::VERSION_MINOR,
-            VersionControl::VERSION_REVISION
+            VersionControl::VERSION_REVISION,
+            (VersionControl::VERSION_SUFFIX !== '' ? '-' . VersionControl::VERSION_SUFFIX : '')
         );
 
         $actual = VersionControl::fullVersionString();

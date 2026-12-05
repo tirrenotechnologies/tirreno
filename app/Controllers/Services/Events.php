@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -18,7 +18,7 @@ declare(strict_types=1);
 namespace Tirreno\Controllers\Services;
 
 class Events extends \Tirreno\Controllers\Services\Base {
-    public function getList(int $apiKey): array {
+    public function getList(array $filteredParams): array {
         $map = [
             'ipId'          => 'getEventsByIpId',
             'ispId'         => 'getEventsByIspId',
@@ -30,7 +30,7 @@ class Events extends \Tirreno\Controllers\Services\Base {
             'fieldId'       => 'getEventsByFieldId',
         ];
 
-        return $this->idMapIterate($map, tirreno('grids')->events, $apiKey);
+        return $this->idMapIterate($filteredParams, $map, tirreno('grids')->events)[0];
     }
 
     public function getChart(string $mode, int $apiKey): array {
@@ -63,7 +63,8 @@ class Events extends \Tirreno\Controllers\Services\Base {
             $payloadTypes = [tirreno('constants')->PAGE_SEARCH_EVENT_TYPE_ID, tirreno('constants')->ACCOUNT_EMAIL_CHANGE_EVENT_TYPE_ID];
             if ($data['event_type_id'] === tirreno('constants')->FIELD_EDIT_EVENT_TYPE_ID) {
                 $data['event_payload'] = json_encode(tirreno('models')->fieldAuditTrail->getByEventId($data['id'], $apiKey));
-            } elseif (in_array($data['event_type_id'], $payloadTypes)) {
+            } else {
+            //} elseif (in_array($data['event_type_id'], $payloadTypes)) {
                 $data['event_payload'] = tirreno('models')->payload->getByEventId($data['id'], $apiKey);
             }
         }

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -43,7 +43,7 @@ class Main extends \Tirreno\Controllers\Services\Base {
         return $constants ? ($constants::listConstants() ?: []) : [];
     }
 
-    public function getSearchResults(?string $query, int $apiKey): array {
+    public function getSearchResults(?string $query, array $apiKeys): array {
         $result = [];
 
         if ($query === '' || $query === null) {
@@ -51,22 +51,22 @@ class Main extends \Tirreno\Controllers\Services\Base {
         }
 
         $model = new \Tirreno\Models\Search\Domain();
-        $result1 = $model->searchByDomain($query, $apiKey);
+        $result1 = $model->searchByDomain($query, $apiKeys);
 
         $model = new \Tirreno\Models\Search\Ip();
-        $result2 = $model->searchByIp($query, $apiKey);
+        $result2 = $model->searchByIp($query, $apiKeys);
 
         $model = new \Tirreno\Models\Search\Isp();
-        $result3 = $model->searchByIsp($query, $apiKey);
+        $result3 = $model->searchByIsp($query, $apiKeys);
 
         $model = new \Tirreno\Models\Search\User();
-        $result4 = $model->searchByUserId($query, $apiKey);
+        $result4 = $model->searchByUserId($query, $apiKeys);
 
         $model = new \Tirreno\Models\Search\Email();
-        $result5 = $model->searchByEmail($query, $apiKey);
+        $result5 = $model->searchByEmail($query, $apiKeys);
 
         $model = new \Tirreno\Models\Search\Phone();
-        $result6 = $model->searchByPhone($query, $apiKey);
+        $result6 = $model->searchByPhone($query, $apiKeys);
 
         $result = array_merge($result1, $result2, $result3, $result4, $result5, $result6);
         $iters = count($result);

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -78,7 +78,6 @@ class Url extends Base {
         '/solr',
         '/var',
         '/var/www',
-        '/wp-admin',
         '/wp-content',
         '/wp-head',
         '/wp-header',

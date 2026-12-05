@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -106,5 +106,19 @@ class Pages extends \Tirreno\Models\Base {
         );
 
         $this->execQuery($query, $params);
+    }
+
+    public function getAllPages(): array {
+        $query = (
+            'SELECT
+                dshb_pages.id,
+                dshb_pages.value,
+                dshb_pages.name
+            FROM
+                dshb_pages
+            ORDER BY dshb_pages.value ASC'
+        );
+
+        return $this->execQuery($query, null);
     }
 }
