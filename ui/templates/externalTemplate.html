@@ -1,5 +1,5 @@
 <include href="templates/parts/externalHeader.html" />
-<section class="front-block">
+<section class="{{ @HTML_FILE !== 'error.html' ? 'front-block' : 'game'}}">
     <div class="container">
         <include href="{{ @destHtml }}" />
     </div>

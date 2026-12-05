@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -26,7 +26,7 @@ class PasswordRecovering extends \Tirreno\Controllers\Pages\Base {
 
         $pageParams = [];
 
-        $params = tirreno('utils')->render->extractRequestParams(['token', 'new-password', 'password-confirmation']);
+        $params = tirreno('utils')->render->extractRequestParams(['token', 'new-password', 'password-confirmation', 'reset-session']);
         $errorCode = tirreno('utils')->validators->validatePasswordRecoveringPost($params);
 
         $pageParams['SUCCESS_CODE'] = 0;
@@ -40,6 +40,13 @@ class PasswordRecovering extends \Tirreno\Controllers\Pages\Base {
                 tirreno('models')->operator->updatePassword($password, $operatorId);
                 tirreno('models')->operator->activateByOperatorId($operatorId);
                 $pageParams['SUCCESS_CODE'] = tirreno('utils')->errorCodes->ACCOUNT_ACTIVATED;
+
+                if (tirreno('utils')->conversion->getCheckboxRequestParam('reset-session')) {
+                    tirreno('models')->operatorSessions->deleteByOperatorId($operatorId);
+                    $pageParams['SUCCESS_CODE'] = tirreno('utils')->errorCodes->ACCOUNT_ACTIVATED_RESET;
+                } else {
+                    $pageParams['SUCCESS_CODE'] = tirreno('utils')->errorCodes->ACCOUNT_ACTIVATED;
+                }
             } else {
                 $pageParams['ERROR_CODE'] = tirreno('utils')->errorCodes->RENEW_KEY_IS_NOT_CORRECT;
             }

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -18,13 +18,6 @@ declare(strict_types=1);
 namespace Tirreno\Crons;
 
 class RiskScoreQueueHandler extends BaseQueue {
-    private object $rulesController;
-
-    public function __construct() {
-        $this->rulesController = tirreno('controllers')->rules;
-        $this->rulesController->buildEvaluationModels();
-    }
-
     public function process(): void {
         $batchSize = tirreno('utils')->variables->getAccountOperationQueueBatchSize();
         $keys = tirreno('models')->queue->getNextBatchKeys(tirreno('constants')->RISK_SCORE_QUEUE_ACTION_TYPE, $batchSize);
@@ -38,6 +31,6 @@ class RiskScoreQueueHandler extends BaseQueue {
     }
 
     protected function processItem(array $item): void {
-        $this->rulesController->evaluateUser($item['event_account'], $item['key'], true);
+        tirreno('controllers')->rules->evaluateUser($item['event_account'], $item['key']);
     }
 }

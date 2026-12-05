@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -31,6 +31,18 @@ class Sysop extends \Tirreno\Entities\Operator {
 
         $rolesPermissions = tirreno('utils')->operatorAccess->getRolesWithPermissions($operator['id']);
 
+        $keys = array_column(tirreno('models')->apiKeys->getKeys($operatorId), 'id');
+        $isOwner = boolval(count($keys));
+
+        if (!$isOwner) {
+            $keys = array_column(tirreno('models')->apiKeyCoOwner->getCoOwnershipKeyIds($operatorId), 'key');
+        }
+
+        $apiKeys = [];
+        foreach ($keys as $key) {
+            $apiKeys[] = tirreno('entities')->apiKey->getById($key);
+        }
+
         parent::__construct(
             $operator['id'],
             $operator['email'],
@@ -44,7 +56,9 @@ class Sysop extends \Tirreno\Entities\Operator {
             $operator['last_event_time'],
             $operator['unreviewed_items_reminder_freq'],
             $operator['blacklist_users_cnt'],
-            $rolesPermissions
+            $rolesPermissions,
+            $apiKeys,
+            $isOwner,
         );
     }
 }

@@ -1,4 +1,4 @@
-import {BaseLineChart} from './BaseLine.js?v=0.10.1';
+import {BaseLineChart} from './BaseLine.js?v=1.0.0-alpha';
 
 export class UsersChart extends BaseLineChart {
     getSeries() {
@@ -6,7 +6,7 @@ export class UsersChart extends BaseLineChart {
             this.getDaySeries(),
             this.getSingleSeries('High trust', 'green'),
             this.getSingleSeries('Average trust', 'yellow'),
-            this.getSingleSeries('In review', 'red'),
+            this.getSingleSeries('In review', 'purple'),
         ];
     }
 }

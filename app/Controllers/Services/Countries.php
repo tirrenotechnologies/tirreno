@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -30,7 +30,7 @@ class Countries extends \Tirreno\Controllers\Services\Base {
         return $result;
     }
 
-    public function getMap(int $apiKey): array {
+    public function getMap(array $filteredParams): array {
         $map = [
             'userId'        => 'getCountriesByUserId',
             'ispId'         => 'getCountriesByIspId',
@@ -39,9 +39,7 @@ class Countries extends \Tirreno\Controllers\Services\Base {
             'resourceId'    => 'getCountriesByResourceId',
         ];
 
-        $result = $this->idMapIterate($map, tirreno('models')->map, $apiKey, 'getAllCountriesByDateRange');
-
-        return $result;
+        return $this->idMapIterate($filteredParams, $map, tirreno('models')->map, 'getAllCountriesByDateRange')[0];
     }
 
     public function getTimeFrameTotal(array $ids, string $startDate, string $endDate, int $apiKey): array {

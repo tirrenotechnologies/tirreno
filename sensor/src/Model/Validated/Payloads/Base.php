@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -69,7 +69,7 @@ class Base extends \Sensor\Model\Validated\Base {
         $this->value = count($data) ? ($this->dump ? (json_encode($data) ?: '') : $data) : null;
     }
 
-    private function preserveItem(array $item): ?array {
+    protected function preserveItem(array $item): ?array {
         $data = [];
 
         foreach ($this->requiredFields as $key) {

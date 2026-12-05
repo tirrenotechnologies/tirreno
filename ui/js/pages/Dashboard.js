@@ -1,14 +1,15 @@
-import {BasePage} from './Base.js?v=0.10.1';
-import {SequentialLoad} from '../parts/SequentialLoad.js?v=0.10.1';
-import {DatesFilter} from '../parts/DatesFilter.js?v=0.10.1';
-import {DashboardTile} from '../parts/DashboardTile.js?v=0.10.1';
-import {TopTenGrid} from '../parts/grid/TopTen.js?v=0.10.1';
+import {BasePage} from './Base.js?v=1.0.0-alpha';
+import {SequentialLoad} from '../parts/SequentialLoad.js?v=1.0.0-alpha';
+import {DatesFilter} from '../parts/DatesFilter.js?v=1.0.0-alpha';
+import {DashboardHeatmap} from '../parts/DashboardHeatmap.js?v=1.0.0-alpha';
+import {DashboardTile} from '../parts/DashboardTile.js?v=1.0.0-alpha';
+import {TopTenGrid} from '../parts/grid/TopTen.js?v=1.0.0-alpha';
 import {
     renderClickableImportantUserWithScoreTile,
     renderClickableCountry,
     renderClickableResourceWithoutQuery,
     renderClickableIpWithCountry,
-} from '../parts/DataRenderers.js?v=0.10.1';
+} from '../parts/DataRenderers.js?v=1.0.0-alpha';
 
 export class DashboardPage extends BasePage {
     constructor() {
@@ -79,6 +80,7 @@ export class DashboardPage extends BasePage {
             [DashboardTile,     {getParams: getParams, mode: 'totalUrls'}],
             [DashboardTile,     {getParams: getParams, mode: 'totalUsersForReview'}],
             [DashboardTile,     {getParams: getParams, mode: 'totalBlockedUsers'}],
+            [DashboardHeatmap,  {getParams: getParams}],
             [TopTenGrid,        topTenUsersGridParams],
             [TopTenGrid,        topTenCountriesGridParams],
             [TopTenGrid,        topTenResourcesGridParams],

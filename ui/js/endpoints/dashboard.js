@@ -1,3 +1,3 @@
-import {DashboardPage} from '../pages/Dashboard.js?v=0.10.1';
+import {DashboardPage} from '../pages/Dashboard.js?v=1.0.0-alpha';
 
 new DashboardPage();

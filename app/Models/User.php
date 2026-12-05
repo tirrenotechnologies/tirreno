@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -19,6 +19,24 @@ namespace Tirreno\Models;
 
 class User extends \Tirreno\Models\Base implements \Tirreno\Interfaces\ApiKeyAccessAuthorizationInterface, \Tirreno\Interfaces\ApiKeyAccountAccessAuthorizationInterface {
     protected string $tableName = 'event_account';
+
+    public function getKeyById(int $rowId): ?int {
+        $params = [
+            ':row_id' => $rowId,
+        ];
+
+        $query = (
+            'SELECT
+                event_account.key
+            FROM
+                event_account
+            WHERE
+                event_account.id = :row_id
+            LIMIT 1'
+        );
+
+        return $this->execQuery($query, $params)[0]['key'] ?? null;
+    }
 
     public function checkAccess(int $userId, int $apiKey): bool {
         $params = [
@@ -116,6 +134,18 @@ class User extends \Tirreno\Models\Base implements \Tirreno\Interfaces\ApiKeyAcc
         ];
 
         $queries = [
+            // Delete user payload.
+            'DELETE FROM event_payload
+            WHERE
+                event_payload.key = :api_key AND
+                event_payload.id IN (SELECT payload FROM event WHERE event.account = :user_id AND event.key = :api_key);',
+            // Delete user session statistics.
+            'DELETE FROM event_session_stat
+            WHERE
+                event_session_stat.key = :api_key AND
+                event_session_stat.session_id IN (
+                    SELECT id FROM event_session WHERE event_session.account_id = :user_id AND event_session.key = :api_key
+                );',
             // Delete all user events.
             'DELETE FROM event
             WHERE
@@ -154,7 +184,7 @@ class User extends \Tirreno\Models\Base implements \Tirreno\Interfaces\ApiKeyAcc
             $entities = tirreno('models')->events->uniqueEntitiesByUserId($userId, $apiKey);
 
             $db->begin();
-            $db->exec($queries, array_fill(0, 6, $params));
+            $db->exec($queries, array_fill(0, count($queries), $params));
 
             // force update totals for ips before isps and countries!
             tirreno('models')->ip->updateTotalsByEntityIds($entities['ip_ids'], $apiKey, true);
@@ -274,6 +304,72 @@ class User extends \Tirreno\Models\Base implements \Tirreno\Interfaces\ApiKeyAcc
         $this->execQuery($query, $params);
     }
 
+    public function updateScore(int $score, int $accountId, int $apiKey): bool {
+        $params = [
+            ':account_id'   => $accountId,
+            ':api_key'      => $apiKey,
+            ':score'        => $score,
+        ];
+
+        $query = (
+            'UPDATE event_account
+            SET
+                score = :score,
+                score_updated_at = NOW(),
+                score_recalculate = FALSE
+            WHERE
+                 event_account.id = :account_id AND
+                 event_account.key = :api_key AND
+                 event_account.score IS DISTINCT FROM :score'
+        );
+
+        return $this->execQuery($query, $params) != 0;
+    }
+
+    public function updateScoreDetails(string $details, int $accountId, int $apiKey): bool {
+        $params = [
+            ':account_id'   => $accountId,
+            ':api_key'      => $apiKey,
+            ':details'      => $details,
+        ];
+
+        $query = (
+            'UPDATE event_account
+            SET
+                score_details = :details,
+                score_updated_at = NOW(),
+                score_recalculate = FALSE
+            WHERE
+                 event_account.id = :account_id AND
+                 event_account.key = :api_key AND
+                 event_account.score_details IS DISTINCT FROM :details'
+        );
+
+        return $this->execQuery($query, $params) != 0;
+    }
+
+    public function updateFraudFlagSingle(bool $fraud, int $accountId, int $apiKey): bool {
+        $params = [
+            ':account_id'       => $accountId,
+            ':api_key'          => $apiKey,
+            ':fraud'            => $fraud,
+            ':latest_decision'  => gmdate('Y-m-d H:i:s'),
+        ];
+
+        $query = (
+            'UPDATE event_account
+            SET
+                fraud = :fraud,
+                latest_decision = :latest_decision
+            WHERE
+                 event_account.id = :account_id AND
+                 event_account.key = :api_key AND
+                 event_account.fraud IS DISTINCT FROM :fraud'
+        );
+
+        return $this->execQuery($query, $params) != 0;
+    }
+
     public function addToReviewQueue(int $accountId, int $apiKey): void {
         $params = [
             ':account_id'   => $accountId,
@@ -306,11 +402,12 @@ class User extends \Tirreno\Models\Base implements \Tirreno\Interfaces\ApiKeyAcc
 
         $query = (
             "UPDATE event_account
-                SET fraud = :fraud, latest_decision = :latest_decision
-
+            SET
+                fraud = :fraud,
+                latest_decision = :latest_decision
             WHERE
-                id IN ({$placeHolders}) AND
-                key = :api_key"
+                event_account.id IN ({$placeHolders}) AND
+                event_account.key = :api_key"
         );
 
         $this->execQuery($query, $params);

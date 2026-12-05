@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -94,7 +94,6 @@ class SessionStat extends Base {
     protected function executeOnRangeById(string $query, int $apiKey): array {
         // do not use offset because :start_time/:end_time compared with UTC event.time
         $dateRange = tirreno('utils')->dateRange->getLatestNDatesRangeFromRequest(14);
-        $offset = tirreno('utils')->timezones->getCurrentOperatorOffset();
 
         $params = [
             ':api_key'      => $apiKey,
@@ -103,7 +102,7 @@ class SessionStat extends Base {
             //':resolution'   => tirreno('utils')->dateRange->getResolutionFromRequest(),
             ':resolution'   => tirreno('constants')->SECONDS_IN_DAY,
             ':id'           => tirreno('utils')->conversion->getIntRequestParam('id'),
-            ':offset'       => strval($offset),     // str for postgres
+            ':tz'           => tirreno('utils')->timezones->getCurrentOperatorTimezoneName(),
         ];
 
         return $this->execQuery($query, $params);
@@ -112,7 +111,7 @@ class SessionStat extends Base {
     private function getCounts(int $apiKey): array {
         $query = (
             'SELECT
-                ((EXTRACT(EPOCH FROM event_session.created)::bigint + :offset::bigint) / :resolution) * :resolution as ts,
+                ((EXTRACT(EPOCH FROM (event_session.created AT TIME ZONE \'UTC\') AT TIME ZONE :tz)::bigint) / :resolution) * :resolution as ts,
 
                 COUNT(event_session.id)                                         AS event_session_cnt,
                 COALESCE(MAX(event_session_stat.event_count), 0)                AS event_count_max,

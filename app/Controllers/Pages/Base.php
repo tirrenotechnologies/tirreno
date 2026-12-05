@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -28,6 +28,17 @@ abstract class Base {
     protected bool $allowGuest = false;
 
     protected string $classname = '';
+
+    protected array $baseParams = [
+        'userId'        => 'user',
+        'ipId'          => 'ip',
+        'ispId'         => 'isp',
+        'userAgentId'   => 'userAgent',
+        'domainId'      => 'domain',
+        'countryId'     => '',              // $model->getKeyById() should not be called
+        'resourceId'    => 'resource',
+        'fieldId'       => 'fieldAudit',
+    ];
 
     public function __construct() {
         $timer = tirreno('request')->setTimer();
@@ -101,6 +112,34 @@ abstract class Base {
 
     protected function getPageParams(): array {
         return [];
+    }
+
+    protected function filterBaseParams(): array {
+        $map = [];
+
+        foreach ($this->baseParams as $param => $modelName) {
+            $id = tirreno('utils')->conversion->getIntRequestParam($param, true);
+            if ($id === null) {
+                continue;
+            }
+
+            $requiredKey = ($param !== 'countryId') ? tirreno('models')->$modelName->getKeyById($id) : $this->apiKey;
+
+            $map[$param] = [
+                'id'    => $id,
+                'key'   => $this->operator->hasAccessToApiKey($requiredKey) ? $requiredKey : null,
+            ];
+        }
+
+        $map['default'] = $this->apiKey;
+
+        return $map;
+    }
+
+    protected function requiredKeyIfAvailable(int $paramId, string $modelName): ?int {
+        $requiredKey = tirreno('models')->$modelName->getKeyById($paramId);
+
+        return $requiredKey && $this->operator->hasAccessToApiKey($requiredKey) ? $requiredKey : null;
     }
 
     public function assertCanView(): void {

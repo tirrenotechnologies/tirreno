@@ -1,8 +1,8 @@
 import {
     fireEvent,
     handleEscape,
-} from '../utils/Event.js?v=0.10.1';
-import {mapKeys} from '../utils/Functions.js?v=0.10.1';
+} from '../utils/Event.js?v=1.0.0-alpha';
+import {mapKeys} from '../utils/Functions.js?v=1.0.0-alpha';
 
 export class BasePopUp {
     constructor(formParams) {

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -38,9 +38,10 @@ use Sensor\Model\Validated\EventType;
 use Sensor\Model\Validated\HttpMethod;
 use Sensor\Model\Validated\UserCreated;
 use Sensor\Model\Validated\FieldHistory;
-use Sensor\Model\Validated\Blacklisting;
+use Sensor\Model\Validated\Reply;
 use Sensor\Model\Validated\Payloads\PageSearchPayload;
 use Sensor\Model\Validated\Payloads\EmailChangePayload;
+use Sensor\Model\Validated\Payloads\FlexiblePayload;
 use Sensor\Repository\EventRepository;
 use Sensor\Service\Constants;
 
@@ -80,7 +81,7 @@ class RequestFactory {
         $eventType      = isset($data['eventType']) ? (new EventType($data['eventType'])) : null;
         $httpMethod     = isset($data['httpMethod']) ? (new HttpMethod($data['httpMethod'])) : null;
 
-        $blacklisting   = isset($data['blacklisting']) ? (new Blacklisting($data['blacklisting'])) : null;
+        $reply          = isset($data['reply']) ? (new Reply($data['reply'])) : null;
 
         $eventTypeId = $eventType?->value ? $eventRepository->getEventType($eventType->value) : null;
 
@@ -100,13 +101,15 @@ class RequestFactory {
             case Constants::FIELD_EDIT_EVENT_TYPE_ID:
                 $fieldHistory = new FieldHistory($fieldHistoryRaw);
                 break;
+            default:
+                $payload = $payloadRaw ? (new FlexiblePayload($payloadRaw)) : null;
         }
 
         $validatedParams = [
             $email, $eventTime, $userCreated, $referer, $httpCode, $ipAddress,
             $phone, $firstname, $lastname, $fullname, $username, $pageTitle,
             $url, $userAgent, $browserLang, $eventType, $httpMethod, $payload,
-            $fieldHistory, $blacklisting,
+            $fieldHistory, $reply,
         ];
 
         $changedParams = self::changedParams($validatedParams);
@@ -143,7 +146,7 @@ class RequestFactory {
             $payload?->value,
             $fieldHistory?->value,
             $changedParams,
-            $blacklisting?->value,
+            $reply?->value,
         );
     }
 

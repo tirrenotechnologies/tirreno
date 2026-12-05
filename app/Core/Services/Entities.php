@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -51,7 +51,8 @@ class Entities extends BaseAggregator {
         'referer'       => 'Referer',
         'referers'      => 'Referers',
         'emptyReferer'  => 'EmptyReferer',
-        'resource'      => 'Resources',
+        'resource'      => 'Resource',
+        'resources'     => 'Resources',
         'rules'         => 'Rules',
         'rule'          => 'Rule',
         'session'       => 'Session',

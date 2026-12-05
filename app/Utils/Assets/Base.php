@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -28,9 +28,24 @@ abstract class Base {
 
     abstract protected static function getNamespace(): string;
 
+    protected static function getAllowedDir(): string {
+        return dirname(__DIR__, 3) . '/assets';
+    }
+
+    protected static function validateFilename(string $filename): bool {
+        $allowed = realpath(static::getAllowedDir());
+        $check = realpath($filename);
+
+        return $allowed && $check && str_starts_with($check, $allowed . DIRECTORY_SEPARATOR);
+    }
+
     protected static function validateClass(string $filename, string $classname): object {
         if (!file_exists($filename)) {
             throw new \LogicException("File {$filename} doesn't exist.");
+        }
+
+        if (!static::validateFilename($filename)) {
+            throw new \LogicException("Invalid path of a filename: {$filename}");
         }
 
         $res = self::includeOnce($filename);

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -18,10 +18,7 @@ declare(strict_types=1);
 namespace Tirreno\Controllers\Services;
 
 class Rules extends \Tirreno\Controllers\Services\Base {
-    private object $contextController;
-    private object $userController;
-    private \Tirreno\Models\OperatorsRules $rulesModel;
-
+    private object $ruleBuilder;
     private array $totalModels;
     private array $rulesMap;
 
@@ -304,7 +301,7 @@ class Rules extends \Tirreno\Controllers\Services\Base {
         $record = [];
 
         foreach (array_chunk($accountIds, tirreno('utils')->variables->getRuleUsersBatchSize()) as $batch) {
-            $context = $this->contextController->getContextByAccountIds($batch, $apiKey);
+            $context = tirreno('controllers')->context->getContextByAccountIds($batch, $apiKey);
             foreach ($batch as $user) {
                 $record = $context[$user] ?? null;
                 if ($record) {
@@ -347,7 +344,7 @@ class Rules extends \Tirreno\Controllers\Services\Base {
 
         $this->buildEvaluationModels($ruleUid);
 
-        $targetRule = $this->rulesModel->getRuleWithOperatorValue($ruleUid, $apiKey);
+        $targetRule = tirreno('models')->operatorsRules->getRuleWithOperatorValue($ruleUid, $apiKey);
 
         if ($targetRule === [] || !array_key_exists($ruleUid, $this->rulesMap)) {
             return [0, []];
@@ -368,8 +365,8 @@ class Rules extends \Tirreno\Controllers\Services\Base {
         return [count($accountIds), $result];
     }
 
-    public function evaluateUser(int $accountId, int $apiKey, bool $preparedModels = false): void {
-        if (!$preparedModels || !isset($this->rulesModel)) {
+    public function evaluateUser(int $accountId, int $apiKey): void {
+        if (!isset($this->ruleBuilder)) {
             $this->buildEvaluationModels();
         }
 
@@ -388,7 +385,12 @@ class Rules extends \Tirreno\Controllers\Services\Base {
         $uids = $result[$accountId];
 
         // we have list of uids and a list of sets rules
+        ['scores' => $scores, 'details' => $details] = $this->arrangeEvaluationResult($uids, $operatorRules);
 
+        tirreno('controllers')->user->updateUserStatus($scores, $details, $accountId, $apiKey);
+    }
+
+    protected function arrangeEvaluationResult(array $uids, array $operatorRules): array {
         $details = [];
         // for each set
         foreach ($operatorRules as $setId => $set) {
@@ -408,14 +410,16 @@ class Rules extends \Tirreno\Controllers\Services\Base {
             $scores[$setId] = $this->normalizeScore($details[$setId]);
         }
 
-        $firstScore = $scores[$primarySetId];
-        $firstDetails = $details[$primarySetId];
+        foreach ($details as &$set) {
+            usort($set, [\Tirreno\Utils\Sort::class, 'cmpUid']);
+        }
 
-        $cron = $preparedModels;
-        $this->userController->updateUserStatus($firstScore, json_encode($firstDetails), $cron, $accountId, $apiKey);
+        unset($set);
 
-        // only event_account_score update
-        $this->userController->updateUserScore($scores, $details, $accountId, $apiKey);
+        return [
+            'scores'    => $scores,
+            'details'   => $details,
+        ];
     }
 
     public function buildEvaluationModels(?string $uid = null): void {
@@ -424,17 +428,13 @@ class Rules extends \Tirreno\Controllers\Services\Base {
             $this->totalModels[] = new $className();
         }
 
-        $this->contextController    = tirreno('controllers')->context;
-        $this->userController       = tirreno('controllers')->user;
-        $this->rulesModel           = tirreno('models')->operatorsRules;
-
-        $ruleBuilder = new \Ruler\RuleBuilder();
+        $this->ruleBuilder = new \Ruler\RuleBuilder();
 
         if ($uid) {
-            $ruleObj = tirreno('assets')->rules->getSingleRuleObject($uid, $ruleBuilder);
+            $ruleObj = tirreno('assets')->rules->getSingleRuleObject($uid, $this->ruleBuilder);
             $this->rulesMap = $ruleObj ? [$uid => $ruleObj] : [];
         } else {
-            $this->rulesMap = tirreno('assets')->rules->getAllRulesObjects($ruleBuilder);
+            $this->rulesMap = tirreno('assets')->rules->getAllRulesObjects($this->ruleBuilder);
         }
     }
 

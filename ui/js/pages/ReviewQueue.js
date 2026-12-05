@@ -1,11 +1,11 @@
-import {BasePage} from './Base.js?v=0.10.1';
-import {SequentialLoad} from '../parts/SequentialLoad.js?v=0.10.1';
-import {DatesFilter} from '../parts/DatesFilter.js?v=0.10.1';
-import {SearchFilter} from '../parts/SearchFilter.js?v=0.10.1';
-import {RulesFilter} from '../parts/choices/RulesFilter.js?v=0.10.1';
-import {ReviewQueueActionButtons} from '../parts/button/ReviewQueueActionButtons.js?v=0.10.1';
-import {ReviewQueueGrid} from '../parts/grid/ReviewQueue.js?v=0.10.1';
-import {ReviewQueueChart} from '../parts/chart/ReviewQueue.js?v=0.10.1';
+import {BasePage} from './Base.js?v=1.0.0-alpha';
+import {SequentialLoad} from '../parts/SequentialLoad.js?v=1.0.0-alpha';
+import {DatesFilter} from '../parts/DatesFilter.js?v=1.0.0-alpha';
+import {SearchFilter} from '../parts/SearchFilter.js?v=1.0.0-alpha';
+import {RulesFilter} from '../parts/choices/RulesFilter.js?v=1.0.0-alpha';
+import {ReviewQueueActionButtons} from '../parts/button/ReviewQueueActionButtons.js?v=1.0.0-alpha';
+import {ReviewQueueGrid} from '../parts/grid/ReviewQueue.js?v=1.0.0-alpha';
+import {ReviewQueueChart} from '../parts/chart/ReviewQueue.js?v=1.0.0-alpha';
 
 export class ReviewQueuePage extends BasePage {
     constructor() {

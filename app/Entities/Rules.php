@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -60,7 +60,7 @@ class Rules {
     }
 
     public function localizeTimestamps(?string $timezone = null): void {
-        $timezone = tirreno('utils')->timezones->getTimezone($timezone ?? tirreno('session')->getCurrentOperator()?->timezone);
+        $timezone = tirreno('utils')->timezones->getTimezone($timezone ?? tirreno('session')->getCurrentOperator()->timezone);
         $utc = tirreno('utils')->timezones->getUtcTimezone();
 
         foreach ($this->rules as &$rule) {

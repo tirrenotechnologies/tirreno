@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -29,6 +29,10 @@ class Validators {
 
     protected static function getSafeArray(string $key, array $params): ?array {
         return isset($params[$key]) && is_array($params[$key]) ? $params[$key] : null;
+    }
+
+    protected static function getSafeCheckbox(string $key, array $params): ?bool {
+        return isset($params[$key]) ? (is_string($params[$key]) && in_array($params[$key], ['on', '1']) ? true : null) : false;
     }
 
     protected static function checkInterval(string $key, array $params, int $start, int $end): bool {
@@ -70,7 +74,7 @@ class Validators {
 
     protected static function validateEmailCorrect(array $params): int|false {
         return !self::getSafeString('email', $params)
-            || !\Audit::instance()->email($params['email'], true)
+            || !tirreno('utils')->conversion->filterEmail($params['email'])
             ? tirreno('utils')->errorCodes->EMAIL_IS_NOT_CORRECT
             : false;
     }
@@ -85,9 +89,15 @@ class Validators {
         $keyId = self::getSafeInt('keyId', $params);
 
         return !$keyId
-            || !tirreno('utils')->access->checkCurrentOperatorApiKeyAccess($keyId)
+            || !tirreno('models')->apiKeys->existsByKeyAndOperatorId($keyId, tirreno('utils')->access->getCurrentOperatorId())
             ? tirreno('utils')->errorCodes->API_KEY_ID_INVALID
             : false;
+    }
+
+    protected static function validateCurrentApiKeyOwning(): int|false {
+        $keyId = tirreno('utils')->access->getCurrentOperatorApiKeyId();
+
+        return self::validateApiKeyOwning(['keyId' => $keyId]);
     }
 
     protected static function validateEmailNew(array $params): int|false {
@@ -162,6 +172,13 @@ class Validators {
             : false;
     }
 
+    private static function validateResetSession(array $params): int|false {
+        return self::getSafeCheckbox('reset-session', $params) === null
+            ? tirreno('utils')->errorCodes->RESET_SESSION_INVALID_VALUE
+            : false;
+    }
+
+
     private static function validatePasswordRenewKeyPresence(?array $params): int|false {
         return $params === null
             || !self::getSafeString('renewKey', $params)
@@ -176,7 +193,10 @@ class Validators {
     }
 
     private static function validateRetention(array $params): int|false {
-        return !self::checkInterval('retention-policy', $params, 0, 12)
+        $policy = self::getSafeInt('retention-policy', $params);
+
+        return $policy === null
+            || !in_array($policy, array_keys(tirreno('constants')->RETENTION_POLICIES))
             ? tirreno('utils')->errorCodes->RETENTION_POLICY_DOES_NOT_EXIST
             : false;
     }
@@ -251,17 +271,18 @@ class Validators {
 
     private static function validateBelongingCoOwner(array $params): int|false {
         $operatorId = self::getSafeInt('operatorId', $params);
-        $keyId = tirreno('utils')->access->getCurrentOperatorApiKeyId();
 
-        if (!$operatorId || !$keyId) {
+        if (!$operatorId) {
             return tirreno('utils')->errorCodes->OPERATOR_IS_NOT_A_CO_OWNER;
         }
 
-        $key = tirreno('models')->apiKeyCoOwner->getCoOwnershipKeyId($operatorId);
+        $ownerOperatorId = tirreno('utils')->access->getCurrentOperatorId();
+        $keys = tirreno('models')->apiKeyCoOwner->getCoOwnedKeyIds($operatorId, $ownerOperatorId);
 
-        if (!$key || $key !== $keyId) {
+        if (!count($keys)) {
             return tirreno('utils')->errorCodes->OPERATOR_IS_NOT_A_CO_OWNER;
         }
+
         return false;
     }
 
@@ -299,11 +320,13 @@ class Validators {
             ?: self::validateNewPasswordPresence($params)
             ?: self::validateNewPasswordLength($params)
             ?: self::validatePasswordConfirmationPresence($params)
-            ?: self::validatePasswordCompare($params);
+            ?: self::validatePasswordCompare($params)
+            ?: self::validateResetSession($params);
     }
 
     public static function validateInvitingCoOwner(array $params): int|false {
         return self::validateCsrf($params)
+            ?: self::validateCurrentApiKeyOwning()
             ?: self::validateEmailPresence($params)
             ?: self::validateEmailCorrect($params)
             ?: self::validateEmailNew($params);
@@ -325,6 +348,7 @@ class Validators {
     // api
     public static function validateEnrichAll(array $params, ?string $enrichmentKey): int|false {
         return self::validateCsrf($params)
+            ?: self::validateCurrentApiKeyOwning()
             ?: self::validateSearchEnrichment($enrichmentKey);
     }
 
@@ -392,7 +416,8 @@ class Validators {
             ?: self::validateNewPasswordPresence($params)
             ?: self::validateNewPasswordLength($params)
             ?: self::validatePasswordConfirmationPresence($params)
-            ?: self::validatePasswordCompare($params);
+            ?: self::validatePasswordCompare($params)
+            ?: self::validateResetSession($params);
     }
 
     public static function validateLogin(array $params): int|false {

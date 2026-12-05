@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -32,7 +32,7 @@ class User extends \Tirreno\Entities\Single {
 
     protected ?bool $scoreRecalculate;
     protected ?bool $isImportant;
-    protected ?string $lastIp;
+    protected ?int $lastIp;
 
     protected ?int $totalVisit;
     protected ?int $totalCountry;
@@ -69,7 +69,7 @@ class User extends \Tirreno\Entities\Single {
         ?bool $fraud,
         ?bool $scoreRecalculate,
         ?bool $isImportant,
-        ?string $lastIp,
+        ?int $lastIp,
         ?int $totalVisit,
         ?int $totalCountry,
         ?int $totalIp,

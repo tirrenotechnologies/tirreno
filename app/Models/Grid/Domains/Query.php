@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -96,12 +96,12 @@ class Query extends \Tirreno\Models\Grid\Base\Query {
             $searchConditions .= (
                 " AND (
                     LOWER(event_domain.domain)             LIKE LOWER(:search_value) OR
-                    TO_CHAR((event_domain.creation_date + :offset)::timestamp without time zone, 'dd/mm/yyyy hh24:mi:ss') LIKE :search_value
+                    TO_CHAR((event_domain.creation_date AT TIME ZONE 'UTC') AT TIME ZONE :tz, 'dd/mm/yyyy hh24:mi:ss') LIKE :search_value
                 )"
             );
 
             $queryParams[':search_value'] = '%' . $search['value'] . '%';
-            $queryParams[':offset'] = strval(tirreno('utils')->timezones->getCurrentOperatorOffset());
+            $queryParams[':tz'] = tirreno('utils')->timezones->getCurrentOperatorTimezoneName();
         }
 
         //Add search and ids into request

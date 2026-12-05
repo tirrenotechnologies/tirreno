@@ -1,9 +1,9 @@
-import {BasePage} from './Base.js?v=0.10.1';
-import {SequentialLoad} from '../parts/SequentialLoad.js?v=0.10.1';
-import {Map} from '../parts/Map.js?v=0.10.1';
-import {DatesFilter} from '../parts/DatesFilter.js?v=0.10.1';
-import {SearchFilter} from '../parts/SearchFilter.js?v=0.10.1';
-import {CountriesGrid} from '../parts/grid/Countries.js?v=0.10.1';
+import {BasePage} from './Base.js?v=1.0.0-alpha';
+import {SequentialLoad} from '../parts/SequentialLoad.js?v=1.0.0-alpha';
+import {Map} from '../parts/Map.js?v=1.0.0-alpha';
+import {DatesFilter} from '../parts/DatesFilter.js?v=1.0.0-alpha';
+import {SearchFilter} from '../parts/SearchFilter.js?v=1.0.0-alpha';
+import {CountriesGrid} from '../parts/grid/Countries.js?v=1.0.0-alpha';
 
 export class CountriesPage extends BasePage {
     constructor() {

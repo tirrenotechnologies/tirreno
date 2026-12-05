@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -43,6 +43,24 @@ class Resource extends \Tirreno\Models\Base implements \Tirreno\Interfaces\ApiKe
         $results = $this->execQuery($query, $params);
 
         return $results[0] ?? [];
+    }
+
+    public function getKeyById(int $rowId): ?int {
+        $params = [
+            ':row_id' => $rowId,
+        ];
+
+        $query = (
+            'SELECT
+                event_url.key
+            FROM
+                event_url
+            WHERE
+                event_url.id = :row_id
+            LIMIT 1'
+        );
+
+        return $this->execQuery($query, $params)[0]['key'] ?? null;
     }
 
     public function checkAccess(int $subjectId, int $apiKey): bool {

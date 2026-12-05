@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -19,8 +19,11 @@ namespace Tirreno\Core\Services;
 
 class Response {
     public function redirect(string $route = '/'): void {
-        tirreno('router')->reroute($route);
+        if (!tirreno('request')->isCli()) {
+            tirreno('utils')->routes->callExtra('PAGE_AFTERROUTE');
+        }
         tirreno('log')->info('redirect %s to %s.', tirreno('request')->getUri(), $route);
+        tirreno('router')->reroute($route);
     }
 
     public function error(int $code = 403): void {

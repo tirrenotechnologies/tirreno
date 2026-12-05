@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -53,8 +53,6 @@ class Settings extends \Tirreno\Controllers\Pages\Base {
         [$isOwner, $apiKeys] = tirreno('utils')->apiKeys->getOperatorApiKeys($operatorId);
 
         $pageParams = [
-            'LOAD_DATATABLE'    => true,
-            'LOAD_AUTOCOMPLETE' => true,
             'HTML_FILE'         => 'settings.html',
             'JS'                => 'settings.js',
             'TIMEZONES'         => tirreno('utils')->timezones->timezonesList(),

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -33,24 +33,33 @@ abstract class Base {
         //tirreno('router')->CSRF = sprintf('%s.%s', tirreno('router')->SEED, tirreno('router')->hash($rnd));
     }
 
-    protected function idMapIterate(array $map, object $model, int $apiKey, ?string $default = 'getAll', mixed ...$extra): array {
+    protected function idMapIterate(array $filteredParams, array $map, object $model, ?string $default = 'getAll', mixed ...$extra): array {
         $result = [];
+        $key = null;
 
+        $sets = [];
         foreach ($map as $param => $method) {
-            $id = tirreno('utils')->conversion->getIntRequestParam($param, true);
-            if ($id !== null) {
-                $result = $model->$method($id, $apiKey, ...$extra);
+            if (isset($filteredParams[$param]['key'])) {
+                $sets[$param] = $filteredParams[$param];
+                $sets[$param]['method'] = $method;
             }
+        }
+
+        foreach ($sets as $param => $data) {
+            $method = $data['method'];
+            $result = $model->$method($data['id'], $data['key'], ...$extra);
 
             if ($result) {
-                break;
+                $key = $data['key'];
             }
         }
 
         if (!$result && $default !== null) {
-            $result = $model->$default($apiKey, ...$extra);
+            $key = $filteredParams['default'];
+
+            $result = $model->$default($key, ...$extra);
         }
 
-        return $result;
+        return [$result, $key];
     }
 }

@@ -1,4 +1,4 @@
-import {BasePopUp} from './BasePopUp.js?v=0.10.1';
+import {BasePopUp} from './BasePopUp.js?v=1.0.0-alpha';
 
 export class ResetApiKeyPopUp extends BasePopUp {
     constructor() {

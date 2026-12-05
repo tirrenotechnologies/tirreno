@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -41,6 +41,7 @@ class Controllers extends BaseAggregator {
         'isps'              => 'Isps',
         'logbook'           => 'Logbook',
         'manualCheck'       => 'ManualCheck',
+        'operator'          => 'Operator',
         'phones'            => 'Phones',
         'resource'          => 'Resource',
         'resources'         => 'Resources',

@@ -10,3 +10,4 @@ parameters:
   ignoreErrors:
     - identifier: missingType.iterableValue
     - '#Access to protected property .*\\Entities\\.*::\$[A-Za-z]+#'
+    - '#Access to protected property .*\\\Views\\.*::\$data#'

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -138,6 +138,38 @@ class Dashboard extends \Tirreno\Models\Base {
         $field = 'event_account.lastseen';
 
         return $this->getTotal($query, $field, $dateRange, $apiKey);
+    }
+
+    public function getUserScores(?array $dateRange, int $apiKey): array {
+        $query = (
+            'SELECT
+                event_account.id AS accountid,
+                event_account.userid AS accounttitle,
+                event_account.score,
+                event_account.fraud,
+                event_account.added_to_review
+
+            FROM
+                event_account
+
+            WHERE
+                event_account.key = :api_key'
+        );
+
+        $params = [
+            ':api_key' => $apiKey,
+        ];
+
+        if ($dateRange) {
+            $params[':end_time'] = $dateRange['endDate'];
+            $params[':start_time'] = $dateRange['startDate'];
+
+            $query .= ' AND event_account.lastseen >= :start_time AND event_account.lastseen <= :end_time';
+        }
+
+        $query .= ' ORDER BY event_account.lastseen DESC, event_account.id DESC LIMIT 249';
+
+        return $this->execQuery($query, $params);
     }
 
     private function getTotal(string $query, string $dateField, ?array $dateRange, int $apiKey): int {

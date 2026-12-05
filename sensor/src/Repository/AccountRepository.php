@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -37,7 +37,7 @@ class AccountRepository {
         /** @var array{id: int, session_id: int}|false $result */
         $result = $stmt->fetch();
 
-        return $result !== false ? new InsertAccountDto($result['id'], null, null, $result['session_id']) : null;
+        return $result !== false ? new InsertAccountDto($result['id'], null, null, null, $result['session_id']) : null;
     }
 
     public function insert(AccountEntity $account): InsertAccountDto {
@@ -48,7 +48,7 @@ class AccountRepository {
                 :lastemail, :lastphone, COALESCE(:created, CURRENT_TIMESTAMP), (SELECT nextval(\'session_id_seq\')))
             ON CONFLICT (key, userid) DO UPDATE
             SET
-                lastip = EXCLUDED.lastip, lastseen = EXCLUDED.lastseen, firstname = COALESCE(EXCLUDED.firstname, event_account.firstname),
+                lastseen = EXCLUDED.lastseen, firstname = COALESCE(EXCLUDED.firstname, event_account.firstname),
                 fullname = COALESCE(EXCLUDED.fullname, event_account.fullname), lastname = COALESCE(EXCLUDED.lastname, event_account.lastname),
                 created = COALESCE(:created, event_account.created), session_id = CASE
                     WHEN ABS(EXTRACT(epoch FROM (EXCLUDED.lastseen - event_account.lastseen))) > 1800
@@ -56,11 +56,10 @@ class AccountRepository {
                         OR (SELECT EXTRACT(epoch FROM (event_session.lastseen - event_session.created)) FROM event_session WHERE event_session.id = event_account.session_id LIMIT 1) > 14400
                     THEN nextval(\'session_id_seq\')
                     ELSE event_account.session_id END
-            RETURNING id, lastemail, lastphone, session_id';
+            RETURNING id, lastemail, lastphone, lastip, session_id';
         $stmt = $this->pdo->prepare($sql);
         $stmt->bindValue(':userid', $account->userName);
         $stmt->bindValue(':key', $account->apiKeyId);
-        $stmt->bindValue(':lastip', $account->lastIp);
         $stmt->bindValue(':fullname', $account->fullName);
         $stmt->bindValue(':firstname', $account->firstName);
         $stmt->bindValue(':lastname', $account->lastName);
@@ -68,24 +67,26 @@ class AccountRepository {
         $stmt->bindValue(':updated', $account->lastSeen->format(Timestamp::EVENTFORMAT));
         $stmt->bindValue(':lastemail', null);
         $stmt->bindValue(':lastphone', null);
+        $stmt->bindValue(':lastip', null);
         $stmt->bindValue(':created', $account->userCreated ? $account->userCreated->format(Timestamp::EVENTFORMAT) : null);
         $stmt->execute();
 
-        /** @var array{id: int, lastemail: ?int, lastphone: ?int, session_id: int} $result */
+        /** @var array{id: int, lastemail: ?int, lastphone: ?int, lastip: ?int, session_id: int} $result */
         $result = $stmt->fetch();
 
-        return new InsertAccountDto($result['id'], $result['lastemail'], $result['lastphone'], $result['session_id']);
+        return new InsertAccountDto($result['id'], $result['lastemail'], $result['lastphone'], $result['lastip'], $result['session_id']);
     }
 
-    public function updateLastEmailAndPhone(int $accountId, ?int $lastEmailId, ?int $lastPhoneId): void {
+    public function updateLastIdentities(int $accountId, ?int $lastEmailId, ?int $lastPhoneId, ?int $lastIpId): void {
         $sql = 'UPDATE event_account
-            SET lastemail = :lastemail, lastphone = :lastphone
+            SET lastemail = :lastemail, lastphone = :lastphone, lastip = :lastip
             WHERE id = :id';
 
         $stmt = $this->pdo->prepare($sql);
         $stmt->bindValue(':id', $accountId);
         $stmt->bindValue(':lastemail', $lastEmailId);
         $stmt->bindValue(':lastphone', $lastPhoneId);
+        $stmt->bindValue(':lastip', $lastIpId);
         $stmt->execute();
     }
 }

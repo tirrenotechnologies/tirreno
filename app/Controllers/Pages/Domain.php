@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -33,9 +33,9 @@ class Domain extends \Tirreno\Controllers\Pages\Base {
         $this->assertCanView();
 
         $domainId   = tirreno('utils')->conversion->getIntUrlParam('domainId');
-        $hasAccess  = tirreno('controllers')->domain->checkIfOperatorHasAccess($domainId, $this->apiKey);
+        $this->apiKey = $this->requiredKeyIfAvailable($domainId, 'domain');
 
-        if (!$hasAccess) {
+        if (!$this->apiKey) {
             tirreno('response')->error(404);
         }
 
@@ -48,7 +48,6 @@ class Domain extends \Tirreno\Controllers\Pages\Base {
         $pageParams = [
             'LOAD_DATATABLE'                => true,
             'LOAD_JVECTORMAP'               => true,
-            'LOAD_AUTOCOMPLETE'             => true,
             'HTML_FILE'                     => 'domain.html',
             'DOMAIN'                        => $domain,
             'PAGE_TITLE'                    => $pageTitle,
@@ -66,9 +65,9 @@ class Domain extends \Tirreno\Controllers\Pages\Base {
         $this->assertCanView();
 
         $domainId = tirreno('utils')->conversion->getIntRequestParam('domainId');
-        $hasAccess = $this->controller->checkIfOperatorHasAccess($domainId, $this->apiKey);
+        $this->apiKey = $this->requiredKeyIfAvailable($domainId, 'domain');
 
-        if (!$hasAccess) {
+        if (!$this->apiKey) {
             tirreno('response')->error(404);
         }
 

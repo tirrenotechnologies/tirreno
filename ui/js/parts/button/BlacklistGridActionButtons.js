@@ -1,6 +1,6 @@
-import {handleAjaxError} from '../utils/ErrorHandler.js?v=0.10.1';
-import {BaseButton} from './BaseButton.js?v=0.10.1';
-import {closest} from '../utils/Functions.js?v=0.10.1';
+import {handleAjaxError} from '../utils/ErrorHandler.js?v=1.0.0-alpha';
+import {BaseButton} from './BaseButton.js?v=1.0.0-alpha';
+import {closest} from '../utils/Functions.js?v=1.0.0-alpha';
 
 export class BlacklistGridActionButtons extends BaseButton {
     constructor(tableId) {

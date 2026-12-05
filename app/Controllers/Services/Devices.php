@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -18,14 +18,14 @@ declare(strict_types=1);
 namespace Tirreno\Controllers\Services;
 
 class Devices extends \Tirreno\Controllers\Services\Base {
-    public function getList(int $apiKey): array {
+    public function getList(array $filteredParams): array {
         $map = [
             'ipId'          => 'getDevicesByIpId',
             'userId'        => 'getDevicesByUserId',
             'resourceId'    => 'getDevicesByResourceId',
         ];
 
-        return $this->idMapIterate($map, tirreno('grids')->devices, $apiKey);
+        return $this->idMapIterate($filteredParams, $map, tirreno('grids')->devices)[0];
     }
 
     public function getChart(int $apiKey): array {

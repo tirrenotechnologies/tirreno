@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -37,13 +37,12 @@ class Users extends Base {
                 'startDate' => date('Y-m-d H:i:s', 0),
             ];
         }
-        $offset = tirreno('utils')->timezones->getCurrentOperatorOffset();
         $params = [
             ':api_key'      => $apiKey,
             ':end_time'     => $dateRange['endDate'],
             ':start_time'   => $dateRange['startDate'],
             ':resolution'   => tirreno('utils')->dateRange->getResolutionFromRequest(),
-            ':offset'       => strval($offset),
+            ':tz'           => tirreno('utils')->timezones->getCurrentOperatorTimezoneName(),
             ':high_inf'     => tirreno('constants')->USER_HIGH_SCORE_INF,
             //':high_sup'     => tirreno('constants')->USER_HIGH_SCORE_SUP,
             ':med_inf'      => tirreno('constants')->USER_MEDIUM_SCORE_INF,
@@ -54,7 +53,7 @@ class Users extends Base {
 
         $query = (
             'SELECT
-                EXTRACT(EPOCH FROM date_trunc(:resolution, event_account.created + :offset))::bigint              AS ts,
+                EXTRACT(EPOCH FROM date_trunc(:resolution, (event_account.created AT TIME ZONE \'UTC\') AT TIME ZONE :tz))::bigint              AS ts,
                 COUNT(CASE WHEN event_account.score >= :high_inf                                   THEN TRUE END) AS new_users_score_high,
                 COUNT(CASE WHEN event_account.score >= :med_inf AND event_account.score < :med_sup THEN TRUE END) AS new_users_score_med,
                 COUNT(CASE WHEN event_account.score >= :low_inf AND event_account.score < :low_sup THEN TRUE END) AS new_users_score_low

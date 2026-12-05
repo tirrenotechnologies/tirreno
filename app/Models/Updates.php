@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -26,11 +26,14 @@ class Updates extends \Tirreno\Models\Base {
         $this->createIfNotExists();
     }
 
-    public function checkDb(string $service, array $updatesList): bool {
+    public function checkDb(array $updatesList): bool {
         $applied = false;
         $database = $this->getDatabaseConnection();
         try {
-            foreach ($updatesList as $migration) {
+            foreach ($updatesList as $unit) {
+                $migration = $unit['migration'];
+                $service = $unit['service'];
+
                 if (!$migration::isApplied($this)) {
                     $timer = tirreno('request')->setTimer();
                     $database->begin();

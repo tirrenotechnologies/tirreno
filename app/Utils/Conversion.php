@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -43,6 +43,12 @@ class Conversion {
         $value = tirreno('request')->getRequestParam($key);
 
         return $value ? strval($value) : ($nullable ? null : '');
+    }
+
+    public static function getCheckboxRequestParam(string $key, bool $nullable = false): ?bool {
+        $value = tirreno('request')->getRequestParam($key);
+
+        return is_string($value) && in_array($value, ['on', '1']) ? true : ($value === null ? false : ($nullable ? null : false));
     }
 
     public static function getTimestampRequestParam(string $key, bool $nullable = false): ?string {
@@ -99,5 +105,15 @@ class Conversion {
 
     public static function filterBool(mixed $var): ?bool {
         return filter_var($var, FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE);
+    }
+
+    // supposed that key is unique
+    public static function arrayToDict(array $arr, string $key = 'id'): array {
+        $dictArr = [];
+        foreach ($arr as $elem) {
+            $dictArr[$elem[$key]] = $elem;
+        }
+
+        return $dictArr;
     }
 }

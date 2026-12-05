@@ -1,16 +1,16 @@
-import {Loader} from '../Loader.js?v=0.10.1';
-import {getQueryParams}  from '../utils/DataSource.js?v=0.10.1';
-import {handleAjaxError} from '../utils/ErrorHandler.js?v=0.10.1';
-import {formatKiloValue} from '../utils/String.js?v=0.10.1';
-import {formatIntTimeUtc} from '../utils/Date.js?v=0.10.1';
-import {fireEvent} from '../utils/Event.js?v=0.10.1';
-import {renderChartTooltipPart} from '../DataRenderers.js?v=0.10.1';
-import {Constants} from '../utils/Constants.js?v=0.10.1';
+import {Loader} from '../Loader.js?v=1.0.0-alpha';
+import {getQueryParams}  from '../utils/DataSource.js?v=1.0.0-alpha';
+import {handleAjaxError} from '../utils/ErrorHandler.js?v=1.0.0-alpha';
+import {formatKiloValue} from '../utils/String.js?v=1.0.0-alpha';
+import {formatIntTimeUtc} from '../utils/Date.js?v=1.0.0-alpha';
+import {fireEvent} from '../utils/Event.js?v=1.0.0-alpha';
+import {renderChartTooltipPart} from '../DataRenderers.js?v=1.0.0-alpha';
+import {Constants} from '../utils/Constants.js?v=1.0.0-alpha';
 import {
     replaceChildren,
     defined,
     hasOwn,
-} from '../utils/Functions.js?v=0.10.1';
+} from '../utils/Functions.js?v=1.0.0-alpha';
 
 export class BaseChart {
     constructor(chartParams) {

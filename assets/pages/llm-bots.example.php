@@ -15,9 +15,9 @@ namespace Tirreno;
 // Set page title, it also appears in the navigation menu (for non-example pages).
 $page->setTitle('LLM bots');
 
-// Security gate: redirect not-logged-in users and non-operators to /login.
+// Security gate: redirect not-logged-in users and non-superusers to /login.
 $response->redirectNotLoggedIn('/login');
-$response->redirectImproperRole(['operator'], [], '/login');
+$response->redirectImproperRole(['superuser'], [], '/login');
 
 // D13 ("Device is AI bot") matches accounts whose device user agent resolves to
 // a known AI/LLM bot (assets/lists/ai-bot.php). Once a rule matches, its uid

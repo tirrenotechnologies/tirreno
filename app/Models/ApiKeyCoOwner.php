@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -39,31 +39,72 @@ class ApiKeyCoOwner extends \Tirreno\Models\Base {
         return $results[0]['key'] ?? null;
     }
 
-    public function insertRecord(int $operatorId, int $apiKey): void {
+    public function getCoOwnershipKeyIds(int $operatorId): ?array {
         $params = [
             ':operator_id'  => $operatorId,
-            ':api_key'      => $apiKey,
         ];
 
         $query = (
-            'INSERT INTO dshb_api_co_owners (operator, api)
-            VALUES (:operator_id, :api_key)'
+            'SELECT
+                dshb_api_co_owners.api AS key
+            FROM
+                dshb_api_co_owners
+            WHERE
+                dshb_api_co_owners.operator = :operator_id
+            ORDER BY dshb_api_co_owners.api ASC'
+        );
+
+        return $this->execQuery($query, $params);
+    }
+
+    public function getCoOwnedKeyIds(int $invitedOperatorId, int $ownerOperatorId): array {
+        $params = [
+            ':invited_operator_id'  => $invitedOperatorId,
+            ':owner_operator_id'    => $ownerOperatorId,
+        ];
+
+        $query = (
+            'SELECT
+                api AS key
+            FROM
+                dshb_api_co_owners
+            WHERE
+                dshb_api_co_owners.operator = :invited_operator_id AND
+                dshb_api_co_owners.owner = :owner_operator_id'
+        );
+
+        return $this->execQuery($query, $params);
+    }
+
+    public function insertRecord(int $invitedOperatorId, int $ownerOperatorId, int $apiKey): void {
+        $params = [
+            ':invited_operator_id'  => $invitedOperatorId,
+            ':owner_operator_id'    => $ownerOperatorId,
+            ':api_key'              => $apiKey,
+        ];
+
+        $query = (
+            'INSERT INTO dshb_api_co_owners (operator, api, owner)
+            VALUES (:invited_operator_id, :api_key, :owner_operator_id)'
         );
 
         $this->execQuery($query, $params);
     }
 
-    public function deleteCoOwnership(int $operatorId): void {
+    public function deleteCoOwnership(int $invitedOperatorId, int $ownerOperatorId): bool {
         $params = [
-            ':operator_id' => $operatorId,
+            ':invited_operator_id'  => $invitedOperatorId,
+            ':owner_operator_id'    => $ownerOperatorId,
         ];
 
         $query = (
             'DELETE FROM dshb_api_co_owners
-            WHERE operator = :operator_id'
+            WHERE
+                operator = :invited_operator_id AND
+                owner = :owner_operator_id'
         );
 
-        $this->execQuery($query, $params);
+        return boolval($this->execQuery($query, $params));
     }
 
     public function getSharedApiKeyOperators(int $operatorId): array {
@@ -72,21 +113,18 @@ class ApiKeyCoOwner extends \Tirreno\Models\Base {
         ];
 
         $query = (
-            'SELECT
+            'SELECT DISTINCT
                 dshb_operators.id,
                 dshb_operators.email,
                 dshb_operators.is_active
             FROM
-                dshb_api
-
-            JOIN dshb_api_co_owners
-            ON dshb_api.id = dshb_api_co_owners.api
+                dshb_api_co_owners
 
             JOIN dshb_operators
-            ON dshb_api_co_owners.operator = dshb_operators.id
+            ON dshb_operators.id = dshb_api_co_owners.operator
 
             WHERE
-                dshb_api.creator = :creator;'
+                dshb_api_co_owners.owner = :creator'
         );
 
         return $this->execQuery($query, $params);

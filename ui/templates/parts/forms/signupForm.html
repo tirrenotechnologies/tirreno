@@ -15,7 +15,7 @@
 
     <div class="field">
         <div class="control">
-            <set TIMEZONE="UTC" />
+            <set TIMEZONE="{{ tirreno('utils')->timezones->DEFAULT }}" />
             <include href="templates/parts/timezoneSelector.html" />
         </div>
     </div>

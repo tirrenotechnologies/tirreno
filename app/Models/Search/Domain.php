@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -18,11 +18,9 @@ declare(strict_types=1);
 namespace Tirreno\Models\Search;
 
 class Domain extends \Tirreno\Models\Base {
-    public function searchByDomain(string $query, int $apiKey): array {
-        $params = [
-            ':api_key' => $apiKey,
-            ':query' => "%{$query}%",
-        ];
+    public function searchByDomain(string $query, array $apiKeys): array {
+        [$params, $flatIds] = $this->getArrayPlaceholders($apiKeys);
+        $params[':query'] = "%{$query}%";
 
         $query = (
             "SELECT
@@ -36,7 +34,7 @@ class Domain extends \Tirreno\Models\Base {
 
             WHERE
                 LOWER(event_domain.domain) LIKE LOWER(:query) AND
-                event_domain.key = :api_key
+                event_domain.key IN ({$flatIds})
 
             LIMIT 25 OFFSET 0"
         );

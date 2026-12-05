@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -66,9 +66,13 @@ class Login extends \Tirreno\Controllers\Pages\Base {
 
         $this->apiKey = tirreno('utils')->access->getCurrentOperatorApiKeyId();
 
+        $timer = tirreno('request')->setTimer();
         // blacklist first because it uses review_queue_updated_at for cache check
         tirreno('controllers')->blacklist->setBlacklistUsersCount(true, $this->apiKey);        // use cache
+        tirreno('log')->debug('blacklist users count for /login in %s.', tirreno('request')->getTimer($timer));
         tirreno('controllers')->reviewQueue->setNotReviewedCount(true, $this->apiKey);         // use cache
+        $timer = tirreno('request')->setTimer();
+        tirreno('log')->debug('review queue users count for /login in %s.', tirreno('request')->getTimer($timer));
     }
 
     protected function isAllowed(): bool {

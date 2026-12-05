@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -135,8 +135,8 @@ class RulesClasses extends Base {
         $reflection = self::validateClass($filename, $classname);
 
         if (!$core && !str_starts_with($uid, 'X')) {
-            $parentClassName = $reflection->getParentClass()->getName();
-            if ('\\' . $parentClassName !== self::getNamespace($core) . '\\' . $uid) {
+            $parentClassName = ($reflection->getParentClass() ?: null)?->getName();
+            if (!$parentClassName || '\\' . $parentClassName !== self::getNamespace($core) . '\\' . $uid) {
                 throw new \LogicException("Class {$classname} in assets has invalid parent class {$parentClassName}");
             }
         }

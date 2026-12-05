@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -178,7 +178,7 @@ class ApiKeys extends \Tirreno\Models\Base {
 
         $results = $this->execQuery($query, $params);
 
-        return $results[0]['timezone'] ?? 'UTC';
+        return $results[0]['timezone'] ?? tirreno('utils')->timezones->DEFAULT;
     }
 
     public function getSkipEnrichingAttributes(int $keyId): array {

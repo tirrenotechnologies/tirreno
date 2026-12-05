@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -85,6 +85,11 @@ class DI {
         $userAgentRepository = new UserAgentRepository($pdo);
 
         $enrichmentService = null;
+
+        sensor('pdo', $pdo);
+        sensor('logger', $logger);
+
+        sensor('service')->addonManager->init();
 
         if (!empty($config->enrichmentApiUrl)) {
             $enrichmentService = new DataEnrichmentService(
@@ -303,7 +308,7 @@ class DI {
             userAgent:          $useragent,
             debugLog:           $this->toBool($config['DEBUG'] ?? null),
             allowEmailPhone:    $this->toBool($config['ALLOW_EMAIL_PHONE'] ?? null),
-            leakyBucketRps:     $this->toInt($config['LEAKY_BUCKET_RPS'] ?? null, 5),
+            leakyBucketRps:     $this->toInt($config['LEAKY_BUCKET_RPS'] ?? null, 0),
             leakyBucketWindow:  $this->toInt($config['LEAKY_BUCKET_WINDOW'] ?? null, 5),
         );
 

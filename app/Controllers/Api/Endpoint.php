@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -27,8 +27,12 @@ abstract class Endpoint {
     protected array $validationErrors = [];
     protected \DateTime $startTime;
 
-    private string $apiKeyString;
+    protected string $apiKeyString;
     protected int $apiKeyId;
+    protected \Tirreno\Entities\Operator $operator;
+
+    protected string $endpoint;
+
     //protected \Tirreno\Interfaces\ApiKeyAccessAuthorizationInterface $authorizationModel;
 
     protected array $body = [];
@@ -72,6 +76,8 @@ abstract class Endpoint {
         }
 
         echo $this->response->render();
+
+        tirreno('utils')->routes->callExtra('API_AFTERROUTE');
     }
 
     protected function identify(): void {
@@ -89,8 +95,18 @@ abstract class Endpoint {
     protected function authenticate(): void {
         $apiKeyId = tirreno('models')->apiKeys->getKeyIdByHash($this->apiKeyString);
 
+        $operatorId = $apiKeyId ? tirreno('constants')->AGENT_OPERATOR_ID : tirreno('constants')->GUEST_OPERATOR_ID;
+
+        tirreno('session')->set('active_user_id', $operatorId);
+        tirreno('utils')->routes->setCurrentRequestOperator();
+
+        $this->operator = tirreno('utils')->routes->getCurrentRequestOperator();
+
         if ($apiKeyId) {
             $this->apiKeyId = $apiKeyId;
+
+            tirreno('session')->set('active_key_id', $apiKeyId);
+            tirreno('utils')->routes->setCurrentRequestApiKey();
 
             return;
         }
@@ -159,5 +175,35 @@ abstract class Endpoint {
         tirreno('utils')->errorHandler->saveErrorInformation();
 
         $this->setError(500, 500);
+    }
+
+    public function assertCanView(): void {
+        if (!$this->operator->viewable($this->endpoint)) {
+            tirreno('response')->error(403);
+        }
+    }
+
+    public function assertCanEdit(): void {
+        if (!$this->operator->editable($this->endpoint)) {
+            tirreno('response')->error(403);
+        }
+    }
+
+    public function assertCanDelete(): void {
+        if (!$this->operator->deletable($this->endpoint)) {
+            tirreno('response')->error(403);
+        }
+    }
+
+    public function assertCanPublish(): void {
+        if (!$this->operator->publishable($this->endpoint)) {
+            tirreno('response')->error(403);
+        }
+    }
+
+    public function assertCanAdmin(): void {
+        if (!$this->operator->adminable($this->endpoint)) {
+            tirreno('response')->error(403);
+        }
     }
 }

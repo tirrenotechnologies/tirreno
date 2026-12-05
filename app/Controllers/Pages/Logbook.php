@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -26,9 +26,9 @@ class Logbook extends \Tirreno\Controllers\Pages\Base {
         return [
             'LOAD_UPLOT'            => true,
             'LOAD_DATATABLE'        => true,
-            'LOAD_AUTOCOMPLETE'     => true,
             'HTML_FILE'             => 'logbook.html',
             'JS'                    => 'logbook.js',
+            'USE_RANGE'             => true,
             'INTERNAL_PAGE'         => true,
         ];
     }
@@ -49,6 +49,12 @@ class Logbook extends \Tirreno\Controllers\Pages\Base {
     public function getLogbookDetails(): array {
         $this->assertCanView();
 
-        return $this->apiKey && $this->id ? $this->controller->getLogbookDetails($this->id, $this->apiKey) : [];
+        if (!$this->id) {
+            return [];
+        }
+
+        $this->apiKey = $this->requiredKeyIfAvailable($this->id, 'logbook');
+
+        return $this->apiKey ? $this->controller->getLogbookDetails($this->id, $this->apiKey) : [];
     }
 }

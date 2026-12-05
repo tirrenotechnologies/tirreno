@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -84,6 +84,6 @@ class ForgotPassword extends \Tirreno\Controllers\Pages\Base {
         $renewUrl = sprintf('%s/password-recovering/%s', $url, $renewKey);
         $message = sprintf($message, $renewUrl);
 
-        tirreno('utils')->mailer->send($toName, $toAddress, $subject, $message);
+        tirreno('log')->debug('Send email info: %s', json_encode(tirreno('utils')->mailer->send($toName, $toAddress, $subject, $message)));
     }
 }

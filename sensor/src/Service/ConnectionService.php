@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -21,8 +21,8 @@ class ConnectionService {
     /**
      * Try to close connection with user.
      */
-    public function finishRequestForUser(): bool {
-        http_response_code(204);
+    public function finishRequestForUser(int $status = 204): bool {
+        http_response_code($status);
 
         if (function_exists('fastcgi_finish_request')) {
             return fastcgi_finish_request();

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -18,12 +18,12 @@ declare(strict_types=1);
 namespace Tirreno\Controllers\Services;
 
 class Domains extends \Tirreno\Controllers\Services\Base {
-    public function getList(int $apiKey): array {
+    public function getList(array $filteredParams): array {
         $map = [
             'domainId' => 'getDomainsBySameIpDomainId',
         ];
 
-        $result = $this->idMapIterate($map, tirreno('grids')->domains, $apiKey);
+        [$result, $apiKey] = $this->idMapIterate($filteredParams, $map, tirreno('grids')->domains);
 
         $ids = array_column($result['data'], 'id');
         if ($ids && tirreno('utils')->variables->getRecalculateTotalsOnVisit()) {

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -18,7 +18,7 @@ declare(strict_types=1);
 namespace Tirreno\Controllers\Services;
 
 class Api extends \Tirreno\Controllers\Services\Base {
-    protected array $ENRICHED_ATTRIBUTES = [];
+    public array $ENRICHED_ATTRIBUTES = [];
 
     public function __construct() {
         parent::__construct();
@@ -29,17 +29,7 @@ class Api extends \Tirreno\Controllers\Services\Base {
     public function getUsageStats(int $operatorId): array {
         $apiKeys = tirreno('models')->apiKeys->getKeys($operatorId);
 
-        $isOwner = true;
         if (!$apiKeys) {
-            $key = tirreno('models')->apiKeyCoOwner->getCoOwnershipKeyId($operatorId);
-
-            if ($key) {
-                $isOwner = false;
-                $apiKeys[] = tirreno('models')->apiKeys->getKeyById($key);
-            }
-        }
-
-        if (!$isOwner) {
             return ['data' => []];
         }
 
@@ -95,7 +85,7 @@ class Api extends \Tirreno\Controllers\Services\Base {
         return [$isOwner, $resultKeys];
     }
 
-    private function getSubscriptionStats(string $token, int $apiKey): array {
+    public function getSubscriptionStats(string $token, int $apiKey): array {
         $response = tirreno('utils')->network->sendApiRequest(null, '/usage-stats', 'GET', $token, $apiKey);
         $code = $response->code;
         $result = $response->body;
@@ -147,7 +137,7 @@ class Api extends \Tirreno\Controllers\Services\Base {
         return $pageParams;
     }
 
-    private function getEnrichedAttributes(string $attributes): array {
+    protected function getEnrichedAttributes(string $attributes): array {
         $enrichedAttributes = [];
         $skipAttributes = json_decode($attributes);
         foreach ($this->ENRICHED_ATTRIBUTES as $attribute) {

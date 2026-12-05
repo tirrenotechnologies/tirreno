@@ -1,5 +1,5 @@
-import {handleAjaxError} from './utils/ErrorHandler.js?v=0.10.1';
-import {fireEvent} from './utils/Event.js?v=0.10.1';
+import {handleAjaxError} from './utils/ErrorHandler.js?v=1.0.0-alpha';
+import {fireEvent} from './utils/Event.js?v=1.0.0-alpha';
 
 export class Clock {
     restoreClock() {

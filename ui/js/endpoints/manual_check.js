@@ -1,3 +1,3 @@
-import {ManualCheckPage} from '../pages/ManualCheck.js?v=0.10.1';
+import {ManualCheckPage} from '../pages/ManualCheck.js?v=1.0.0-alpha';
 
 new ManualCheckPage();

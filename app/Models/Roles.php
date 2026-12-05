@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -87,6 +87,21 @@ class Roles extends \Tirreno\Models\Base {
         );
 
         $this->execQuery($query, $params);
+    }
+
+    public function getAllRoles(): array {
+        $query = (
+            'SELECT
+                dshb_roles.id,
+                dshb_roles.value,
+                dshb_roles.name
+            FROM
+                dshb_roles
+
+            ORDER BY dshb_roles.id ASC'
+        );
+
+        return $this->execQuery($query, null);
     }
 
     public function getAllRolesWithPermissions(): array {

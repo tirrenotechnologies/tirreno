@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -25,7 +25,7 @@ class Main extends \Tirreno\Controllers\Pages\Base {
 
         $query = tirreno('utils')->conversion->getStringRequestParam('query');
 
-        return $this->controller->getSearchResults($query, $this->apiKey);
+        return $this->controller->getSearchResults($query, $this->operator->availableApiKeys());
     }
 
     public function getCurrentTime(): array {

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -49,7 +49,8 @@ class Logbook extends Base {
             ':end_time'     => $dateRange['endDate'],
             ':start_time'   => $dateRange['startDate'],
             ':resolution'   => tirreno('utils')->dateRange->getResolutionFromRequest(),
-            ':comb_offset'  => strval(tirreno('utils')->timezones->getCurrentOperatorOffset() - $serverOffset),
+            ':server_tz'    => tirreno('utils')->timezones->getServerTimezoneName(),
+            ':tz'           => tirreno('utils')->timezones->getCurrentOperatorTimezoneName(),
         ];
 
         [$failedTypesParams, $failedFlatIds]    = $this->getArrayPlaceholders(tirreno('constants')->FAILED_LOGBOOK_EVENT_TYPES, 'failed');
@@ -63,7 +64,7 @@ class Logbook extends Base {
         // use shift as subtraction of server offset and addition of operator offset
         $query = (
             "SELECT
-                EXTRACT(EPOCH FROM date_trunc(:resolution, event_logbook.started + :comb_offset))::bigint AS ts,
+                EXTRACT(EPOCH FROM date_trunc(:resolution, (event_logbook.started AT TIME ZONE :server_tz) AT TIME ZONE :tz))::bigint AS ts,
                 COUNT(CASE WHEN event_error_type.value IN ({$normalFlatIds}) THEN TRUE END) AS event_normal_type_count,
                 COUNT(CASE WHEN event_error_type.value IN ({$issuedFlatIds}) THEN TRUE END) AS event_issued_type_count,
                 COUNT(CASE WHEN event_error_type.value IN ({$failedFlatIds}) THEN TRUE END) AS event_failed_type_count

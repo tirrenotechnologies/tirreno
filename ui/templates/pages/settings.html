@@ -12,9 +12,6 @@
             </repeat>
         </check>
 
-        <set FREQUENCY="{{ isset(@VALUES)?@VALUES.unreviewed_items_reminder_freq:@PROFILE->reminderFreq }}" />
-        <include href="templates/parts/forms/notificationPreferencesForm.html" with="frequency={{ @FREQUENCY }}" />
-
         <check if="{{ @IS_OWNER }}">
             <include href="templates/parts/tables/sharedOperators.html" />
         </check>

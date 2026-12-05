@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -23,8 +23,8 @@ return [
     'fieldAudits_page_title' => 'Field history',
     'fieldAuditTrail_table_title' => 'Field history',
     'fieldAuditTrail_table_title_tooltip' => 'Track modifications by entities to important fields, including what changed and when.',
-    'fieldAuditTrail_table_column_audit_trail_user' => 'Trust score & email',
-    'fieldAuditTrail_table_column_audit_trail_user_tooltip' => 'Displays two values. The trust score on the left side is a calculated per-user value. It ranges from 0 (lowest trust) to 99 (highest trust). The value on the right side is an entity email provided by a client platform.',
+    'fieldAuditTrail_table_column_audit_trail_user' => 'Trust score & entity',
+    'fieldAuditTrail_table_column_audit_trail_user_tooltip' => 'Displays two values. The trust score on the left side is calculated per entity. It ranges from 0 (lowest trust) to 99 (highest trust). The value on the right side is entity name.',
     'fieldAuditTrail_table_column_audit_trail_created' => 'Timestamp',
     'fieldAuditTrail_table_column_audit_trail_created_tooltip' => 'The date the field was created.',
     'fieldAuditTrail_table_column_audit_trail_field' => 'Field',
@@ -42,8 +42,8 @@ return [
     'fieldAudit_table_column_audit_trail_field_name' => 'Field name',
     'fieldAudit_table_column_audit_trail_field_name_tooltip' => 'The name of the field that has been changed.',
 
-    'fieldAuditTrail_table_column_audit_user' => 'Trust score & email',
-    'fieldAuditTrail_table_column_audit_user_tooltip' => 'Displays two values. The trust score on the left side is a calculated per-user value. It ranges from 0 (lowest trust) to 99 (highest trust). The value on the right side is an entity email provided by a client platform.',
+    'fieldAuditTrail_table_column_audit_user' => 'Trust score & entity',
+    'fieldAuditTrail_table_column_audit_user_tooltip' => 'Displays two values. The trust score on the left side is calculated per entity. It ranges from 0 (lowest trust) to 99 (highest trust). The value on the right side is entity name.',
 
     'fieldAudit_table_column_audit_trail_lastseen' => 'Last modified',
     'fieldAudit_table_column_audit_trail_lastseen_tooltip' => 'The date the field was changed.',

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -22,6 +22,7 @@ class InsertAccountDto {
         public int $accountId,
         public ?int $lastEmailId,
         public ?int $lastPhoneId,
+        public ?int $lastIpId,
         public int $sessionId
     ) {
     }

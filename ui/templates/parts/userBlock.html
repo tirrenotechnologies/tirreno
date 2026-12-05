@@ -7,7 +7,7 @@
         <check if="{{ !@USER.reviewed && @USER.fraud }}">
             <true>
                 <div class="head-button">
-                    <button class="button is-warning dark-loader"
+                    <button class="button is-danger dark-loader"
                         data-type="add-to-review"
                         id="add-to-review-button"
                         type="button">{{ @users_auto_blocked }}</button>
@@ -45,6 +45,8 @@
         </check>
     </false>
 </check>
+
+<include href="templates/parts/reviewQueueDetails.html" />
 
 {~
     $scoreUpd = '&minus;';

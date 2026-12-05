@@ -1,8 +1,8 @@
-import {Loader} from './Loader.js?v=0.10.1';
-import {Tooltip} from './Tooltip.js?v=0.10.1';
-import {handleAjaxError} from './utils/ErrorHandler.js?v=0.10.1';
-import {padZero} from './utils/Date.js?v=0.10.1';
-import {formatSearchResult} from './DataRenderers.js?v=0.10.1';
+import {Loader} from './Loader.js?v=1.0.0-alpha';
+import {Tooltip} from './Tooltip.js?v=1.0.0-alpha';
+import {handleAjaxError} from './utils/ErrorHandler.js?v=1.0.0-alpha';
+import {padZero} from './utils/Date.js?v=1.0.0-alpha';
+import {formatSearchResult} from './DataRenderers.js?v=1.0.0-alpha';
 
 export class SearchLine {
     constructor() {

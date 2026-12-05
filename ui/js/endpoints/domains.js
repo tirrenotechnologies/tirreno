@@ -1,3 +1,3 @@
-import {DomainsPage} from '../pages/Domains.js?v=0.10.1';
+import {DomainsPage} from '../pages/Domains.js?v=1.0.0-alpha';
 
 new DomainsPage();

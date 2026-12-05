@@ -1,11 +1,11 @@
-import {Loader} from '../Loader.js?v=0.10.1';
-import {Tooltip} from '../Tooltip.js?v=0.10.1';
-import {fireEvent, handleEscape} from '../utils/Event.js?v=0.10.1';
-import {handleAjaxError} from '../utils/ErrorHandler.js?v=0.10.1';
+import {Loader} from '../Loader.js?v=1.0.0-alpha';
+import {Tooltip} from '../Tooltip.js?v=1.0.0-alpha';
+import {fireEvent, handleEscape} from '../utils/Event.js?v=1.0.0-alpha';
+import {handleAjaxError} from '../utils/ErrorHandler.js?v=1.0.0-alpha';
 import {
     replaceChildren,
     hasOwn,
-} from '../utils/Functions.js?v=0.10.1';
+} from '../utils/Functions.js?v=1.0.0-alpha';
 
 export class BasePanel {
     constructor(eventParams) {

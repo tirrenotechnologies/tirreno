@@ -8,10 +8,18 @@
             <input class="input" type="password" id="new-password" name="new-password" required minlength="{{ @MIN_PASSWORD_LENGTH }}">
         </div>
     </div>
+
     <div class="field">
         <label for="password-confirmation" class="label">{{ @passwordRecovering_form_confirmPassword_label }}</label>
         <div class="control">
             <input class="input" type="password" id="password-confirmation" name="password-confirmation" required minlength="{{ @MIN_PASSWORD_LENGTH }}">
+        </div>
+    </div>
+
+    <div class="field">
+        <label class="label">{{ @passwordRecovering_form_field_sessionReset_label }}</label>
+        <div class="control">
+            <input type="checkbox" name="reset-session" value="1" checked/>
         </div>
     </div>
 

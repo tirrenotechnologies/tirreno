@@ -1,4 +1,4 @@
-import {BaseLineChart} from './BaseLine.js?v=0.10.1';
+import {BaseLineChart} from './BaseLine.js?v=1.0.0-alpha';
 
 export class IpsChart extends BaseLineChart {
     getSeries() {

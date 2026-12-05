@@ -1,7 +1,7 @@
 import {
     closest,
     inArray,
-} from './utils/Functions.js?v=0.10.1';
+} from './utils/Functions.js?v=1.0.0-alpha';
 
 export class InstantSearch {
     constructor(tableId, skipCols = []) {

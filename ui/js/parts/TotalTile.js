@@ -1,4 +1,4 @@
-import {Constants} from './utils/Constants.js?v=0.10.1';
+import {Constants} from './utils/Constants.js?v=1.0.0-alpha';
 
 export class TotalTile {
     constructor() {

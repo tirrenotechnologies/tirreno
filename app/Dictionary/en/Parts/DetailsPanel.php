@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -26,7 +26,7 @@ return [
     'Details_payload' => 'Payload',
 
     //User
-    'Details_user_id' => 'Trust score & email',
+    'Details_user_id' => 'Trust score & entity',
     'Details_accounttitle' => 'Entity ID',
     'Details_full_name' => 'Name',
     'Details_firstname' => 'First name',

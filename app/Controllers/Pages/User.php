@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -41,9 +41,9 @@ class User extends \Tirreno\Controllers\Pages\Base {
         $this->assertCanView();
 
         $userId = tirreno('utils')->conversion->getIntUrlParam('userId');
-        $hasAccess = tirreno('controllers')->user->checkIfOperatorHasAccess($userId, $this->apiKey);
+        $this->apiKey = $this->requiredKeyIfAvailable($userId, 'user');
 
-        if (!$hasAccess) {
+        if (!$this->apiKey) {
             tirreno('response')->error(404);
         }
 
@@ -61,7 +61,6 @@ class User extends \Tirreno\Controllers\Pages\Base {
             'LOAD_ACCEPT_LANGUAGE_PARSER'   => true,
             'HTML_FILE'                     => 'user.html',
             'LOAD_UPLOT'                    => true,
-            'LOAD_AUTOCOMPLETE'             => true,
             'USER'                          => $user,
             'SCHEDULED_FOR_DELETION'        => $scheduledForDeletion,
             'PAGE_TITLE'                    => $pageTitle,
@@ -100,9 +99,10 @@ class User extends \Tirreno\Controllers\Pages\Base {
         $timer = tirreno('request')->setTimer();
         $accountId  = tirreno('utils')->conversion->getIntRequestParam('userId');
         $cmd        = tirreno('utils')->conversion->getStringRequestParam('type');
-        $hasAccess  = $this->controller->checkIfOperatorHasAccess($accountId, $this->apiKey);
 
-        if (!$hasAccess) {
+        $this->apiKey = $this->requiredKeyIfAvailable($accountId, 'user');
+
+        if (!$this->apiKey) {
             tirreno('response')->error(404);
         }
 
@@ -143,6 +143,8 @@ class User extends \Tirreno\Controllers\Pages\Base {
     public function getSparklinesChart(): array {
         $this->assertCanView();
 
+        $this->apiKey = $this->requiredKeyIfAvailable($this->id, 'user');
+
         return $this->apiKey ? $this->controller->getSparklinesChart($this->apiKey) : [];
     }
 
@@ -151,16 +153,18 @@ class User extends \Tirreno\Controllers\Pages\Base {
 
         $userId = tirreno('utils')->conversion->getIntRequestParam('userId');
 
-        return $this->controller->getUserScoreDetails($userId, $this->apiKey);
+        $this->apiKey = $this->requiredKeyIfAvailable($userId, 'user');
+
+        return $this->apiKey ? $this->controller->getUserScoreDetails($userId, $this->apiKey) : [];
     }
 
     public function getUserDetails(): array {
         $this->assertCanView();
 
         $userId = tirreno('utils')->conversion->getIntRequestParam('userId');
-        $hasAccess = $this->controller->checkIfOperatorHasAccess($userId, $this->apiKey);
+        $this->apiKey = $this->requiredKeyIfAvailable($userId, 'user');
 
-        if (!$hasAccess) {
+        if (!$this->apiKey) {
             tirreno('response')->error(404);
         }
 

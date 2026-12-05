@@ -1,6 +1,6 @@
-import {BasePage} from './Base.js?v=0.10.1';
-import {ManualCheckItems} from '../parts/ManualCheckItems.js?v=0.10.1';
-import {closest} from '../parts/utils/Functions.js?v=0.10.1';
+import {BasePage} from './Base.js?v=1.0.0-alpha';
+import {ManualCheckItems} from '../parts/ManualCheckItems.js?v=1.0.0-alpha';
+import {closest} from '../parts/utils/Functions.js?v=1.0.0-alpha';
 
 export class ManualCheckPage extends BasePage {
     constructor() {

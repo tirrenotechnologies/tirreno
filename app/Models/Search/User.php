@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -18,11 +18,9 @@ declare(strict_types=1);
 namespace Tirreno\Models\Search;
 
 class User extends \Tirreno\Models\Base {
-    public function searchByUserId(string $query, int $apiKey): array {
-        $params = [
-            ':api_key' => $apiKey,
-            ':query' => "%{$query}%",
-        ];
+    public function searchByUserId(string $query, array $apiKeys): array {
+        [$params, $flatIds] = $this->getArrayPlaceholders($apiKeys);
+        $params[':query'] = "%{$query}%";
 
         $query = (
             "SELECT
@@ -39,7 +37,7 @@ class User extends \Tirreno\Models\Base {
 
             WHERE
                 LOWER(event_account.userid) LIKE LOWER(:query) AND
-                event_account.key = :api_key
+                event_account.key IN ({$flatIds})
 
             LIMIT 25 OFFSET 0"
         );
@@ -47,11 +45,9 @@ class User extends \Tirreno\Models\Base {
         return $this->execQuery($query, $params);
     }
 
-    public function searchByName(string $query, int $apiKey): array {
-        $params = [
-            ':api_key' => $apiKey,
-            ':query' => "%{$query}%",
-        ];
+    public function searchByName(string $query, array $apiKeys): array {
+        [$params, $flatIds] = $this->getArrayPlaceholders($apiKeys);
+        $params[':query'] = "%{$query}%";
 
         $query = (
             "SELECT
@@ -71,7 +67,7 @@ class User extends \Tirreno\Models\Base {
                     LOWER(REPLACE(event_account.lastname || event_account.firstname, ' ', ''))
                                                     LIKE LOWER(REPLACE(:query, ' ', ''))
                 ) AND
-                event_account.key = :api_key
+                event_account.key IN ({$flatIds})
 
             LIMIT 25 OFFSET 0"
         );

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -159,12 +159,6 @@ class User extends \Tirreno\Controllers\Services\Base {
         tirreno('models')->watchlist->remove($accountId, $apiKey);
     }
 
-    public function addToReviewQueue(int $accountId, int $apiKey): void {
-        tirreno('models')->user->addToReviewQueue($accountId, $apiKey);
-        tirreno('models')->reviewQueue->addToReviewQueue($accountId, $apiKey);
-        tirreno('controllers')->reviewQueue->setNotReviewedCount(false, $apiKey);
-    }
-
     public function addToBlacklistQueue(int $accountId, bool $fraud, bool $cron, bool $cnt, int $apiKey): void {
         $inQueue = tirreno('models')->queue->isInQueue($accountId, tirreno('constants')->BLACKLIST_QUEUE_ACTION_TYPE, $apiKey);
 
@@ -264,30 +258,68 @@ class User extends \Tirreno\Controllers\Services\Base {
         return array_merge($ips, $emails, $phones);
     }
 
-    public function updateUserStatus(int $score, string $details, bool $cron, int $accountId, int $apiKey): void {
+    public function updateUserStatus(array $scores, array $details, int $accountId, int $apiKey): void {
+        $this->updateUserScore($scores, $details, $accountId, $apiKey);
+        $setId = tirreno('constants')->PRIMARY_RULES_SET_ID;
+        $score = $scores[$setId];
+        $details = json_encode($details[$setId]);
+
         $key = tirreno('models')->apiKeys->getKeyById($apiKey);
         $user = tirreno('models')->user->getUserById($accountId, $apiKey);
 
-        $addToReview = $user['added_to_review'] === null && $user['fraud'] === null && $score <= $key['review_queue_threshold'];
+        $addToBlacklist = $user['fraud'] !== true && $score <= $key['blacklist_threshold'];
+        $addToReview = $user['added_to_review'] === null && $user['fraud'] === null && $score <= $key['review_queue_threshold'] && !$addToBlacklist;
+        $scoreUpdate = $user['score'] !== $score;
+        $scoreDetailsUpdate = ($user['score_details'] !== null ? json_encode(json_decode($user['score_details'])) : $user['score_details']) !== json_encode(json_decode($details));
 
-        // update user score before blacklist processing
-        tirreno('models')->user->updateUserStatus($score, $details, $addToReview, $accountId, $apiKey);
-
-        if ($score <= $key['blacklist_threshold']) {
-            $this->addToBlacklistQueue($accountId, true, true, false, $apiKey); // automatic blacklist anyway, do not recalculate
-        } elseif ($addToReview) {
-            tirreno('models')->reviewQueue->addToReviewQueue($accountId, $apiKey);
-
-            if (!$cron) {
-                tirreno('controllers')->reviewQueue->setNotReviewedCount(false, $apiKey);           // do not use cache
-            }
+        if ($scoreUpdate) {
+            $this->updateScore($score, $accountId, $apiKey);
         }
 
-        tirreno('utils')->routes->callExtra('UPDATE_USER_STATUS', $score, $details, $addToReview, $cron, $accountId, $apiKey);
+        if ($scoreDetailsUpdate) {
+            tirreno('log')->debug('RULES: account %d old details %s, new details %s.', $accountId, $user['score_details'], $details);
+            $this->updateScoreDetails($details, $accountId, $apiKey);
+        }
+
+        if ($addToReview) {
+            $this->addToReviewQueue($accountId, $apiKey);
+        }
+
+        if ($addToBlacklist) {
+            $this->addToBlacklistQueue($accountId, true, true, false, $apiKey); // automatic blacklist anyway, do not recalculate
+        }
+
+        tirreno('utils')->routes->callExtra('UPDATE_USER_STATUS', $score, $details, $addToReview, $accountId, $apiKey);
+    }
+
+    public function addToReviewQueue(int $accountId, int $apiKey): void {
+        tirreno('models')->user->addToReviewQueue($accountId, $apiKey);
+
+        tirreno('models')->reviewQueue->addToReviewQueue($accountId, $apiKey);
+
+        if (tirreno('sysop')->id !== tirreno('constants')->DAEMON_OPERATOR_ID) {
+            tirreno('controllers')->reviewQueue->setNotReviewedCount(false, $apiKey);           // do not use cache
+        }
+    }
+
+    protected function updateScore(int $score, int $accountId, int $apiKey): bool {
+        return tirreno('models')->user->updateScore($score, $accountId, $apiKey);
+    }
+
+    protected function updateScoreDetails(string $details, int $accountId, int $apiKey): bool {
+        return tirreno('models')->user->updateScoreDetails($details, $accountId, $apiKey);
     }
 
     // only for event_account_score
-    public function updateUserScore(array $scores, array $details, int $accountId, int $apiKey): void {
+    protected function updateUserScore(array $scores, array $details, int $accountId, int $apiKey): void {
         tirreno('models')->userScore->updateUserScore($scores, $details, $accountId, $apiKey);
+
+        tirreno('utils')->routes->callExtra('UPDATE_USER_SCORE', $scores, $details, $accountId, $apiKey);
+    }
+
+    public function deleteAllUserData(int $accountId, int $apiKey): void {
+        tirreno('models')->user->deleteAllUserData($accountId, $apiKey);
+
+        tirreno('utils')->routes->callExtra('DELETE_ALL_USER_DATA', $accountId, $apiKey);
     }
 }

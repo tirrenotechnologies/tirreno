@@ -1,11 +1,11 @@
-import {BaseTiles} from './BaseTiles.js?v=0.10.1';
+import {BaseTiles} from './BaseTiles.js?v=1.0.0-alpha';
 import {
     renderBoolean,
     renderDefaultIfEmptyElement,
     renderBrowser,
     renderOs,
-} from '../DataRenderers.js?v=0.10.1';
-import {replaceChildren} from '../utils/Functions.js?v=0.10.1';
+} from '../DataRenderers.js?v=1.0.0-alpha';
+import {replaceChildren} from '../utils/Functions.js?v=1.0.0-alpha';
 
 const URL   = `${window.app_base}/loadUserAgentDetails`;
 const ELEMS = ['title', 'os', 'browser', 'modified'];

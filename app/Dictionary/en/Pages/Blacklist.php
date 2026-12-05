@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -20,7 +20,7 @@ return [
     'blacklist_breadcrumb_title' => 'Blacklist',
     'blacklist_search_placeholder' => 'Entity Name, Identity and Added',
     'blacklist_entity_type_search_placeholder' => '+ Add another identity type',
-    'blacklist_table_title' => 'Blacklisted identities',
+    'blacklist_table_title' => 'Blacklisted entities',
     'blacklist_table_title_tooltip' => 'This page lists identities that were added to a blacklist during a selected period of time. The chart visualizes the daily number of blacklisted entities. To open a page with extended entity analytics, click on a table row.',
     'Base_table_column_blacklist_added' => 'Added',
     'Base_table_column_blacklist_added_tooltip' => 'The date and time an identity was blacklisted.',

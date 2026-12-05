@@ -1,3 +1,3 @@
-import {CountriesPage} from '../pages/Countries.js?v=0.10.1';
+import {CountriesPage} from '../pages/Countries.js?v=1.0.0-alpha';
 
 new CountriesPage();

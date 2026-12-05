@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -29,7 +29,6 @@ class Users extends \Tirreno\Controllers\Pages\Base {
         return [
             'LOAD_UPLOT'            => true,
             'LOAD_DATATABLE'        => true,
-            'LOAD_AUTOCOMPLETE'     => true,
             'LOAD_CHOICES'          => true,
             'HTML_FILE'             => 'users.html',
             'JS'                    => 'users.js',
@@ -39,6 +38,7 @@ class Users extends \Tirreno\Controllers\Pages\Base {
         ];
     }
 
+    // TMP use default key
     public function getChart(): array {
         $this->assertCanView();
 
@@ -48,6 +48,6 @@ class Users extends \Tirreno\Controllers\Pages\Base {
     public function getList(): array {
         $this->assertCanView();
 
-        return $this->apiKey ? $this->controller->getList($this->apiKey) : [];
+        return $this->controller->getList($this->filterBaseParams());
     }
 }

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -18,7 +18,7 @@ declare(strict_types=1);
 namespace Tirreno\Controllers\Services;
 
 class Isps extends \Tirreno\Controllers\Services\Base {
-    public function getList(int $apiKey): array {
+    public function getList(array $filteredParams): array {
         $map = [
             'userId'        => 'getIspsByUserId',
             'domainId'      => 'getIspsByDomainId',
@@ -27,7 +27,7 @@ class Isps extends \Tirreno\Controllers\Services\Base {
             'fieldId'       => 'getIspsByFieldId',
         ];
 
-        $result = $this->idMapIterate($map, tirreno('grids')->isps, $apiKey);
+        [$result, $apiKey] = $this->idMapIterate($filteredParams, $map, tirreno('grids')->isps);
 
         $ids = array_column($result['data'], 'id');
         if ($ids && tirreno('utils')->variables->getRecalculateTotalsOnVisit()) {

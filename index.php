@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -29,16 +29,38 @@ if (file_exists(__DIR__ . '/vendor/autoload.php')) {
     // PSR-4 autoloader
     spl_autoload_register(function (string $className): void {
         $libs = [
-            'Ruler\\' => '/libs/ruler/ruler/src/',
-            'PHPMailer\\PHPMailer\\' => '/libs/phpmailer/phpmailer/src/',
-            'Tirreno\\' => '/app/',
+            'Ruler\\'                   => '/libs/ruler/ruler/src/',
+            'Tirreno\\'                 => '/app/',
         ];
 
         foreach ($libs as $namespace => $path) {
             if (str_starts_with($className, $namespace)) {
-                require __DIR__ . $path . str_replace([$namespace, '\\'], ['', '/'], $className) . '.php';
+                $filename = __DIR__ . $path . str_replace([$namespace, '\\'], ['', '/'], $className) . '.php';
+
+                if (is_file($filename)) {
+                    require $filename;
+                }
+
                 break;
             }
+        }
+    });
+}
+
+$enterpriseDir = __DIR__ . '/libs/tirreno/tirreno-enterprise/app/';
+
+if (is_dir($enterpriseDir)) {
+    spl_autoload_register(function (string $className) use ($enterpriseDir): void {
+        $namespace = 'TirrenoEnterprise\\';
+
+        if (!str_starts_with($className, $namespace)) {
+            return;
+        }
+
+        $filename = $enterpriseDir . str_replace([$namespace, '\\'], ['', '/'], $className) . '.php';
+
+        if (is_file($filename)) {
+            require $filename;
         }
     });
 }
@@ -91,6 +113,10 @@ tirreno('router')->config('config/apiEndpoints.ini');
 tirreno('utils')->access->cleanHost();
 
 if (tirreno('utils')->variables->getDB()) {
+    if (class_exists('\TirrenoEnterprise\Extension')) {
+        (new \TirrenoEnterprise\Extension())->init();
+    }
+
     //Load dictionary file
     tirreno('storage')->set('LOCALES', 'app/Dictionary/');
     tirreno('storage')->set('LANGUAGE', 'en');

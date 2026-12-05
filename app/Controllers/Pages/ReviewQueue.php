@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -29,7 +29,6 @@ class ReviewQueue extends \Tirreno\Controllers\Pages\Base {
             'LOAD_UPLOT'            => true,
             'LOAD_DATATABLE'        => true,
             'LOAD_CHOICES'          => true,
-            'LOAD_AUTOCOMPLETE'     => true,
             'HTML_FILE'             => 'reviewQueue.html',
             'JS'                    => 'review_queue.js',
             'RULES'                 => tirreno('controllers')->rules->getAllRulesByApiKey($this->apiKey),
@@ -60,6 +59,11 @@ class ReviewQueue extends \Tirreno\Controllers\Pages\Base {
 
         $accountId  = tirreno('utils')->conversion->getIntRequestParam('userId');
         $cmd        = tirreno('utils')->conversion->getStringRequestParam('type');
+
+        $this->apiKey = $this->requiredKeyIfAvailable($accountId, 'user');
+        if (!$this->apiKey) {
+            return ['success' => false];
+        }
 
         if ($cmd === 'fraud') {
             return ['success' => $this->controller->addToBlacklist($accountId, $this->apiKey)];

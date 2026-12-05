@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -21,10 +21,11 @@ class FieldAudits extends \Tirreno\Controllers\Pages\Base {
     public string $page = 'fieldAudits';
 
     protected function getPageParams(): array {
+        $this->assertCanView();
+
         return [
             'LOAD_UPLOT'            => true,
             'LOAD_DATATABLE'        => true,
-            'LOAD_AUTOCOMPLETE'     => true,
             'HTML_FILE'             => 'fieldAudits.html',
             'JS'                    => 'field_audits.js',
             'INTERNAL_PAGE'         => true,
@@ -54,18 +55,26 @@ class FieldAudits extends \Tirreno\Controllers\Pages\Base {
         $startDate  = tirreno('utils')->conversion->getStringRequestParam('startDate');
         $endDate    = tirreno('utils')->conversion->getStringRequestParam('endDate');
 
-        return $this->controller->getTimeFrameTotal($ids, $startDate, $endDate, $this->apiKey);
+        $apiKey = count($ids) ? ($this->requiredKeyIfAvailable(tirreno('utils')->conversion->intVal($ids[0]), 'fieldAudit') ?: $this->apiKey) : $this->apiKey;
+
+        return $this->controller->getTimeFrameTotal($ids, $startDate, $endDate, $apiKey);
     }
 
     public function getTrailList(): array {
         $this->assertCanView();
 
-        return $this->apiKey ? $this->controller->getTrailList($this->apiKey) : [];
+        return $this->controller->getTrailList($this->filterBaseParams());
     }
 
     public function getFieldEventDetails(): array {
         $this->assertCanView();
 
-        return $this->apiKey && $this->id ? $this->controller->getFieldEventDetails($this->id, $this->apiKey) : [];
+        if (!$this->id) {
+            return [];
+        }
+
+        $this->apiKey = $this->requiredKeyIfAvailable($this->id, 'fieldAuditTrail');
+
+        return $this->apiKey ? $this->controller->getFieldEventDetails($this->id, $this->apiKey) : [];
     }
 }

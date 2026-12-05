@@ -47,10 +47,6 @@ PHP COMPONENTS AND LIBRARIES
      License: GPL v3.0
      URL: https://github.com/bcosca/fatfree-core
 
-     PHPMailer
-     License: LGPL v2.1
-     URL: https://github.com/PHPMailer/PHPMailer
-
      Ruler
      License: MIT
      URL: https://github.com/bobthecow/Ruler

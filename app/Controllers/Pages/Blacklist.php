@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -27,7 +27,6 @@ class Blacklist extends \Tirreno\Controllers\Pages\Base {
             'LOAD_UPLOT'            => true,
             'LOAD_DATATABLE'        => true,
             'LOAD_CHOICES'          => true,
-            'LOAD_AUTOCOMPLETE'     => true,
             'HTML_FILE'             => 'blacklist.html',
             'JS'                    => 'blacklist.js',
             'RULES'                 => tirreno('controllers')->rules->getAllRulesByApiKey($this->apiKey),
@@ -56,7 +55,13 @@ class Blacklist extends \Tirreno\Controllers\Pages\Base {
     public function removeFromBlacklist(): array {
         $this->assertCanDelete();
 
-        if (!$this->apiKey || !$this->id) {
+        if (!$this->id) {
+            return [];
+        }
+
+        $this->apiKey = $this->requiredKeyIfAvailable($this->id, 'user');
+
+        if (!$this->apiKey) {
             return [];
         }
 

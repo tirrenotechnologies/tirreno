@@ -1,13 +1,13 @@
-import {BasePage} from './Base.js?v=0.10.1';
-import {SequentialLoad} from '../parts/SequentialLoad.js?v=0.10.1';
-import {EventsChart} from '../parts/chart/Events.js?v=0.10.1';
-import {DatesFilter} from '../parts/DatesFilter.js?v=0.10.1';
-import {SearchFilter} from '../parts/SearchFilter.js?v=0.10.1';
-import {EventTypeFilter} from '../parts/choices/EventTypeFilter.js?v=0.10.1';
-import {DeviceTypeFilter} from '../parts/choices/DeviceTypeFilter.js?v=0.10.1';
-import {RulesFilter} from '../parts/choices/RulesFilter.js?v=0.10.1';
-import {EventPanel} from '../parts/panel/EventPanel.js?v=0.10.1';
-import {EventsGrid} from '../parts/grid/Events.js?v=0.10.1';
+import {BasePage} from './Base.js?v=1.0.0-alpha';
+import {SequentialLoad} from '../parts/SequentialLoad.js?v=1.0.0-alpha';
+import {EventsChart} from '../parts/chart/Events.js?v=1.0.0-alpha';
+import {DatesFilter} from '../parts/DatesFilter.js?v=1.0.0-alpha';
+import {SearchFilter} from '../parts/SearchFilter.js?v=1.0.0-alpha';
+import {EventTypeFilter} from '../parts/choices/EventTypeFilter.js?v=1.0.0-alpha';
+import {DeviceTypeFilter} from '../parts/choices/DeviceTypeFilter.js?v=1.0.0-alpha';
+import {RulesFilter} from '../parts/choices/RulesFilter.js?v=1.0.0-alpha';
+import {EventPanel} from '../parts/panel/EventPanel.js?v=1.0.0-alpha';
+import {EventsGrid} from '../parts/grid/Events.js?v=1.0.0-alpha';
 
 export class EventsPage extends BasePage {
     constructor() {

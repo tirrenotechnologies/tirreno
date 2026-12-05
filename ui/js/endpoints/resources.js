@@ -1,3 +1,3 @@
-import {ResourcesPage} from '../pages/Resources.js?v=0.10.1';
+import {ResourcesPage} from '../pages/Resources.js?v=1.0.0-alpha';
 
 new ResourcesPage();

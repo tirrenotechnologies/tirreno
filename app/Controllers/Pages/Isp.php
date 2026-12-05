@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -24,9 +24,9 @@ class Isp extends \Tirreno\Controllers\Pages\Base {
         $this->assertCanView();
 
         $ispId = tirreno('utils')->conversion->getIntUrlParam('ispId');
-        $hasAccess = tirreno('controllers')->isp->checkIfOperatorHasAccess($ispId, $this->apiKey);
+        $this->apiKey = $this->requiredKeyIfAvailable($ispId, 'isp');
 
-        if (!$hasAccess) {
+        if (!$this->apiKey) {
             tirreno('response')->error(404);
         }
 
@@ -36,7 +36,6 @@ class Isp extends \Tirreno\Controllers\Pages\Base {
         return [
             'LOAD_DATATABLE'                => true,
             'LOAD_JVECTORMAP'               => true,
-            'LOAD_AUTOCOMPLETE'             => true,
             'HTML_FILE'                     => 'isp.html',
             'ISP'                           => $isp,
             'PAGE_TITLE'                    => $pageTitle,
@@ -51,9 +50,9 @@ class Isp extends \Tirreno\Controllers\Pages\Base {
         $this->assertCanView();
 
         $ispId = tirreno('utils')->conversion->getIntRequestParam('ispId');
-        $hasAccess = $this->controller->checkIfOperatorHasAccess($ispId, $this->apiKey);
+        $this->apiKey = $this->requiredKeyIfAvailable($ispId, 'isp');
 
-        if (!$hasAccess) {
+        if (!$this->apiKey) {
             tirreno('response')->error(404);
         }
 

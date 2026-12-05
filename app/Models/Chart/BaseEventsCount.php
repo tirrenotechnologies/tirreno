@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -83,7 +83,6 @@ abstract class BaseEventsCount extends \Tirreno\Models\Base {
     protected function executeOnRangeById(string $query, int $apiKey): array {
         // do not use offset because :start_time/:end_time compared with UTC event.time
         $dateRange = tirreno('utils')->dateRange->getLatestNDatesRangeFromRequest(180);
-        $offset = tirreno('utils')->timezones->getCurrentOperatorOffset();
 
         $params = [
             ':api_key'      => $apiKey,
@@ -91,7 +90,7 @@ abstract class BaseEventsCount extends \Tirreno\Models\Base {
             ':start_time'   => $dateRange['startDate'],
             ':resolution'   => tirreno('utils')->dateRange->getResolutionFromRequest(),
             ':id'           => tirreno('utils')->conversion->getIntRequestParam('id'),
-            ':offset'       => strval($offset),     // str for postgres
+            ':tz'           => tirreno('utils')->timezones->getCurrentOperatorTimezoneName(),
         ];
 
         $params = array_merge($params, $this->alertTypesParams);

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -24,7 +24,7 @@ class Settings extends \Tirreno\Controllers\Services\Base {
 
     public function changePassword(): array {
         $pageParams = [];
-        $params = tirreno('utils')->render->extractRequestParams(['token', 'current-password', 'new-password', 'password-confirmation']);
+        $params = tirreno('utils')->render->extractRequestParams(['token', 'current-password', 'new-password', 'password-confirmation', 'reset-session']);
         $errorCode = tirreno('utils')->validators->validateChangePassword($params);
 
         if ($errorCode) {
@@ -38,7 +38,21 @@ class Settings extends \Tirreno\Controllers\Services\Base {
             // update operator obj
             tirreno('utils')->routes->setCurrentRequestOperator();
 
-            $pageParams['SUCCESS_MESSAGE'] = tirreno('storage')->get('settings_changePassword_success_message');
+            if (tirreno('utils')->conversion->getCheckboxRequestParam('reset-session')) {
+                tirreno('session')->clear();
+
+                if (session_status() === PHP_SESSION_ACTIVE) {
+                    session_destroy();
+                } else {
+                    session_commit();
+                }
+
+                tirreno('models')->operatorSessions->deleteByOperatorId($operatorId);
+
+                $pageParams['SUCCESS_MESSAGE'] = tirreno('storage')->get('settings_changePassword_reset_session_success_message');
+            } else {
+                $pageParams['SUCCESS_MESSAGE'] = tirreno('storage')->get('settings_changePassword_success_message');
+            }
         }
 
         return $pageParams;
@@ -183,7 +197,7 @@ class Settings extends \Tirreno\Controllers\Services\Base {
             $retentionPolicy = tirreno('utils')->conversion->getIntRequestParam('retention-policy');
 
             tirreno('models')->apiKeys->updateRetentionPolicy($retentionPolicy, $keyId);
-            $pageParams['SUCCESS_MESSAGE'] = tirreno('storage')->get('settings_retentionPolicy_changeTimezone_success_message');
+            $pageParams['SUCCESS_MESSAGE'] = tirreno('storage')->get('settings_retentionPolicy_success_message');
         }
 
         return $pageParams;
@@ -198,42 +212,46 @@ class Settings extends \Tirreno\Controllers\Services\Base {
             $pageParams['ERROR_CODE'] = $errorCode;
         } else {
             $currentOperator = tirreno('utils')->routes->getCurrentRequestOperator();
-            $currentOperatorId = $currentOperator->id;
+            $password = $this->createInvitedOperator($params['email'], $currentOperator);
 
-            $apiKey = tirreno('utils')->routes->getCurrentRequestApiKey();
-
-            $params['timezone'] = 'UTC';
-            $invitedOperatorId = tirreno('models')->operator->insertRecord(null, $params['email'], 'UTC');
-
-            $renewKey = tirreno('models')->forgotPassword->insertRecord($invitedOperatorId);
-
-            $this->makeOperatorCoOwner($invitedOperatorId, $apiKey->id);
-            $this->sendInvitationEmail($params['email'], $currentOperatorId, $renewKey);
-
-            $pageParams['SUCCESS_MESSAGE'] = tirreno('storage')->get('api_add_co_owner_success_message');
+            $pageParams['SUCCESS_MESSAGE'] = sprintf(tirreno('storage')->get('api_add_co_owner_success_message'), $password);
         }
 
         return $pageParams;
     }
 
+    protected function createInvitedOperator(string $email, \Tirreno\Entities\Operator $owner): string {
+        $password = tirreno('utils')->access->generatePassword();
+        $operatorId = tirreno('controllers')->operator->addOperator($password, $email, $owner->timezone);
+
+        $this->assignInvitedOperatorRoles($operatorId);
+        $this->makeOperatorCoOwner($operatorId, $owner->id);
+
+        return $password;
+    }
+
+    protected function assignInvitedOperatorRoles(int $operatorId): void {
+        tirreno('utils')->operatorAccess->addOperatorRoleById(tirreno('constants')->GUEST_ROLE_ID, $operatorId);
+        tirreno('utils')->operatorAccess->addOperatorRoleById(tirreno('constants')->SUPERUSER_ROLE_ID, $operatorId);
+    }
+
     public function removeCoOwner(): array {
         $pageParams = [];
         $params = tirreno('utils')->render->extractRequestParams(['token', 'operatorId']);
+        // includes validateBelongingCoOwner(), which checks whether operators have at least one common key
         $errorCode = tirreno('utils')->validators->validateRemovingCoOwner($params);
 
         if ($errorCode) {
             $pageParams['ERROR_CODE'] = $errorCode;
         } else {
             $operatorId = tirreno('utils')->conversion->getIntRequestParam('operatorId');
+            $currentOperator = tirreno('utils')->routes->getCurrentRequestOperator();
 
-            $keyId = tirreno('models')->apiKeyCoOwner->getCoOwnershipKeyId($operatorId);
-            $apiKey = tirreno('utils')->routes->getCurrentSessionApiKey();
+            $deleted = tirreno('models')->apiKeyCoOwner->deleteCoOwnership($operatorId, $currentOperator->id);
 
-            if ($apiKey->id === $keyId && tirreno('utils')->routes->getCurrentRequestOperator()->id === $apiKey->creator) {
-                tirreno('models')->apiKeyCoOwner->deleteCoOwnership($operatorId);
-
+            if ($deleted) {
+                // DO DELETE ACCOUNT
                 tirreno('models')->operator->deleteAccount($operatorId);
-
                 $pageParams['SUCCESS_MESSAGE'] = tirreno('storage')->get('api_remove_co_owner_success_message');
             } else {
                 $pageParams['ERROR_MESSAGE'] = tirreno('storage')->get('api_remove_co_owner_error_message');
@@ -243,31 +261,10 @@ class Settings extends \Tirreno\Controllers\Services\Base {
         return $pageParams;
     }
 
-    protected function makeOperatorCoOwner(int $operatorId, int $apiKey): void {
-        tirreno('models')->apiKeyCoOwner->insertRecord($operatorId, $apiKey);
-    }
-
-    protected function sendInvitationEmail(string $email, int $inviterId, string $renewKey): void {
-        $toAddress = $email;
-
-        $inviter = tirreno('entities')->operator->getById($inviterId);
-
-        $site = tirreno('utils')->variables->getHostWithProtocolAndBase();
-
-        $inviterDisplayName = $inviter->email;
-        if ($inviter->firstname && $inviter->lastname) {
-            $inviterDisplayName = sprintf('%s %s (%s)', $inviter->firstname, $inviter->lastname, $inviterDisplayName);
+    protected function makeOperatorCoOwner(int $invitedOperatorId, int $currentOperatorId): void {
+        $apiKeys = tirreno('models')->apiKeys->getKeys($currentOperatorId);
+        foreach ($apiKeys as $apiKey) {
+            tirreno('models')->apiKeyCoOwner->insertRecord($invitedOperatorId, $currentOperatorId, $apiKey['id']);
         }
-
-        $toName = null;
-        //$toAddress = $operator->email;
-
-        $subject = tirreno('storage')->get('api_invitation_email_subject');
-        $message = tirreno('storage')->get('api_invitation_email_body');
-
-        $renewUrl = sprintf('%s/password-recovering/%s', $site, $renewKey);
-        $message = sprintf($message, $inviterDisplayName, $renewUrl);
-
-        tirreno('utils')->mailer->send($toName, $toAddress, $subject, $message);
     }
 }

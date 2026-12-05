@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -33,9 +33,9 @@ class Ip extends \Tirreno\Controllers\Pages\Base {
         $this->assertCanView();
 
         $ipId       = tirreno('utils')->conversion->getIntUrlParam('ipId');
-        $hasAccess  = tirreno('controllers')->ip->checkIfOperatorHasAccess($ipId, $this->apiKey);
+        $this->apiKey = $this->requiredKeyIfAvailable($ipId, 'ip');
 
-        if (!$hasAccess) {
+        if (!$this->apiKey) {
             tirreno('response')->error(404);
         }
 
@@ -47,7 +47,6 @@ class Ip extends \Tirreno\Controllers\Pages\Base {
 
         $pageParams = [
             'LOAD_DATATABLE'                => true,
-            'LOAD_AUTOCOMPLETE'             => true,
             'HTML_FILE'                     => 'ip.html',
             'PAGE_TITLE'                    => $pageTitle,
             'IP'                            => $ipAddr,
@@ -65,9 +64,9 @@ class Ip extends \Tirreno\Controllers\Pages\Base {
         $this->assertCanView();
 
         $ipId = tirreno('utils')->conversion->getIntRequestParam('ipId');
-        $hasAccess = $this->controller->checkIfOperatorHasAccess($ipId, $this->apiKey);
+        $this->apiKey = $this->requiredKeyIfAvailable($ipId, 'ip');
 
-        if (!$hasAccess) {
+        if (!$this->apiKey) {
             tirreno('response')->error(404);
         }
 

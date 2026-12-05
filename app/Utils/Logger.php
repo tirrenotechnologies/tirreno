@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -20,8 +20,12 @@ namespace Tirreno\Utils;
 class Logger {
     protected const TIMESTAMP_FORMAT = 'Y-m-d H:i:s';
 
-    protected static function logObj(string $logFileVar = 'LOG_FILE'): \Log {
-        return new \Log(tirreno('storage')->get($logFileVar));
+    protected static function logObjByFilename(string $filename = 'error.log'): \Log {
+        return new \Log($filename);
+    }
+
+    protected static function logObj(?string $logFileVar = 'LOG_FILE'): \Log {
+        return static::logObjByFilename(tirreno('storage')->get($logFileVar));
     }
 
     public static function logSqlIfPossible(): void {
@@ -46,9 +50,19 @@ class Logger {
         return $msg;
     }
 
+    public static function writeFile(string $filename, string $msg, mixed ...$args): string {
+        $msg = $args ? sprintf($msg, ...$args) : $msg;
+        $msg = tirreno('utils')->logger->logLine('', $msg);
+        static::logObjByFilename($filename)->write($msg, static::TIMESTAMP_FORMAT);
+
+        return $msg;
+    }
+
     // TODO: log also current operator id?
     public static function logLine(string $title, string $message, string $delim = ''): string {
-        return sprintf('[%d] %s: %s%s', getmypid(), $title, $message, $delim);
+        $title = $title === '' ? $title : $title . ': ';
+
+        return sprintf('[%d] %s%s%s', getmypid(), $title, $message, $delim);
     }
 
     public static function fflush(string $msg, string $flow = 'stdout'): void {

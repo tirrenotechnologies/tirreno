@@ -1,7 +1,7 @@
 <?php
 
 /**
- * tirreno ~ open-source security framework
+ * tirreno ~ security framework
  * Copyright (c) Tirreno Technologies Sàrl (https://www.tirreno.com)
  *
  * Licensed under GNU Affero General Public License version 3 of the or any later version.
@@ -45,6 +45,9 @@ return [
 
     'home_top10_most_active_users' => 'Activity by entities',
     'home_top10_most_active_users_tooltip' => 'A list of entities with the highest quantity of recorded events.',
+
+    'home_heatmap_title' => 'Entity risk scores',
+    'home_heatmap_tooltip' => 'Distribution of entities by risk score for the selected time period.',
     'home_top10_active_countries' => 'Activity by countries',
     'home_top10_active_countries_tooltip' => 'A list of countries with the highest quantity of recorded entities.',
     'home_top10_active_urls' => 'Activity by resources',

@@ -1,3 +1,3 @@
-import {RulesPage} from '../pages/Rules.js?v=0.10.1';
+import {RulesPage} from '../pages/Rules.js?v=1.0.0-alpha';
 
 new RulesPage();
